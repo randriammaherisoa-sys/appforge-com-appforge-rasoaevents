@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Fiches Recettes">
+    <title>✦ Recettes — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body data-page="recettes">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Recettes</div>
+                        <div class="page-sub" id="pageSub">Fiches de cuisine</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dd-avatar" id="ddAvatar">R</div>
+                            <div class="dd-info">
+                                <div class="dd-name" id="ddName">Utilisateur</div>
+                                <div class="dd-role" id="ddRole">Administrateur</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Mon compte</div>
+                            <a href="./profil.html" class="dropdown-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="item-label">Mon Profil<span class="item-desc">Informations personnelles</span></span>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item" onclick="switchUser()">
+                                <i class="bi bi-arrow-left-right"></i>
+                                <span class="item-label">Changer d'utilisateur</span>
+                            </button>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item danger" onclick="logoutUser()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="item-label">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+
+                <div class="row row-4 mb-4" id="recettesStats" style="margin-bottom:16px;">
+                    <div class="kpi">
+                        <div class="kpi-top">
+                            <div class="label">Total recettes</div>
+                            <div class="icon" style="color:var(--primary-light);">📖</div>
+                        </div>
+                        <div class="value" id="recStatsTotal">0</div>
+                        <div class="sub">Fiches de cuisine</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-top">
+                            <div class="label">Coût moyen</div>
+                            <div class="icon" style="color:var(--gold);">💰</div>
+                        </div>
+                        <div class="value" id="recStatsCout" style="color:var(--gold);">0 Ar</div>
+                        <div class="sub">Par recette</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-top">
+                            <div class="label">Temps moyen</div>
+                            <div class="icon" style="color:var(--ocean);">⏱️</div>
+                        </div>
+                        <div class="value" id="recStatsTemps" style="color:var(--ocean);">0 min</div>
+                        <div class="sub">Par recette</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-top">
+                            <div class="label">Catégories</div>
+                            <div class="icon" style="color:var(--secondary);">🏷️</div>
+                        </div>
+                        <div class="value" id="recStatsCat" style="color:var(--secondary);">0</div>
+                        <div class="sub">Différentes</div>
+                    </div>
+                </div>
+
+                <div class="page active" id="page-recettes">
+                    <div class="card-soft">
+                        <div class="head flex-between">
+                            <span>
+                                <i class="bi bi-journal-bookmark-fill" style="color:var(--gold);"></i>
+                                Recettes
+                                <span class="text-cosmic" style="margin-left:6px;font-weight:800;" id="recettesCount">0</span>
+                            </span>
+                            <div class="flex gap-2" style="flex-wrap:wrap;">
+                                <button class="btn-export-excel" onclick="exportRecettesExcel()">
+                                    <i class="bi bi-file-earmark-excel"></i> Export
+                                </button>
+                                <button class="btn-esm" onclick="openRecetteModal()">
+                                    <i class="bi bi-plus-lg"></i> Nouvelle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <div class="search-wrap">
+                                <i class="bi bi-search"></i>
+                                <input type="text" id="recettesSearch" placeholder="Rechercher (nom, ingrédient...)" oninput="filterRecettes()">
+                            </div>
+                            <div class="filter-wrap">
+                                <select id="recettesCategorieFilter" onchange="filterRecettes()">
+                                    <option value="">Toutes les catégories</option>
+                                    <option value="ENTREE">🥗 Entrée</option>
+                                    <option value="PLAT">🍽️ Plat principal</option>
+                                    <option value="DESSERT">🍰 Dessert</option>
+                                    <option value="PATISSERIE">🧁 Pâtisserie</option>
+                                    <option value="BOISSON">🍹 Boisson</option>
+                                    <option value="COCKTAIL">🍸 Cocktail</option>
+                                    <option value="AUTRE">🎯 Autre</option>
+                                </select>
+                                <button class="btn-reset" onclick="resetFiltersRecettes()">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="recettes-grid" id="recettesContainer">
+                            <div class="empty-premium" style="grid-column:1/-1;">
+                                <div class="empty-icn"><i class="bi bi-journal-bookmark"></i></div>
+                                <div class="empty-title">Aucune recette</div>
+                                <div class="empty-sub">Cliquez sur "Nouvelle" pour créer votre première fiche recette</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="recetteModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-journal-bookmark-fill text-cosmic"></i>
+                <span id="recetteModalTitle">Nouvelle recette</span>
+            </div>
+            <form id="recetteForm" onsubmit="saveRecette(event)">
+                <input type="hidden" id="recetteEditId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nom de la recette *</label>
+                        <input type="text" id="recetteNom" class="form-control" required placeholder="Ex: Gâteau au chocolat">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Catégorie</label>
+                        <select id="recetteCategorie" class="form-control">
+                            <option value="ENTREE">🥗 Entrée</option>
+                            <option value="PLAT">🍽️ Plat principal</option>
+                            <option value="DESSERT" selected>🍰 Dessert</option>
+                            <option value="PATISSERIE">🧁 Pâtisserie</option>
+                            <option value="BOISSON">🍹 Boisson</option>
+                            <option value="COCKTAIL">🍸 Cocktail</option>
+                            <option value="AUTRE">🎯 Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nombre de parts</label>
+                        <input type="number" id="recetteParts" class="form-control num" value="10" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Temps total (minutes)</label>
+                        <input type="number" id="recetteTemps" class="form-control num" value="60" min="1">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Coût de revient (Ar)</label>
+                        <input type="number" id="recetteCout" class="form-control num" value="0" min="0" step="any">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Difficulté</label>
+                        <select id="recetteDifficulte" class="form-control">
+                            <option value="facile">🟢 Facile</option>
+                            <option value="moyen">🟠 Moyen</option>
+                            <option value="difficile">🔴 Difficile</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="recetteDescription" class="form-control" rows="2" placeholder="Brève description de la recette..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="bi bi-basket-fill"></i> Ingrédients
+                    </label>
+                    <div class="dynamic-list" id="ingredientsContainer"></div>
+                    <button type="button" class="btn-ghost" onclick="addIngredientRow()" style="width:100%;justify-content:center;margin-top:8px;">
+                        <i class="bi bi-plus-circle"></i> Ajouter un ingrédient
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="bi bi-list-ol"></i> Étapes de préparation
+                    </label>
+                    <div class="dynamic-list" id="etapesContainer"></div>
+                    <button type="button" class="btn-ghost" onclick="addEtapeRow()" style="width:100%;justify-content:center;margin-top:8px;">
+                        <i class="bi bi-plus-circle"></i> Ajouter une étape
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notes / Astuces</label>
+                    <textarea id="recetteNotes" class="form-control" rows="2" placeholder="Astuces, variantes..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-esm" style="flex:1;">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn-ghost" onclick="closeModal('recetteModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="detailRecetteModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-journal-bookmark-fill text-cosmic"></i>
+                <span id="detailRecetteModalType">Détail de la recette</span>
+            </div>
+            <div id="detailRecetteModalBody"></div>
+            <div class="detail-actions" id="detailRecetteModalActions"></div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/pdf-helpers.js"></script>
+    <script src="./js/page-recettes.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* ============================================================
+   RASOA EVENTS — ACCESSIBILITÉ
+   Fichier : css/accessibility.css
+   Version : 1.0
+   ============================================================ */
+
+/* ============================================================
+   1. FOCUS VISIBLE CLAIR
+   ============================================================ */
+*:focus-visible {
+  outline: 2px solid var(--c-primary) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+
+/* Ne pas afficher l'outline sur clic souris */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================================
+   2. SKIP LINK (aller au contenu)
+   ============================================================ */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 20px;
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-5);
+  background: var(--c-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  transition: top var(--duration-fast);
+}
+
+.skip-link:focus {
+  top: 20px;
+}
+
+/* ============================================================
+   3. SR-ONLY (lecteurs d'écran)
+   ============================================================ */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ============================================================
+   4. TAILLE DE POLICE AJUSTABLE
+   ============================================================ */
+html[data-font-size="petite"] { font-size: 13px; }
+html[data-font-size="normale"] { font-size: 14px; }
+html[data-font-size="grande"] { font-size: 16px; }
+
+/* ============================================================
+   5. RÉDUCTION ANIMATIONS
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   6. HAUTEUR DE LIGNE AUGMENTÉE POUR DYSLEXIE
+   ============================================================ */
+html[data-dyslexia="true"] {
+  --leading-normal: 1.8;
+  --tracking-normal: 0.03em;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   7. CONTRASTE RENFORCÉ (optionnel)
+   ============================================================ */
+html[data-high-contrast="true"] {
+  --text-muted: rgba(255, 255, 255, 0.9);
+  --text-faint: rgba(255, 255, 255, 0.75);
+}
+
+[data-theme="light"][data-high-contrast="true"] {
+  --text-muted: rgba(0, 0, 0, 0.8);
+  --text-faint: rgba(0, 0, 0, 0.65);
+}
+
+/* ============================================================
+   8. BOUTONS ICÔNES — Minimum 44x44 (mobile)
+   ============================================================ */
+@media (max-width: 640px) {
+  button,
+  .btn-esm,
+  .btn-ghost,
+  .btn-card-details,
+  a[role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ============================================================
+   9. TEXTES LONGS — tronqués proprement
+   ============================================================ */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

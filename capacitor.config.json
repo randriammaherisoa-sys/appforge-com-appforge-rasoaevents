@@ -1,0 +1,8 @@
+{
+  "appId": "com.appforge.rasoaevents",
+  "appName": "✦ Rasoa Events ✦",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

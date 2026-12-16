@@ -1,0 +1,68 @@
+name: Inject app-uniform.css
+
+on:
+  # ✅ Lancement manuel depuis l'onglet Actions
+  workflow_dispatch:
+
+  # ✅ Auto sur push modifiant un HTML (avec anti-boucle)
+  push:
+    branches: [ main, master ]
+    paths:
+      - '**/*.html'
+      - 'tools/inject-app-uniform.py'
+      - '.github/workflows/inject-app-uniform.yml'
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+
+    # ✅ Anti-boucle : le bot ne se re-déclenche JAMAIS lui-même
+    if: github.actor != 'github-actions[bot]'
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: 📥 Checkout du repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🐍 Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 🔧 Lancer l'injection
+        run: python3 tools/inject-app-uniform.py
+
+      - name: 🔍 Vérifier les changements
+        id: git-check
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "Aucun changement détecté"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "Changements détectés :"
+            git diff --stat
+          fi
+
+      - name: 💾 Commit et push
+        if: steps.git-check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "*.html"
+          git commit -m "chore: auto-inject app-uniform.css [skip ci]"
+          git push
+
+      - name: ✅ Résumé
+        run: |
+          echo "### ✅ Workflow terminé" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.git-check.outputs.changed }}" == "true" ]; then
+            echo "📝 Fichiers modifiés et commités." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "👍 Aucun changement nécessaire." >> $GITHUB_STEP_SUMMARY
+          fi

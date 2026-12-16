@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Bilan Financier">
+    <title>✦ Finance — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body data-page="finance">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Bilan Financier</div>
+                        <div class="page-sub" id="pageSub">Encaissements & Décaissements</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dd-avatar" id="ddAvatar">R</div>
+                            <div class="dd-info">
+                                <div class="dd-name" id="ddName">Utilisateur</div>
+                                <div class="dd-role" id="ddRole">Administrateur</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Mon compte</div>
+                            <a href="./profil.html" class="dropdown-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="item-label">Mon Profil<span class="item-desc">Informations personnelles</span></span>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item" onclick="switchUser()">
+                                <i class="bi bi-arrow-left-right"></i>
+                                <span class="item-label">Changer d'utilisateur</span>
+                            </button>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item danger" onclick="logoutUser()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="item-label">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+
+                <div class="finance-period-bar">
+                    <div class="fpb-label"><i class="bi bi-calendar-range"></i> Période :</div>
+                    <div class="fpb-buttons">
+                        <button class="fpb-btn active" data-period="all" onclick="setFinancePeriod('all')">Tout</button>
+                        <button class="fpb-btn" data-period="month" onclick="setFinancePeriod('month')">Ce mois</button>
+                        <button class="fpb-btn" data-period="quarter" onclick="setFinancePeriod('quarter')">Trimestre</button>
+                        <button class="fpb-btn" data-period="year" onclick="setFinancePeriod('year')">Année</button>
+                        <button class="fpb-btn" data-period="custom" onclick="openCustomPeriod()">Personnalisé</button>
+                    </div>
+                    <div class="fpb-current" id="fpbCurrent">Tout l'historique</div>
+                </div>
+
+                <div class="row row-4 mb-4" id="financeStats" style="margin-bottom:16px;">
+                    <div class="kpi kpi-clickable" onclick="openFinanceKpi('enc')">
+                        <div class="kpi-top">
+                            <div class="label">Total encaissé</div>
+                            <div class="icon" style="color:var(--success);">📥</div>
+                        </div>
+                        <div class="value" id="finTotalEnc" style="color:var(--success);">0 Ar</div>
+                        <div class="sub" id="finCountEnc">0 transaction(s)</div>
+                    </div>
+                    <div class="kpi kpi-clickable" onclick="openFinanceKpi('dec')">
+                        <div class="kpi-top">
+                            <div class="label">Total décaissé</div>
+                            <div class="icon" style="color:var(--danger);">📤</div>
+                        </div>
+                        <div class="value" id="finTotalDec" style="color:var(--danger);">0 Ar</div>
+                        <div class="sub" id="finCountDec">0 transaction(s)</div>
+                    </div>
+                    <div class="kpi kpi-clickable" onclick="openFinanceKpi('result')">
+                        <div class="kpi-top">
+                            <div class="label">Résultat net</div>
+                            <div class="icon" style="color:var(--primary-light);">💎</div>
+                        </div>
+                        <div class="value" id="finResult" style="color:var(--primary-light);">0 Ar</div>
+                        <div class="sub" id="finResultSub">Bénéfice</div>
+                    </div>
+                    <div class="kpi kpi-clickable" onclick="openFinanceKpi('marge')">
+                        <div class="kpi-top">
+                            <div class="label">Marge</div>
+                            <div class="icon" style="color:var(--gold);">📊</div>
+                        </div>
+                        <div class="value" id="finMarge" style="color:var(--gold);">0%</div>
+                        <div class="sub">Encaissé vs décaissé</div>
+                    </div>
+                </div>
+
+                <div class="row row-2 gap-3 mb-4" style="margin-bottom:16px;">
+                    <div class="chart-premium">
+                        <div class="chart-head">
+                            <div class="chart-title"><i class="bi bi-graph-up-arrow"></i> Évolution mensuelle (12 mois)</div>
+                        </div>
+                        <div class="chart-body"><canvas id="chartFinanceEvo" height="120"></canvas></div>
+                    </div>
+                    <div class="chart-premium">
+                        <div class="chart-head">
+                            <div class="chart-title"><i class="bi bi-pie-chart-fill"></i> Répartition par catégorie</div>
+                        </div>
+                        <div class="chart-body"><canvas id="chartFinanceCat" height="120"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="page active" id="page-finance">
+                    <div class="card-soft table-cards-mobile">
+                        <div class="head flex-between">
+                            <span>
+                                <i class="bi bi-cash-stack" style="color:var(--success);"></i>
+                                Transactions
+                                <span class="text-cosmic" style="margin-left:6px;font-weight:800;" id="financeCount">0</span>
+                            </span>
+                            <div class="flex gap-2" style="flex-wrap:wrap;">
+                                <button class="btn-export-excel" onclick="exportFinanceExcel()">
+                                    <i class="bi bi-file-earmark-excel"></i> Export
+                                </button>
+                                <button class="btn-pdf" onclick="printFinancePDF()">
+                                    <i class="bi bi-file-earmark-pdf-fill"></i> <span class="btn-label">Rapport PDF</span>
+                                </button>
+                                <button class="btn-esm" onclick="openTransactionModal()">
+                                    <i class="bi bi-plus-lg"></i> Nouvelle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <div class="search-wrap">
+                                <i class="bi bi-search"></i>
+                                <input type="text" id="financeSearch" placeholder="Rechercher (libellé, référence, catégorie...)" oninput="filterFinance()">
+                            </div>
+                            <div class="filter-wrap">
+                                <select id="financeTypeFilter" onchange="filterFinance()">
+                                    <option value="">Tous types</option>
+                                    <option value="ENCAISSEMENT">📥 Encaissements</option>
+                                    <option value="DECAISSEMENT">📤 Décaissements</option>
+                                </select>
+                                <select id="financeCategorieFilter" onchange="filterFinance()">
+                                    <option value="">Toutes catégories</option>
+                                </select>
+                                <select id="financeModeFilter" onchange="filterFinance()">
+                                    <option value="">Tous modes</option>
+                                    <option value="ESPECES">💵 Espèces</option>
+                                    <option value="VIREMENT">🏦 Virement</option>
+                                    <option value="MOBILE_MONEY">📱 Mobile Money</option>
+                                    <option value="CHEQUE">📝 Chèque</option>
+                                    <option value="CARTE">💳 Carte</option>
+                                </select>
+                                <button class="btn-reset" onclick="resetFiltersFinance()">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="body scroll-container">
+                            <div class="table-wrapper">
+                                <table class="table-esm">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Libellé</th>
+                                            <th>Catégorie</th>
+                                            <th>Mode</th>
+                                            <th class="amount-header">Montant</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="financeContainer">
+                                        <tr>
+                                            <td colspan="7" class="text-center text-faint" style="padding:16px;">
+                                                <i class="bi bi-cash-stack" style="font-size:20px;display:block;margin-bottom:6px;opacity:0.3;"></i>
+                                                <span>Aucune transaction</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="transactionModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-cash-stack text-cosmic"></i>
+                <span id="transactionModalTitle">Nouvelle transaction</span>
+            </div>
+            <form id="transactionForm" onsubmit="saveTransaction(event)">
+                <input type="hidden" id="transactionEditId">
+
+                <div class="form-group">
+                    <label class="form-label">Type *</label>
+                    <div class="type-picker">
+                        <label class="type-option enc">
+                            <input type="radio" name="trType" value="ENCAISSEMENT" checked>
+                            <div class="to-content">
+                                <i class="bi bi-arrow-down-circle-fill"></i>
+                                <div>Encaissement</div>
+                            </div>
+                        </label>
+                        <label class="type-option dec">
+                            <input type="radio" name="trType" value="DECAISSEMENT">
+                            <div class="to-content">
+                                <i class="bi bi-arrow-up-circle-fill"></i>
+                                <div>Décaissement</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Libellé *</label>
+                    <input type="text" id="trLibelle" class="form-control" required placeholder="Ex: Acompte mariage RAKOTO">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Montant (Ar) *</label>
+                        <input type="number" id="trMontant" class="form-control num" required min="0" step="any" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date *</label>
+                        <input type="date" id="trDate" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Catégorie</label>
+                        <input type="text" id="trCategorie" class="form-control" list="categoriesList" placeholder="Vente, achat, salaire...">
+                        <datalist id="categoriesList">
+                            <option value="VENTE">
+                            <option value="ACOMPTE">
+                            <option value="SOLDE">
+                            <option value="ACHAT">
+                            <option value="SALAIRE">
+                            <option value="LOYER">
+                            <option value="MATERIEL">
+                            <option value="INGREDIENT">
+                            <option value="TRANSPORT">
+                            <option value="IMPOT">
+                            <option value="AUTRE">
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mode de paiement</label>
+                        <select id="trMode" class="form-control">
+                            <option value="ESPECES">💵 Espèces</option>
+                            <option value="VIREMENT">🏦 Virement</option>
+                            <option value="MOBILE_MONEY">📱 Mobile Money</option>
+                            <option value="CHEQUE">📝 Chèque</option>
+                            <option value="CARTE">💳 Carte</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Compte</label>
+                        <input type="text" id="trCompte" class="form-control" placeholder="Caisse, Banque...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tiers (client/fournisseur)</label>
+                        <input type="text" id="trTiers" class="form-control" placeholder="Nom du tiers">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Référence</label>
+                    <input type="text" id="trReference" class="form-control" placeholder="N° facture, chèque...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="trDescription" class="form-control" rows="2" placeholder="Détails supplémentaires..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-esm" style="flex:1;">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn-ghost" onclick="closeModal('transactionModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="detailTransactionModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-info-circle text-cosmic"></i>
+                <span id="detailTransactionModalType">Détail de la transaction</span>
+            </div>
+            <div id="detailTransactionModalBody"></div>
+            <div class="detail-actions" id="detailTransactionModalActions"></div>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="customPeriodModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-calendar-range text-cosmic"></i>
+                <span>Période personnalisée</span>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Du</label>
+                    <input type="date" id="customPeriodStart" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Au</label>
+                    <input type="date" id="customPeriodEnd" class="form-control">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-esm" style="flex:1;" onclick="applyCustomPeriod()">
+                    <i class="bi bi-check-lg"></i> Appliquer
+                </button>
+                <button class="btn-ghost" onclick="closeModal('customPeriodModal')">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/pdf-helpers.js"></script>
+    <script src="./js/page-finance.js"></script>
+</body>
+</html>

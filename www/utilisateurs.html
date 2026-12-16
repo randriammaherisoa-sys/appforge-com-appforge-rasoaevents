@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Gestion des utilisateurs">
+    <title>✦ Utilisateurs — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="utilisateurs">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Utilisateurs</div>
+                        <div class="page-sub" id="pageSub">Gestion des accès</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dd-avatar" id="ddAvatar">R</div>
+                            <div class="dd-info">
+                                <div class="dd-name" id="ddName">Utilisateur</div>
+                                <div class="dd-role" id="ddRole">Administrateur</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Mon compte</div>
+                            <a href="./profil.html" class="dropdown-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="item-label">Mon Profil<span class="item-desc">Informations personnelles</span></span>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item" onclick="switchUser()">
+                                <i class="bi bi-arrow-left-right"></i>
+                                <span class="item-label">Changer d'utilisateur</span>
+                            </button>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item danger" onclick="logoutUser()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="item-label">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+
+                <div class="users-hero">
+                    <div class="uh-left">
+                        <div class="uh-title">Utilisateurs <span id="usersCountHero">0</span></div>
+                        <div class="uh-sub">Gérez les accès à Rasoa Events</div>
+                    </div>
+                    <button class="btn-esm uh-new-btn" onclick="openUserModal()">
+                        <i class="bi bi-person-plus"></i> Nouvel utilisateur
+                    </button>
+                </div>
+
+                <div class="users-kpis" id="usersKpis">
+                    <div class="uk-card admin" data-role="ADMIN" onclick="filterUsersByRole('ADMIN')">
+                        <div class="uk-icon"><i class="bi bi-shield-fill-check"></i></div>
+                        <div class="uk-info">
+                            <div class="uk-val" id="usersAdminCount">0</div>
+                            <div class="uk-lbl">Administrateurs</div>
+                        </div>
+                    </div>
+                    <div class="uk-card manager" data-role="MANAGER" onclick="filterUsersByRole('MANAGER')">
+                        <div class="uk-icon"><i class="bi bi-person-badge-fill"></i></div>
+                        <div class="uk-info">
+                            <div class="uk-val" id="usersManagerCount">0</div>
+                            <div class="uk-lbl">Managers</div>
+                        </div>
+                    </div>
+                    <div class="uk-card employe" data-role="EMPLOYE" onclick="filterUsersByRole('EMPLOYE')">
+                        <div class="uk-icon"><i class="bi bi-person-fill"></i></div>
+                        <div class="uk-info">
+                            <div class="uk-val" id="usersEmployeCount">0</div>
+                            <div class="uk-lbl">Employés</div>
+                        </div>
+                    </div>
+                    <div class="uk-card fournisseur" data-role="FOURNISSEUR" onclick="filterUsersByRole('FOURNISSEUR')">
+                        <div class="uk-icon"><i class="bi bi-truck"></i></div>
+                        <div class="uk-info">
+                            <div class="uk-val" id="usersFournisseurCount">0</div>
+                            <div class="uk-lbl">Fournisseurs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page active" id="page-utilisateurs">
+                    <div class="card-soft table-cards-mobile">
+                        <div class="head flex-between" style="flex-wrap:wrap;gap:8px;">
+                            <span>
+                                <i class="bi bi-people-fill" style="color:var(--success);"></i>
+                                Utilisateurs
+                                <span class="text-cosmic" style="margin-left:6px;font-weight:800;" id="usersCount">0</span>
+                            </span>
+                        </div>
+
+                        <div class="table-toolbar" style="flex-wrap:wrap;">
+                            <div class="search-wrap" style="flex:1;min-width:200px;">
+                                <i class="bi bi-search"></i>
+                                <input type="text" id="usersSearch" placeholder="Rechercher (nom, email...)" oninput="filterUsers()">
+                            </div>
+                            <select id="usersRoleFilter" style="min-width:150px;" onchange="filterUsers()">
+                                <option value="">🎭 Tous les rôles</option>
+                                <option value="ADMIN">🛡️ Administrateur</option>
+                                <option value="MANAGER">💼 Manager</option>
+                                <option value="EMPLOYE">👤 Employé</option>
+                                <option value="FOURNISSEUR">🚚 Fournisseur</option>
+                            </select>
+                            <button class="btn-reset" onclick="resetFiltersUsers()">
+                                <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+                            </button>
+                        </div>
+
+                        <div class="body scroll-container">
+                            <div class="table-wrapper">
+                                <table class="table-esm">
+                                    <thead>
+                                        <tr>
+                                            <th>Utilisateur</th>
+                                            <th>Email</th>
+                                            <th>Rôle</th>
+                                            <th>Dernière connexion</th>
+                                            <th>Statut</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersContainer">
+                                        <tr>
+                                            <td colspan="6" class="text-center text-faint" style="padding:16px;">
+                                                <i class="bi bi-people-fill" style="font-size:20px;display:block;margin-bottom:6px;opacity:0.3;"></i>
+                                                <span>Chargement des utilisateurs...</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="userModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-person-plus text-cosmic"></i>
+                <span id="userModalTitle">Nouvel utilisateur</span>
+            </div>
+            <form id="userForm" onsubmit="saveUser(event)">
+                <input type="hidden" id="userEditId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nom complet *</label>
+                        <input type="text" id="userFullName" class="form-control" required placeholder="Ex: Jean Rakoto">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" id="userEmail" class="form-control" required placeholder="exemple@rasoa.mg">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Rôle *</label>
+                    <select id="userRole" class="form-control" required>
+                        <option value="EMPLOYE">👤 Employé</option>
+                        <option value="MANAGER">💼 Manager</option>
+                        <option value="ADMIN">🛡️ Administrateur</option>
+                        <option value="FOURNISSEUR">🚚 Fournisseur</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" id="userPasswordLabel">Mot de passe *</label>
+                    <div style="position:relative;">
+                        <input type="password" id="userPassword" class="form-control" placeholder="Min. 6 caractères" style="padding-right:44px;">
+                        <button type="button" class="toggle-pass-btn" onclick="toggleUserPassword()" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-dim);cursor:pointer;padding:8px;font-size:16px;">
+                            <i class="bi bi-eye" id="userPasswordToggleIcon"></i>
+                        </button>
+                    </div>
+                    <div style="font-size:10px;color:var(--text-faint);margin-top:4px;" id="userPasswordHint">
+                        Laissez vide pour ne pas modifier (en mode édition)
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-esm" style="flex:1;">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn-ghost" onclick="closeModal('userModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="detailUserModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-person-circle text-cosmic"></i>
+                <span>Détail de l'utilisateur</span>
+            </div>
+            <div id="detailUserModalBody"></div>
+            <div class="detail-actions" id="detailUserModalActions"></div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/page-utilisateurs.js"></script>
+</body>
+</html>

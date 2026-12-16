@@ -1,0 +1,60 @@
+# ============================================================
+# RASOA EVENTS — Redirections
+# Fichier : _redirects
+# Plateforme : Netlify / Cloudflare Pages
+# ============================================================
+
+# ---------- Redirection racine ----------
+/                /hub.html            200
+
+# ---------- Redirections sans extension → .html ----------
+/login           /login.html          200
+/hub             /hub.html            200
+/aujourdhui      /aujourdhui.html     200
+/dashboard       /dashboard.html      200
+/clients         /clients.html        200
+/commandes       /commandes.html      200
+/devis           /devis.html          200
+/factures        /factures.html       200
+/finance         /finance.html        200
+/recettes        /recettes.html       200
+/planning        /planning.html       200
+/calendrier      /calendrier.html     200
+/employes        /employes.html       200
+/utilisateurs    /utilisateurs.html   200
+/fournisseurs    /fournisseurs.html   200
+/parametres      /parametres.html     200
+/profil          /profil.html         200
+/client-acces    /client-acces.html   200
+/fournisseur-acces /fournisseur-acces.html 200
+
+# ---------- Alias / anciennes routes ----------
+/home            /hub.html            301
+/index           /hub.html            301
+/tableau-bord    /dashboard.html      301
+/tableau         /dashboard.html      301
+/evenements      /commandes.html      301
+/events          /commandes.html      301
+/facturation     /factures.html       301
+/devis-list      /devis.html          301
+/rh              /employes.html       301
+/staff           /employes.html       301
+/users           /utilisateurs.html   301
+/settings        /parametres.html     301
+/paramètres      /parametres.html     301
+/planning-global /planning.html       301
+
+# ---------- Rediriger les .html vers URLs propres (optionnel, décommenter si voulu) ----------
+# /index.html      /                 301
+# /hub.html        /                 301
+
+# ---------- Service Worker et Manifest ----------
+/service-worker.js   /service-worker.js   200
+/manifest.json       /manifest.json       200
+
+# ---------- Sécurité : empêcher indexation des pages privées ----------
+/client-acces*       /client-acces.html   200
+/fournisseur-acces*  /fournisseur-acces.html 200
+
+# ---------- Fallback 404 ----------
+/*               /404.html             404

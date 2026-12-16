@@ -1,0 +1,299 @@
+/* ============================================================
+   RASOA EVENTS — PREMIUM (look & feel avancé)
+   Fichier : css/premium.css
+   Version : 1.0
+   ============================================================ */
+
+/* ============================================================
+   1. GRADIENT BORDERS PREMIUM
+   ============================================================ */
+.premium-border {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+}
+
+.premium-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+    var(--c-primary),
+    var(--c-secondary),
+    var(--c-ocean),
+    var(--c-primary));
+  background-size: 300% 300%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: gradientRotate 6s linear infinite;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+@keyframes gradientRotate {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ============================================================
+   2. HOVER TILT 3D
+   ============================================================ */
+.tilt-3d {
+  transform-style: preserve-3d;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.tilt-3d:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateZ(10px);
+}
+
+/* ============================================================
+   3. GLASS CARD PREMIUM
+   ============================================================ */
+.glass-premium {
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-premium::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.08),
+    transparent 50%
+  );
+  pointer-events: none;
+  animation: glassFloat 20s ease-in-out infinite;
+}
+
+@keyframes glassFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-10%, -10%); }
+}
+
+/* ============================================================
+   4. NEON GLOW — Titres
+   ============================================================ */
+.neon-text {
+  text-shadow:
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 20px currentColor,
+    0 0 40px currentColor;
+}
+
+.neon-text-soft {
+  text-shadow:
+    0 0 8px rgba(139, 92, 246, 0.4),
+    0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+/* ============================================================
+   5. KPI PREMIUM — Effet 3D au survol
+   ============================================================ */
+.kpi-premium {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.kpi-premium::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--grad-signature);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform var(--duration-slow) var(--ease-bounce);
+  opacity: 0.8;
+}
+
+.kpi-premium:hover::after {
+  transform: scaleX(1);
+}
+
+/* ============================================================
+   6. HEADER PREMIUM — Effet scan
+   ============================================================ */
+.header-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.header-scan::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.15),
+    transparent
+  );
+  animation: headerScan 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes headerScan {
+  0%, 100% { left: -100%; }
+  50%      { left: 150%; }
+}
+
+/* ============================================================
+   7. STAGGERED LINES — Tableaux premium
+   ============================================================ */
+.table-esm tbody tr {
+  position: relative;
+}
+
+.table-esm tbody tr::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--grad-signature);
+  transform: scaleY(0);
+  transition: transform var(--duration-normal) var(--ease-bounce);
+  border-radius: 0 3px 3px 0;
+}
+
+.table-esm tbody tr:hover::before {
+  transform: scaleY(1);
+}
+
+/* ============================================================
+   8. ICÔNES ANIMÉES
+   ============================================================ */
+.icon-pulse {
+  animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50%      { transform: scale(1.1); filter: brightness(1.3); }
+}
+
+.icon-glow {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* ============================================================
+   9. AVATAR PREMIUM — Halo rotatif
+   ============================================================ */
+.avatar-halo {
+  position: relative;
+}
+
+.avatar-halo::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    var(--c-primary),
+    var(--c-secondary),
+    var(--c-ocean),
+    transparent
+  );
+  animation: avatarHaloRotate 4s linear infinite;
+  z-index: -1;
+  filter: blur(6px);
+  opacity: 0.7;
+}
+
+@keyframes avatarHaloRotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   10. BOUTONS PREMIUM — Effet 3D
+   ============================================================ */
+.btn-premium {
+  position: relative;
+  padding: var(--space-3) var(--space-6);
+  background: var(--grad-signature);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-size: var(--text-small);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 4px 0 rgba(108, 43, 217, 0.6),
+    0 8px 20px -6px rgba(139, 92, 246, 0.6);
+  transition: all var(--duration-normal) var(--ease-bounce);
+}
+
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 rgba(108, 43, 217, 0.6),
+    0 12px 28px -6px rgba(139, 92, 246, 0.8);
+}
+
+.btn-premium:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 rgba(108, 43, 217, 0.6),
+    0 4px 12px -4px rgba(139, 92, 246, 0.6);
+}
+
+/* ============================================================
+   11. MASK FADE — Listes qui débordent
+   ============================================================ */
+.mask-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+.mask-fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 80%, transparent 100%);
+          mask-image: linear-gradient(to right, #000 80%, transparent 100%);
+}
+
+/* ============================================================
+   12. THÈME CLAIR — Adaptation
+   ============================================================ */
+[data-theme="light"] .glass-premium {
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.7));
+  border-color: rgba(108, 43, 217, 0.15);
+}
+
+[data-theme="light"] .premium-border {
+  background: #ffffff;
+}

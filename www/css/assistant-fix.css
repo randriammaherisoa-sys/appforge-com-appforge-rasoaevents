@@ -1,0 +1,315 @@
+/* ============================================================
+   RASOA EVENTS — Assistant contextuel V2 (enrichi)
+   Fichier : css/assistant-fix.css
+   ============================================================ */
+
+/* ============================================================
+   1. BOUTON "?" — Repositionné
+   ============================================================ */
+.contextual-assistant {
+    position: fixed !important;
+    right: 24px !important;
+    left: auto !important;
+    bottom: 24px !important;
+    top: auto !important;
+
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    cursor: pointer !important;
+    z-index: 9998 !important;
+
+    box-shadow:
+        0 10px 30px -8px rgba(139, 92, 246, 0.7),
+        0 0 0 4px rgba(139, 92, 246, 0.12) !important;
+
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease !important;
+}
+
+.contextual-assistant:hover {
+    transform: scale(1.1) rotate(-8deg) !important;
+    box-shadow:
+        0 16px 40px -8px rgba(139, 92, 246, 0.9),
+        0 0 0 6px rgba(139, 92, 246, 0.18) !important;
+}
+
+.contextual-assistant:active {
+    transform: scale(0.95) !important;
+}
+
+/* ============================================================
+   2. POPUP ENRICHIE — Sections + Raccourcis
+   ============================================================ */
+.assistant-popup {
+    position: fixed !important;
+    right: 24px !important;
+    left: auto !important;
+    bottom: 84px !important;
+    top: auto !important;
+
+    width: min(420px, calc(100vw - 48px)) !important;
+    max-width: 420px !important;
+    max-height: min(75vh, 640px) !important;
+
+    background: linear-gradient(160deg, #1c1c30 0%, #121223 100%) !important;
+    border: 1px solid rgba(139, 92, 246, 0.3) !important;
+    border-radius: 20px !important;
+
+    box-shadow:
+        0 24px 60px -12px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(139, 92, 246, 0.15) inset,
+        0 0 60px -20px rgba(139, 92, 246, 0.6) !important;
+
+    z-index: 9999 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+
+    transform-origin: bottom right !important;
+    animation: assistantPopupUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+@keyframes assistantPopupUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.assistant-popup::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: -10px !important;
+    right: 24px !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 10px solid transparent !important;
+    border-right: 10px solid transparent !important;
+    border-top: 10px solid #1c1c30 !important;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3)) !important;
+}
+
+/* Header */
+.assistant-popup__header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    background: linear-gradient(90deg, rgba(139, 92, 246, 0.12), transparent) !important;
+    flex-shrink: 0 !important;
+}
+
+.assistant-popup__header h4 {
+    margin: 0 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    letter-spacing: 0.02em !important;
+}
+
+.assistant-popup__close {
+    background: none !important;
+    border: none !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    padding: 6px !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+    flex-shrink: 0 !important;
+}
+
+.assistant-popup__close:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #fca5a5 !important;
+}
+
+/* Body scrollable */
+.assistant-popup__body {
+    padding: 18px 20px !important;
+    font-size: 12.5px !important;
+    color: #e5e5ef !important;
+    line-height: 1.6 !important;
+    overflow-y: auto !important;
+    flex: 1 1 auto !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+.assistant-popup__body p {
+    margin: 0 !important;
+}
+
+/* Sections d'aide */
+.assistant-popup__sections {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+}
+
+.assistant-help-section {
+    display: flex !important;
+    gap: 12px !important;
+    padding: 12px 14px !important;
+    background: rgba(139, 92, 246, 0.06) !important;
+    border-left: 3px solid #8b5cf6 !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease !important;
+}
+
+.assistant-help-section:hover {
+    background: rgba(139, 92, 246, 0.1) !important;
+    transform: translateX(2px) !important;
+}
+
+.ahs-icon {
+    font-size: 20px !important;
+    flex-shrink: 0 !important;
+    width: 28px !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+}
+
+.ahs-content {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.ahs-title {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    margin-bottom: 4px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+}
+
+.ahs-text {
+    font-size: 12px !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    line-height: 1.5 !important;
+}
+
+/* Bloc Raccourcis */
+.assistant-popup__tips {
+    padding: 12px 14px !important;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(236, 72, 153, 0.06)) !important;
+    border-left: 3px solid #f59e0b !important;
+    border-radius: 10px !important;
+    margin-top: 4px !important;
+}
+
+.assistant-popup__tips strong {
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: #fcd34d !important;
+    display: block !important;
+    margin-bottom: 8px !important;
+    font-weight: 800 !important;
+}
+
+.assistant-popup__tips ul {
+    margin: 0 !important;
+    padding-left: 18px !important;
+    font-size: 11.5px !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    list-style: disc !important;
+}
+
+.assistant-popup__tips li {
+    margin-bottom: 5px !important;
+    line-height: 1.5 !important;
+}
+
+/* ============================================================
+   3. MOBILE
+   ============================================================ */
+@media (max-width: 640px) {
+    .contextual-assistant {
+        right: 24px !important;
+        bottom: 92px !important;
+        left: auto !important;
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 20px !important;
+    }
+
+    .assistant-popup {
+        right: 16px !important;
+        left: 16px !important;
+        bottom: 148px !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: 60vh !important;
+    }
+
+    .assistant-popup::after {
+        right: 22px !important;
+    }
+}
+
+/* ============================================================
+   4. THÈME CLAIR
+   ============================================================ */
+[data-theme="light"] .assistant-popup {
+    background: linear-gradient(160deg, #ffffff 0%, #faf9fc 100%) !important;
+    border-color: rgba(124, 58, 237, 0.2) !important;
+    box-shadow:
+        0 24px 60px -12px rgba(20, 20, 60, 0.25),
+        0 0 60px -20px rgba(124, 58, 237, 0.4) !important;
+}
+
+[data-theme="light"] .assistant-popup::after {
+    border-top-color: #ffffff !important;
+}
+
+[data-theme="light"] .assistant-popup__header h4 {
+    color: #1a1030 !important;
+}
+
+[data-theme="light"] .assistant-popup__body {
+    color: #1a1030 !important;
+}
+
+[data-theme="light"] .assistant-help-section {
+    background: rgba(124, 58, 237, 0.05) !important;
+}
+
+[data-theme="light"] .ahs-title {
+    color: #1a1030 !important;
+}
+
+[data-theme="light"] .ahs-text {
+    color: rgba(26, 16, 48, 0.75) !important;
+}
+
+[data-theme="light"] .assistant-popup__tips {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.08), rgba(219, 39, 119, 0.05)) !important;
+}
+
+[data-theme="light"] .assistant-popup__tips strong {
+    color: #b45309 !important;
+}
+
+[data-theme="light"] .assistant-popup__tips ul {
+    color: rgba(26, 16, 48, 0.75) !important;
+}

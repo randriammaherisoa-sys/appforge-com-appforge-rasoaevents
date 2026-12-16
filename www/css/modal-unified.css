@@ -1,0 +1,657 @@
+/* ============================================================
+   RASOA EVENTS — Modales UNIFIÉES (v3.0)
+   Fichier : css/modal-unified.css
+   ⚠️ Charger EN DERNIER après theme-fix.css
+   ⚠️ Ne touche PAS #avatarModal (isolée)
+   ============================================================ */
+
+/* ============================================================
+   1. VARIABLES
+   ============================================================ */
+:root {
+    --mu-bg: #12121c;
+    --mu-header-bg: #1a1a28;
+    --mu-footer-bg: #12121c;
+    --mu-border: rgba(139, 92, 246, 0.25);
+    --mu-divider: rgba(255, 255, 255, 0.06);
+    --mu-text: #ffffff;
+    --mu-muted: rgba(255, 255, 255, 0.65);
+    --mu-faint: rgba(255, 255, 255, 0.4);
+    --mu-label: #c4b5fd;
+    --mu-input-bg: rgba(0, 0, 0, 0.35);
+    --mu-input-border: rgba(255, 255, 255, 0.1);
+    --mu-input-text: #ffffff;
+}
+
+[data-theme="light"] {
+    --mu-bg: #ffffff;
+    --mu-header-bg: #f9f7ff;
+    --mu-footer-bg: #ffffff;
+    --mu-border: rgba(108, 43, 217, 0.15);
+    --mu-divider: rgba(108, 43, 217, 0.1);
+    --mu-text: #1a1030;
+    --mu-muted: rgba(26, 16, 48, 0.65);
+    --mu-faint: rgba(26, 16, 48, 0.45);
+    --mu-label: #5b21b6;
+    --mu-input-bg: #ffffff;
+    --mu-input-border: rgba(108, 43, 217, 0.2);
+    --mu-input-text: #1a1030;
+}
+
+/* ============================================================
+   2. BODY LOCK
+   ============================================================ */
+body.modal-open { overflow: hidden !important; }
+
+/* ============================================================
+   3. OVERLAY (sauf avatar)
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    background: rgba(0, 0, 0, 0.78) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    overflow: hidden !important;
+}
+
+body .modal-ultra:not(#avatarModal).active,
+body .modal-ultra:not(#avatarModal).open {
+    display: flex !important;
+}
+
+/* ============================================================
+   4. CARTE
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    max-height: 92vh !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: var(--mu-bg) !important;
+    border: 1px solid var(--mu-border) !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow:
+        0 40px 100px -20px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset !important;
+    animation: muIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes muIn {
+    from { opacity: 0; transform: scale(0.94) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+        transparent 0%, #8b5cf6 30%, #06b6d4 50%, #ec4899 70%, transparent 100%);
+    background-size: 200% 100%;
+    animation: muTop 4s linear infinite;
+    z-index: 20;
+    pointer-events: none;
+}
+
+@keyframes muTop {
+    0%   { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* ============================================================
+   5. HEADER
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content > .modal-title,
+body .modal-ultra:not(#avatarModal) > .modal-content > .modal-header-custom {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    min-height: 68px !important;
+    padding: 16px 24px !important;
+    margin: 0 !important;
+    background: var(--mu-header-bg) !important;
+    border-bottom: 1px solid var(--mu-divider) !important;
+    border-radius: 0 !important;
+    font-family: 'Anton', 'Montserrat', sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.02em !important;
+    color: var(--mu-text) !important;
+    z-index: 10 !important;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .modal-title::after {
+    display: none !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .modal-title > i,
+body .modal-ultra:not(#avatarModal) > .modal-content > .modal-header-custom > i {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    font-size: 18px !important;
+    box-shadow: 0 8px 22px -6px rgba(139, 92, 246, 0.6) !important;
+    flex-shrink: 0 !important;
+}
+
+/* ============================================================
+   6. BODY (scrollable)
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content > form,
+body .modal-ultra:not(#avatarModal) > .modal-content > .modal-body-custom,
+body .modal-ultra:not(#avatarModal) > .modal-content > [id$="Body"],
+body .modal-ultra:not(#avatarModal) > .modal-content > #sectionBody,
+body .modal-ultra:not(#avatarModal) > .modal-content > #clientDetailBody,
+body .modal-ultra:not(#avatarModal) > .modal-content > #missionDetailBody {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    padding: 22px 24px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    color: var(--mu-text) !important;
+    display: block !important;
+}
+
+/* ============================================================
+   7. FOOTER
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions,
+body .modal-ultra:not(#avatarModal) > .modal-content > .form-actions,
+body .modal-ultra:not(#avatarModal) > .modal-content > .modal-footer-custom {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 14px 24px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 !important;
+    background: var(--mu-footer-bg) !important;
+    border-top: 1px solid var(--mu-divider) !important;
+    border-radius: 0 !important;
+    z-index: 10 !important;
+    box-shadow: 0 -6px 20px -10px rgba(0, 0, 0, 0.3) !important;
+    position: relative !important;
+    bottom: auto !important;
+    top: auto !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions {
+    flex-shrink: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+    gap: 10px !important;
+    padding: 14px 24px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 !important;
+    background: var(--mu-footer-bg) !important;
+    border-top: 1px solid var(--mu-divider) !important;
+    border-radius: 0 !important;
+    z-index: 10 !important;
+    box-shadow: 0 -6px 20px -10px rgba(0, 0, 0, 0.3) !important;
+    position: relative !important;
+    bottom: auto !important;
+    top: auto !important;
+}
+
+/* ============================================================
+   8. BOUTONS DE FOOTER
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions > *,
+body .modal-ultra:not(#avatarModal) > .modal-content > .form-actions > *,
+body .modal-ultra:not(#avatarModal) > .modal-content > .modal-footer-custom > * {
+    flex: 1 1 auto !important;
+    min-height: 48px !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0 16px !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > * {
+    min-height: 48px !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9) !important;
+    border: none !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0 14px !important;
+    transition: all 0.3s ease !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > *:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 26px -8px rgba(139, 92, 246, 0.6) !important;
+    filter: brightness(1.1) !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > * i {
+    color: #ffffff !important;
+    font-size: 14px !important;
+    flex-shrink: 0 !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="PDF"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="pdf"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > .btn-pdf {
+    background: linear-gradient(135deg, #f43f5e, #e11d48) !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.15) !important;
+    color: var(--mu-text) !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"] i,
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"] i {
+    color: var(--mu-text) !important;
+}
+
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"],
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"] {
+    background: #f9f7ff !important;
+    border-color: rgba(108, 43, 217, 0.2) !important;
+    color: #5b21b6 !important;
+}
+
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"] i,
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"] i {
+    color: #5b21b6 !important;
+}
+
+/* ============================================================
+   9. LABELS
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) .form-label,
+body .modal-ultra:not(#avatarModal) label {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    color: var(--mu-label) !important;
+    margin-bottom: 8px !important;
+    background: transparent !important;
+}
+
+/* ============================================================
+   10. INPUTS
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) .form-control,
+body .modal-ultra:not(#avatarModal) > .modal-content input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]),
+body .modal-ultra:not(#avatarModal) > .modal-content select,
+body .modal-ultra:not(#avatarModal) > .modal-content textarea {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    background: var(--mu-input-bg) !important;
+    color: var(--mu-input-text) !important;
+    border: 1.5px solid var(--mu-input-border) !important;
+    border-radius: 12px !important;
+    font-family: 'Montserrat', system-ui, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    min-height: 50px !important;
+    transition: all 0.25s ease !important;
+    box-shadow: none !important;
+    line-height: 1.5 !important;
+    box-sizing: border-box !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content textarea {
+    min-height: 100px !important;
+    resize: vertical !important;
+    padding: 14px 16px !important;
+}
+
+body .modal-ultra:not(#avatarModal) .form-control::placeholder,
+body .modal-ultra:not(#avatarModal) > .modal-content input::placeholder,
+body .modal-ultra:not(#avatarModal) > .modal-content textarea::placeholder {
+    color: var(--mu-faint) !important;
+    opacity: 1 !important;
+}
+
+body .modal-ultra:not(#avatarModal) .form-control:focus,
+body .modal-ultra:not(#avatarModal) > .modal-content input:focus,
+body .modal-ultra:not(#avatarModal) > .modal-content select:focus,
+body .modal-ultra:not(#avatarModal) > .modal-content textarea:focus {
+    outline: none !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15) !important;
+}
+
+/* ============================================================
+   11. DETAIL-ROW
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) .detail-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid var(--mu-divider) !important;
+    flex-wrap: wrap !important;
+}
+
+body .modal-ultra:not(#avatarModal) .detail-row:last-child {
+    border-bottom: none !important;
+}
+
+body .modal-ultra:not(#avatarModal) .detail-row .label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    color: var(--mu-label) !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+}
+
+body .modal-ultra:not(#avatarModal) .detail-row .value {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--mu-text) !important;
+    text-align: right !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+    background: transparent !important;
+}
+
+/* ============================================================
+   12. SECTIONS
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) .section-block-title,
+body .modal-ultra:not(#avatarModal) .recette-section-title,
+body .modal-ultra:not(#avatarModal) > .modal-content h4 {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    color: var(--mu-label) !important;
+    margin: 20px 0 12px 0 !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid var(--mu-divider) !important;
+    background: transparent !important;
+}
+
+/* ============================================================
+   13. FORM-ROW
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) .form-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+}
+
+body .modal-ultra:not(#avatarModal) .form-group {
+    margin-bottom: 16px !important;
+}
+
+body .modal-ultra:not(#avatarModal) .form-group:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* ============================================================
+   14. HINTS
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) .field-hint {
+    font-size: 11px !important;
+    color: var(--mu-muted) !important;
+    margin-top: 6px !important;
+    line-height: 1.4 !important;
+    background: transparent !important;
+}
+
+/* ============================================================
+   15. LIGNES PRESTATIONS
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) .lignes-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    background: rgba(139, 92, 246, 0.04) !important;
+    border: 1px solid rgba(139, 92, 246, 0.15) !important;
+}
+
+body .modal-ultra:not(#avatarModal) .lignes-container .ligne-row {
+    display: grid !important;
+    grid-template-columns: 2fr 0.7fr 1fr 1fr auto !important;
+    gap: 6px !important;
+    align-items: center !important;
+    padding: 10px !important;
+    border-radius: 10px !important;
+    background: var(--mu-input-bg) !important;
+    border: 1px solid var(--mu-input-border) !important;
+}
+
+body .modal-ultra:not(#avatarModal) .lignes-total {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 16px 20px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05)) !important;
+    border: 1.5px solid rgba(212, 175, 55, 0.4) !important;
+    margin-top: 12px !important;
+}
+
+body .modal-ultra:not(#avatarModal) .lignes-total .label {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    color: #d4af37 !important;
+    background: transparent !important;
+}
+
+body .modal-ultra:not(#avatarModal) .lignes-total .value {
+    font-family: 'Anton', 'Bebas Neue', sans-serif !important;
+    font-size: 24px !important;
+    color: #d4af37 !important;
+    letter-spacing: 0.02em !important;
+    font-weight: 400 !important;
+    background: transparent !important;
+}
+
+/* ============================================================
+   16. FIX GRANDS VIDES
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content > div:empty:not([id]):not([class]) {
+    display: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > [id$="Body"] > div:first-child {
+    margin-top: 0 !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > [id$="Body"] > div:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* ============================================================
+   17. CONFIRM MODAL
+   ============================================================ */
+body .confirm-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    background: rgba(0, 0, 0, 0.78) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+}
+
+body .confirm-modal.open {
+    display: flex !important;
+}
+
+body .confirm-modal > .confirm-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    padding: 32px 28px 26px !important;
+    border-radius: 24px !important;
+    background: var(--mu-bg) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.85) !important;
+    text-align: center !important;
+    animation: muIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body .confirm-modal > .confirm-box h3 {
+    font-family: 'Anton', 'Montserrat', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 400 !important;
+    color: var(--mu-text) !important;
+    margin: 0 0 10px !important;
+    letter-spacing: 0.02em !important;
+}
+
+body .confirm-modal > .confirm-box p {
+    font-size: 14px !important;
+    color: var(--mu-muted) !important;
+    margin: 0 0 24px !important;
+    line-height: 1.6 !important;
+    white-space: pre-line !important;
+}
+
+body .confirm-modal > .confirm-box .actions {
+    display: flex !important;
+    gap: 10px !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+}
+
+body .confirm-modal > .confirm-box .actions button {
+    flex: 1 1 auto !important;
+    min-height: 48px !important;
+    padding: 12px 22px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+}
+
+/* ============================================================
+   18. RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+    body .modal-ultra:not(#avatarModal) {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) > .modal-content {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) > .modal-content > .modal-title,
+    body .modal-ultra:not(#avatarModal) > .modal-content > .modal-header-custom {
+        min-height: 60px !important;
+        padding: 14px 18px !important;
+        font-size: 17px !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) > .modal-content > .modal-title > i {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        font-size: 16px !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) > .modal-content > form,
+    body .modal-ultra:not(#avatarModal) > .modal-content > [id$="Body"] {
+        padding: 16px !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions,
+    body .modal-ultra:not(#avatarModal) > .modal-content > .form-actions,
+    body .modal-ultra:not(#avatarModal) > .modal-content > .modal-footer-custom {
+        flex-direction: column-reverse !important;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions > *,
+    body .modal-ultra:not(#avatarModal) > .modal-content > .form-actions > *,
+    body .modal-ultra:not(#avatarModal) > .modal-content > .modal-footer-custom > * {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions {
+        grid-template-columns: 1fr 1fr !important;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) .detail-row {
+        flex-direction: column !important;
+        gap: 4px !important;
+    }
+
+    body .modal-ultra:not(#avatarModal) .detail-row .value {
+        text-align: left !important;
+    }
+}

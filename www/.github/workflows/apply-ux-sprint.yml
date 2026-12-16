@@ -1,0 +1,36 @@
+name: Apply UX Sprint
+
+on:
+  push:
+    paths:
+      - 'tools/apply-ux-sprint.py'
+      - '.github/workflows/apply-ux-sprint.yml'
+  workflow_dispatch:
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run apply-ux-sprint
+        run: python tools/apply-ux-sprint.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "feat(ux): apply 8 UX/UI sprints (design tokens, animations, navigation, mobile, a11y, premium)"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

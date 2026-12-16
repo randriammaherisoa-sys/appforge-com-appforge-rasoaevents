@@ -1,0 +1,380 @@
+/* ============================================================
+   RASOA EVENTS — Mobile Perfect (version SAFE)
+   Fichier : css/mobile-perfect.css
+   ⚠️ Version corrigée : sans position:fixed ni touch-action:none
+   ============================================================ */
+
+/* ============================================================
+   1. VARIABLES
+   ============================================================ */
+:root {
+    --safe-top:    env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left:   env(safe-area-inset-left, 0px);
+    --safe-right:  env(safe-area-inset-right, 0px);
+    --tap-min: 44px;
+}
+
+/* ============================================================
+   2. ANTI-DÉBORDEMENT HORIZONTAL (safe)
+   ============================================================ */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Empêcher zoom auto iOS */
+@media (max-width: 767px) {
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+/* ============================================================
+   3. TAP TARGETS ≥ 44px
+   ============================================================ */
+@media (max-width: 767px) {
+    button,
+    .btn-esm,
+    .btn-ghost,
+    .btn-pdf,
+    .btn-print-pdf,
+    .btn-export-excel,
+    .btn-card-details,
+    .btn-detail,
+    .btn-reset,
+    .btn-see-all,
+    .topbar-tab,
+    .topbar-icon,
+    .menu-toggle,
+    .search-trigger,
+    .notif-btn,
+    .chat-topbar-btn,
+    a[role="button"] {
+        min-height: var(--tap-min) !important;
+    }
+
+    .topbar-tab,
+    .topbar-icon,
+    .menu-toggle,
+    .search-trigger,
+    .notif-btn,
+    .chat-topbar-btn,
+    .btn-card-details.icon-only {
+        width: var(--tap-min) !important;
+        height: var(--tap-min) !important;
+        min-width: var(--tap-min) !important;
+        min-height: var(--tap-min) !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* ============================================================
+   4. TOPBAR MOBILE
+   ============================================================ */
+@media (max-width: 640px) {
+    .topbar {
+        padding: 8px 10px !important;
+        padding-top: calc(8px + var(--safe-top)) !important;
+        min-height: 56px !important;
+        gap: 6px !important;
+    }
+
+    .topbar .page-title {
+        font-size: 14px !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+    }
+
+    .topbar .page-sub { display: none !important; }
+
+    .topbar .user-chip {
+        padding: 2px !important;
+        max-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+    }
+
+    .topbar .user-chip .user-info { display: none !important; }
+    .topbar .user-chip .avatar {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+    }
+    .topbar .user-chip > i.bi-chevron-down { display: none !important; }
+    .topbar .search-trigger { display: none !important; }
+    .topbar .user-area { gap: 4px !important; }
+}
+
+/* ============================================================
+   5. SIDEBAR MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    .sidebar {
+        width: min(300px, 86vw) !important;
+        max-width: 86vw !important;
+        padding-top: calc(var(--safe-top) + 16px) !important;
+        padding-bottom: calc(var(--safe-bottom) + 16px) !important;
+        overscroll-behavior: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .sidebar-overlay {
+        backdrop-filter: blur(4px) !important;
+        -webkit-backdrop-filter: blur(4px) !important;
+    }
+}
+
+/* ============================================================
+   6. CONTENT — padding safe-area
+   ============================================================ */
+@media (max-width: 767px) {
+    .content {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        padding-bottom: calc(24px + var(--safe-bottom)) !important;
+    }
+}
+
+/* ============================================================
+   7. MODALES MOBILE — Sans casser le scroll
+   ============================================================ */
+@media (max-width: 640px) {
+    .modal-ultra {
+        padding: 0 !important;
+        align-items: flex-start !important;
+        /* On garde overflow visible pour permettre au contenu de grandir */
+    }
+
+    .modal-ultra > .modal-content {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        min-height: 100dvh !important;
+        height: auto !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* Header sticky */
+    .modal-ultra > .modal-content > .modal-title {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 10 !important;
+        padding: 22px 18px 14px !important;
+    }
+
+    /* Body scrollable */
+    .modal-ultra > .modal-content > form,
+    .modal-ultra > .modal-content > [id$="Body"],
+    .modal-ultra > .modal-content > .modal-body-custom,
+    .modal-ultra > .modal-content > #sectionBody {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior: contain !important;
+        padding: 18px !important;
+        padding-bottom: 100px !important; /* Place pour le clavier */
+    }
+
+    /* Footer sticky */
+    .modal-ultra > .modal-content > form > .form-actions,
+    .modal-ultra > .modal-content > .form-actions,
+    .modal-ultra > .modal-content > .modal-footer-custom,
+    .modal-ultra > .modal-content > .detail-actions {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 10 !important;
+        flex-shrink: 0 !important;
+        padding: 12px 18px calc(12px + var(--safe-bottom)) !important;
+    }
+
+    /* Form row 1 colonne */
+    .modal-ultra .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Remonter le champ focus au-dessus du clavier */
+    input:focus,
+    textarea:focus,
+    select:focus {
+        scroll-margin-top: 150px !important;
+        scroll-margin-bottom: 150px !important;
+    }
+}
+
+/* ============================================================
+   8. TABLEAUX → CARTES MOBILE
+   ============================================================ */
+@media (max-width: 640px) {
+    .table-wrapper,
+    .scroll-container {
+        overflow-x: visible !important;
+    }
+
+    .table-cards-mobile .table-esm {
+        min-width: auto !important;
+        border-spacing: 0 !important;
+    }
+
+    .table-cards-mobile .table-esm thead { display: none !important; }
+
+    .table-cards-mobile .table-esm tbody,
+    .table-cards-mobile .table-esm tr,
+    .table-cards-mobile .table-esm td {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .table-cards-mobile .table-esm tr {
+        margin-bottom: 12px !important;
+        padding: 14px 16px !important;
+        background: var(--bg-card) !important;
+        border: 1px solid var(--border-glass) !important;
+        border-radius: 14px !important;
+        border-left: 3px solid var(--c-module, var(--primary-light)) !important;
+    }
+
+    .table-cards-mobile .table-esm td {
+        padding: 8px 0 !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 10px !important;
+        white-space: normal !important;
+        text-align: right !important;
+    }
+
+    .table-cards-mobile .table-esm td::before {
+        content: attr(data-label) !important;
+        font-size: 10px !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.12em !important;
+        color: var(--text-dim) !important;
+        font-weight: 800 !important;
+        flex-shrink: 0 !important;
+        text-align: left !important;
+    }
+}
+
+/* ============================================================
+   9. FAB + ASSISTANT mobile
+   ============================================================ */
+@media (max-width: 767px) {
+    .fab-main {
+        position: fixed !important;
+        right: 16px !important;
+        bottom: calc(20px + var(--safe-bottom)) !important;
+        left: auto !important;
+        top: auto !important;
+        width: 56px !important;
+        height: 56px !important;
+        z-index: 9500 !important;
+    }
+
+    .fab-menu {
+        position: fixed !important;
+        right: 16px !important;
+        bottom: calc(88px + var(--safe-bottom)) !important;
+        align-items: flex-end !important;
+        z-index: 9499 !important;
+    }
+
+    .contextual-assistant {
+        position: fixed !important;
+        left: 16px !important;
+        right: auto !important;
+        bottom: calc(20px + var(--safe-bottom)) !important;
+        z-index: 9500 !important;
+    }
+
+    .assistant-popup {
+        position: fixed !important;
+        left: 16px !important;
+        right: 16px !important;
+        bottom: calc(88px + var(--safe-bottom)) !important;
+        max-height: 55vh !important;
+    }
+}
+
+/* ============================================================
+   10. PULL-TO-REFRESH
+   ============================================================ */
+.pull-to-refresh {
+    position: fixed !important;
+    top: calc(60px + var(--safe-top)) !important;
+    left: 50% !important;
+    transform: translate(-50%, -80px) !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: #fff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 18px !important;
+    z-index: 9990 !important;
+    box-shadow: 0 10px 30px -6px rgba(139, 92, 246, 0.7) !important;
+    pointer-events: none !important;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease !important;
+    opacity: 0 !important;
+}
+.pull-to-refresh.visible {
+    transform: translate(-50%, 0) !important;
+    opacity: 1 !important;
+}
+@media (min-width: 768px) {
+    .pull-to-refresh { display: none !important; }
+}
+
+/* ============================================================
+   11. GRILLES MOBILE
+   ============================================================ */
+@media (max-width: 640px) {
+    .row, .row-2, .row-3, .row-4,
+    .kpis-grid, .planning-kpis, .users-kpis,
+    .params-sections, .recettes-grid, .fournisseurs-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+    .ph-stats { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
+}
+@media (min-width: 480px) and (max-width: 640px) {
+    .row-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+}
+
+/* ============================================================
+   12. SCROLLBAR mobile
+   ============================================================ */
+@media (max-width: 767px) {
+    .chat-msgs::-webkit-scrollbar,
+    .sidebar::-webkit-scrollbar,
+    .modal-ultra ::-webkit-scrollbar { width: 4px !important; }
+    .chat-msgs::-webkit-scrollbar-thumb,
+    .sidebar::-webkit-scrollbar-thumb,
+    .modal-ultra ::-webkit-scrollbar-thumb {
+        background: rgba(139, 92, 246, 0.4) !important;
+        border-radius: 3px !important;
+    }
+}

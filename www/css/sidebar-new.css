@@ -1,0 +1,816 @@
+/* ============================================================
+   RASOA EVENTS — Sidebar v7
+   Fichier : css/sidebar-new.css
+   Version : 7.0 — Tiroirs accordéon + uniformisation
+   ============================================================ */
+
+/* ============================================================
+   1. BASE SIDEBAR — Compact sans scroll
+   ============================================================ */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 0;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar .brand {
+    text-align: center;
+    padding: 4px 12px 12px;
+    border-bottom: 1px solid var(--border-glass);
+    margin: 0 10px 4px;
+    position: relative;
+    flex-shrink: 0;
+}
+.sidebar .brand img {
+    max-width: 120px;
+    margin: 0 auto 4px;
+    display: block;
+    filter: drop-shadow(0 0 30px var(--primary-glow));
+}
+.sidebar .brand .sub {
+    font-size: 8px;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+[data-theme="light"] .sidebar .brand .sub {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+/* ============================================================
+   2. BOUTON DE BASE — Commun à tous (hauteur réduite 62px)
+   ============================================================ */
+.sidebar-hub-btn,
+.sidebar-modules-btn,
+.sidebar-chat-btn,
+.sidebar-feature-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 12px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg,
+        rgba(6, 182, 212, 0.22) 0%,
+        rgba(99, 102, 241, 0.18) 35%,
+        rgba(139, 92, 246, 0.18) 65%,
+        rgba(236, 72, 153, 0.22) 100%);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    overflow: hidden;
+    isolation: isolate;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow:
+        0 8px 22px -10px rgba(99, 102, 241, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    min-height: 62px;
+    flex-shrink: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    width: auto;
+}
+
+.sidebar-hub-btn:hover,
+.sidebar-modules-btn:hover,
+.sidebar-chat-btn:hover,
+.sidebar-feature-btn:hover {
+    transform: translateY(-2px) scale(1.01);
+    border-color: rgba(6, 182, 212, 0.7);
+    box-shadow:
+        0 14px 32px -12px rgba(99, 102, 241, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* État actif (page courante) */
+.sidebar-hub-btn.is-active,
+.sidebar-modules-btn.is-active,
+.sidebar-chat-btn.is-active,
+.sidebar-feature-btn.is-active {
+    border-color: rgba(6, 182, 212, 0.9);
+    box-shadow:
+        0 14px 36px -12px rgba(6, 182, 212, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ============================================================
+   3. GLOW (arrière-plan animé)
+   ============================================================ */
+.sidebar-hub-glow,
+.sidebar-modules-glow,
+.sidebar-chat-glow,
+.sidebar-feature-glow {
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(6, 182, 212, 0.4) 60deg,
+        rgba(99, 102, 241, 0.4) 150deg,
+        rgba(236, 72, 153, 0.4) 240deg,
+        rgba(245, 158, 11, 0.3) 300deg,
+        transparent 360deg);
+    animation: sidebarSpin 7s linear infinite;
+    opacity: 0.55;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(18px);
+}
+@keyframes sidebarSpin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   4. ICÔNES — Communes à tous (38px au lieu de 44px)
+   ============================================================ */
+.sidebar-hub-icon,
+.sidebar-modules-icon,
+.sidebar-chat-icon,
+.sidebar-feature-icon {
+    position: relative;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    color: #fff;
+    background: linear-gradient(135deg,
+        #06B6D4 0%,
+        #6366F1 35%,
+        #8B5CF6 65%,
+        #EC4899 100%);
+    box-shadow:
+        0 6px 18px -6px rgba(99, 102, 241, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+}
+.sidebar-hub-btn:hover .sidebar-hub-icon,
+.sidebar-modules-btn:hover .sidebar-modules-icon,
+.sidebar-chat-btn:hover .sidebar-chat-icon,
+.sidebar-feature-btn:hover .sidebar-feature-icon {
+    transform: translateY(-2px) rotate(-8deg) scale(1.08);
+}
+
+/* ============================================================
+   5. LABELS — Communs
+   ============================================================ */
+.sidebar-hub-label,
+.sidebar-modules-label,
+.sidebar-chat-label,
+.sidebar-feature-label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    flex: 1;
+    min-width: 0;
+}
+.sidebar-hub-label strong,
+.sidebar-modules-label strong,
+.sidebar-chat-label strong,
+.sidebar-feature-label strong {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sidebar-hub-label small,
+.sidebar-modules-label small,
+.sidebar-chat-label small,
+.sidebar-feature-label small {
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   6. CHEVRON / FLÈCHES — Communs
+   ============================================================ */
+.sidebar-modules-chevron,
+.sidebar-chat-chevron {
+    position: relative;
+    z-index: 1;
+    font-size: 0.85rem;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+.sidebar-modules-btn.is-open .sidebar-modules-chevron,
+.sidebar-chat-btn.is-open .sidebar-chat-chevron {
+    transform: rotate(180deg);
+    opacity: 1;
+}
+
+.sidebar-feature-arrow {
+    position: relative;
+    z-index: 1;
+    font-size: 0.85rem;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-6px);
+}
+.sidebar-feature-btn:hover .sidebar-feature-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ============================================================
+   7. BADGE MESSAGERIE
+   ============================================================ */
+.sidebar-chat-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #EC4899, #F59E0B);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-deep, #0a0a12);
+    box-shadow: 0 2px 8px rgba(236, 72, 153, 0.7);
+    z-index: 2;
+}
+.sidebar-chat-badge[hidden] { display: none; }
+
+/* ============================================================
+   8. WRAPPERS (conteneurs des tiroirs)
+   ============================================================ */
+.sidebar-modules-wrap,
+.sidebar-chat-wrap {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   9. PANNEAUX TIROIRS (Modules + Chat)
+   ============================================================ */
+.sidebar-modules-panel,
+.sidebar-chat-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 6px 12px 0;
+    padding: 0 8px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(6, 182, 212, 0.06), rgba(139, 92, 246, 0.04));
+    border: 1px solid rgba(6, 182, 212, 0.12);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+        max-height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.28s ease,
+        transform 0.3s ease,
+        padding 0.3s ease,
+        margin 0.3s ease;
+}
+[data-theme="light"] .sidebar-modules-panel,
+[data-theme="light"] .sidebar-chat-panel {
+    background: linear-gradient(180deg, rgba(108, 43, 217, 0.04), rgba(6, 182, 212, 0.02));
+    border-color: rgba(108, 43, 217, 0.12);
+}
+
+.sidebar-modules-panel.is-open,
+.sidebar-chat-panel.is-open {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+/* ============================================================
+   10. MODULE ITEM (dans le tiroir Modules)
+   ============================================================ */
+.sidebar-module-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    color: var(--text-dim, #a0a0b8);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    min-height: 36px;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+[data-theme="light"] .sidebar-module-item {
+    color: #2d2640;
+    font-weight: 600;
+}
+.sidebar-module-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #06b6d4, #8b5cf6);
+    transform: scaleY(0);
+    transition: transform 0.28s ease;
+    border-radius: 0 3px 3px 0;
+}
+.sidebar-module-item:hover {
+    color: #fff;
+    background: rgba(6, 182, 212, 0.08);
+    transform: translateX(3px);
+}
+[data-theme="light"] .sidebar-module-item:hover {
+    color: #0a0818;
+    background: rgba(108, 43, 217, 0.08);
+}
+.sidebar-module-item:hover::before { transform: scaleY(1); }
+.sidebar-module-item.active {
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(90deg, rgba(6, 182, 212, 0.18), rgba(139, 92, 246, 0.08));
+}
+[data-theme="light"] .sidebar-module-item.active {
+    color: #0a0818;
+    background: linear-gradient(90deg, rgba(108, 43, 217, 0.15), rgba(236, 72, 153, 0.06));
+    font-weight: 800;
+}
+.sidebar-module-item.active::before { transform: scaleY(1); }
+.sidebar-module-item i {
+    font-size: 14px;
+    width: 18px;
+    text-align: center;
+    color: #67e8f9;
+    flex-shrink: 0;
+    transition: all 0.28s ease;
+}
+[data-theme="light"] .sidebar-module-item i {
+    color: #5B1FB8;
+}
+.sidebar-module-item.active i { color: #fff; transform: scale(1.05); }
+[data-theme="light"] .sidebar-module-item.active i { color: #5B1FB8; }
+.sidebar-module-item span:not(.badge) {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sidebar-module-item .badge {
+    flex: 0 0 auto;
+    min-width: 18px;
+    max-width: 40px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px -3px var(--primary-glow);
+    line-height: 1;
+    white-space: nowrap;
+}
+.sidebar-module-readonly {
+    font-size: 10px;
+    opacity: 0.5;
+    margin-left: auto;
+}
+.sidebar-modules-empty {
+    padding: 12px;
+    font-size: 11px;
+    color: var(--text-faint);
+    text-align: center;
+}
+
+/* ============================================================
+   11. CHAT PANEL (dans le tiroir Messagerie)
+   ============================================================ */
+.sidebar-chat-section-title {
+    padding: 6px 8px 4px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-faint, #6b6b80);
+}
+[data-theme="light"] .sidebar-chat-section-title {
+    color: #5a4d75;
+}
+
+.sidebar-chat-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--text-dim, #a0a0b8);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    min-height: 34px;
+}
+[data-theme="light"] .sidebar-chat-item {
+    color: #2d2640;
+    font-weight: 600;
+}
+.sidebar-chat-item:hover {
+    color: #fff;
+    background: rgba(139, 92, 246, 0.1);
+    transform: translateX(3px);
+}
+[data-theme="light"] .sidebar-chat-item:hover {
+    color: #0a0818;
+    background: rgba(108, 43, 217, 0.08);
+}
+.sidebar-chat-item i {
+    font-size: 13px;
+    width: 18px;
+    text-align: center;
+    color: #a78bfa;
+    flex-shrink: 0;
+}
+[data-theme="light"] .sidebar-chat-item i {
+    color: #5B1FB8;
+}
+.sidebar-chat-item-avatar {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366F1, #EC4899);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255,255,255,0.15);
+}
+.sidebar-chat-item-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sidebar-chat-empty,
+.sidebar-chat-loading {
+    padding: 12px;
+    font-size: 11px;
+    color: var(--text-faint, #6b6b80);
+    text-align: center;
+    font-style: italic;
+}
+
+.sidebar-chat-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.15));
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sidebar-chat-open:hover {
+    transform: translateY(-1px);
+    border-color: rgba(99, 102, 241, 0.7);
+    box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.5);
+}
+.sidebar-chat-open i { font-size: 12px; }
+
+/* ============================================================
+   12. OPTIONS (Utilisateurs + Paramètres) — UNIFORME
+   ============================================================ */
+.sidebar-options-section-v2 {
+    margin: 6px 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+}
+[data-theme="light"] .sidebar-options-section-v2 {
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+.sidebar-options-title-v2 {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--text-faint, #6b6b80);
+    padding: 0 4px 4px;
+    text-align: center;
+}
+[data-theme="light"] .sidebar-options-title-v2 {
+    color: #5a4d75;
+    font-weight: 900;
+}
+
+.sidebar-option-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg,
+        rgba(139, 92, 246, 0.18) 0%,
+        rgba(236, 72, 153, 0.15) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    overflow: hidden;
+    isolation: isolate;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow:
+        0 6px 18px -10px rgba(139, 92, 246, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    min-height: 54px;
+    flex-shrink: 0;
+}
+.sidebar-option-btn:hover {
+    transform: translateY(-2px) scale(1.01);
+    border-color: rgba(139, 92, 246, 0.65);
+    box-shadow:
+        0 12px 28px -12px rgba(139, 92, 246, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.sidebar-option-btn.is-active {
+    border-color: rgba(139, 92, 246, 0.9);
+}
+
+.sidebar-option-glow {
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(139, 92, 246, 0.4) 90deg,
+        transparent 180deg,
+        rgba(236, 72, 153, 0.4) 270deg,
+        transparent 360deg);
+    animation: sidebarSpin 7s linear infinite;
+    opacity: 0.45;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(18px);
+}
+
+.sidebar-option-icon {
+    position: relative;
+    z-index: 1;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, #8B5CF6, #EC4899);
+    box-shadow:
+        0 5px 14px -5px rgba(139, 92, 246, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+}
+.sidebar-option-btn:hover .sidebar-option-icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.sidebar-option-label-v2 {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+.sidebar-option-label-v2 strong {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sidebar-option-label-v2 small {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-option-arrow {
+    position: relative;
+    z-index: 1;
+    font-size: 0.85rem;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-6px);
+}
+.sidebar-option-btn:hover .sidebar-option-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ============================================================
+   13. CMD HINT
+   ============================================================ */
+.sidebar .cmd-hint {
+    margin-top: auto;
+    padding: 10px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 9px;
+    color: var(--text-faint, #6b6b80);
+    text-align: center;
+    flex-shrink: 0;
+}
+[data-theme="light"] .sidebar .cmd-hint {
+    color: #5a4d75;
+    font-weight: 700;
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+.sidebar .cmd-hint kbd {
+    background: var(--bg-input, rgba(0,0,0,0.25));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 8px;
+    color: var(--text-dim, #a0a0b8);
+    font-family: inherit;
+}
+[data-theme="light"] .sidebar .cmd-hint kbd {
+    background: #ffffff;
+    border-color: rgba(108, 43, 217, 0.2);
+    color: #5B1FB8;
+    font-weight: 800;
+}
+
+/* ============================================================
+   14. RIPPLE
+   ============================================================ */
+.sidebar-hub-ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+    animation: sidebarHubRipple 0.6s ease-out forwards;
+    z-index: 2;
+}
+@keyframes sidebarHubRipple {
+    to { transform: scale(3.5); opacity: 0; }
+}
+
+/* ============================================================
+   15. SIDEBAR REPLIÉE
+   ============================================================ */
+[data-sidebar="collapsed"] .sidebar-modules-label,
+[data-sidebar="collapsed"] .sidebar-modules-chevron,
+[data-sidebar="collapsed"] .sidebar-hub-label,
+[data-sidebar="collapsed"] .sidebar-feature-label,
+[data-sidebar="collapsed"] .sidebar-feature-arrow,
+[data-sidebar="collapsed"] .sidebar-option-label-v2,
+[data-sidebar="collapsed"] .sidebar-option-arrow,
+[data-sidebar="collapsed"] .sidebar-chat-label,
+[data-sidebar="collapsed"] .sidebar-chat-chevron,
+[data-sidebar="collapsed"] .sidebar-modules-panel,
+[data-sidebar="collapsed"] .sidebar-chat-panel {
+    display: none;
+}
+[data-sidebar="collapsed"] .sidebar-option-btn,
+[data-sidebar="collapsed"] .sidebar-feature-btn,
+[data-sidebar="collapsed"] .sidebar-chat-btn,
+[data-sidebar="collapsed"] .sidebar-modules-btn,
+[data-sidebar="collapsed"] .sidebar-hub-btn {
+    justify-content: center;
+    padding: 10px;
+    margin: 6px 8px;
+    min-height: 54px;
+}
+
+/* ============================================================
+   16. THÈME CLAIR
+   ============================================================ */
+[data-theme="light"] .sidebar-chat-btn,
+[data-theme="light"] .sidebar-feature-btn,
+[data-theme="light"] .sidebar-hub-btn,
+[data-theme="light"] .sidebar-modules-btn {
+    background: linear-gradient(135deg,
+        rgba(6, 182, 212, 0.85) 0%,
+        rgba(99, 102, 241, 0.8) 35%,
+        rgba(139, 92, 246, 0.8) 65%,
+        rgba(236, 72, 153, 0.85) 100%);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+[data-theme="light"] .sidebar-option-btn {
+    background: linear-gradient(135deg,
+        rgba(139, 92, 246, 0.85) 0%,
+        rgba(236, 72, 153, 0.8) 100%);
+    border-color: rgba(139, 92, 246, 0.5);
+}
+
+[data-theme="light"] .sidebar-hub-btn *,
+[data-theme="light"] .sidebar-modules-btn *,
+[data-theme="light"] .sidebar-chat-btn *,
+[data-theme="light"] .sidebar-feature-btn *,
+[data-theme="light"] .sidebar-option-btn * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+/* ============================================================
+   AJOUT — Animation unifiée au survol
+   (Messagerie, Calendrier, Fournisseurs, Accueil, Modules)
+   ============================================================ */
+
+/* Force l'animation identique sur tous les boutons */
+.sidebar-hub-btn:hover .sidebar-hub-icon,
+.sidebar-modules-btn:hover .sidebar-modules-icon,
+.sidebar-chat-btn:hover .sidebar-chat-icon,
+.sidebar-feature-btn:hover .sidebar-feature-icon {
+    transform: translateY(-2px) rotate(-8deg) scale(1.08) !important;
+    box-shadow:
+        0 14px 36px -8px rgba(99, 102, 241, 1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Le conteneur se soulève identiquement */
+.sidebar-hub-btn:hover,
+.sidebar-modules-btn:hover,
+.sidebar-chat-btn:hover,
+.sidebar-feature-btn:hover {
+    transform: translateY(-2px) scale(1.01) !important;
+    border-color: rgba(6, 182, 212, 0.7) !important;
+    box-shadow:
+        0 20px 50px -16px rgba(99, 102, 241, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+/* La flèche apparaît identiquement */
+.sidebar-feature-btn:hover .sidebar-feature-arrow,
+.sidebar-chat-btn:hover .sidebar-chat-arrow {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    color: #fff !important;
+}

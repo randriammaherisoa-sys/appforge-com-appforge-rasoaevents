@@ -1,0 +1,192 @@
+/* ============================================================
+   RASOA EVENTS — CHAT : EFFETS PREMIUM "Rasoa Signature"
+   Fichier : css/chat-premium.css
+   Version : 1.0
+   ⚠️ Charger APRÈS chat.css
+   ============================================================ */
+
+/* ============================================================
+   1. BULLES — Effet "shine" (uniquement en mode sombre)
+   ============================================================ */
+[data-theme="dark"] .chat-message.mine .chat-message-content::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    border-radius: inherit;
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.15),
+        transparent 100%);
+    pointer-events: none;
+}
+
+/* ============================================================
+   2. COMPOSER — Effet focus lumineux (dark)
+   ============================================================ */
+[data-theme="dark"] .chat-input:focus {
+    box-shadow:
+        0 0 0 2px rgba(139, 92, 246, 0.4),
+        0 0 20px -4px rgba(139, 92, 246, 0.5);
+}
+
+[data-theme="dark"] .chat-send-btn:not(:disabled) {
+    background: linear-gradient(135deg, #6C2BD9, #8B5CF6, #EC4899);
+    background-size: 200% 200%;
+    animation: sendBtnShimmer 3s ease-in-out infinite;
+}
+
+@keyframes sendBtnShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+/* ============================================================
+   3. CHANNEL ACTIF — Petite pulsation (dark)
+   ============================================================ */
+[data-theme="dark"] .chat-channel.active::before {
+    background: linear-gradient(180deg, #8B5CF6, #EC4899);
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.7);
+    animation: channelBarPulse 3s ease-in-out infinite;
+}
+
+@keyframes channelBarPulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.5; }
+}
+
+/* ============================================================
+   4. RÉACTIONS — Pop au survol
+   ============================================================ */
+.chat-reaction:hover {
+    animation: reactionPop 0.3s ease;
+}
+
+@keyframes reactionPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.15); }
+    100% { transform: scale(1.05); }
+}
+
+/* ============================================================
+   5. AVATARS — Halo lumineux subtil au survol (dark)
+   ============================================================ */
+[data-theme="dark"] .chat-message-avatar:hover {
+    box-shadow:
+        0 0 0 2px var(--chat-bg),
+        0 0 12px rgba(139, 92, 246, 0.6);
+}
+
+/* ============================================================
+   6. INPUT MENTION — Highlight plus fort (dark)
+   ============================================================ */
+[data-theme="dark"] .chat-mention {
+    background: rgba(139, 92, 246, 0.2);
+    color: #c4b5fd;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+[data-theme="dark"] .chat-mention.me {
+    background: rgba(245, 158, 11, 0.25);
+    color: #fcd34d;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   7. CHANNEL HOVER — Petite rotation d'icône
+   ============================================================ */
+.chat-channel .chat-channel-icon.hash i {
+    transition: transform 0.3s ease;
+}
+.chat-channel:hover .chat-channel-icon.hash i {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+/* ============================================================
+   8. MESSAGE ENVOYÉ — Petite animation de départ
+   ============================================================ */
+.chat-message.mine:not(.grouped) {
+    animation: msgSentIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes msgSentIn {
+    0%   { opacity: 0; transform: translateX(20px) scale(0.95); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ============================================================
+   9. SEPARATEUR DATE — Effet backdrop
+   ============================================================ */
+.chat-date-separator span {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ============================================================
+   10. BADGES NON-LUS — Pulse subtile
+   ============================================================ */
+.chat-channel-badge {
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 2px 6px rgba(236, 72, 153, 0.4); }
+    50%      { transform: scale(1.05); box-shadow: 0 2px 12px rgba(236, 72, 153, 0.7); }
+}
+
+/* ============================================================
+   11. SCROLLBAR CUSTOM (dark)
+   ============================================================ */
+[data-theme="dark"] .chat-messages::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #6C2BD9, #8B5CF6);
+    border-radius: 3px;
+}
+[data-theme="dark"] .chat-messages::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #8B5CF6, #EC4899);
+}
+
+/* ============================================================
+   12. EMOJI PICKER (dark) — Fond cohérent
+   ============================================================ */
+[data-theme="dark"] .chat-emoji-picker {
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow:
+        0 12px 40px -8px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(139, 92, 246, 0.15) inset;
+}
+
+/* ============================================================
+   13. HOVER EFFECT sur les boutons header (dark)
+   ============================================================ */
+[data-theme="dark"] .chat-header-btn:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: #c4b5fd;
+}
+
+[data-theme="dark"] .chat-header-menu:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: #c4b5fd;
+}
+
+/* ============================================================
+   14. LE BOUTON SEND — Effet glow (dark)
+   ============================================================ */
+[data-theme="dark"] .chat-send-btn:not(:disabled) {
+    box-shadow:
+        0 4px 12px -2px rgba(108, 43, 217, 0.6),
+        0 0 20px -6px rgba(236, 72, 153, 0.5);
+}
+
+/* ============================================================
+   15. RÉDUCTION ANIMATIONS
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

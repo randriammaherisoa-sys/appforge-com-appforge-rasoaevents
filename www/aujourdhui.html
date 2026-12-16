@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Aujourd'hui">
+    <title>✦ Aujourd'hui — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="aujourdhui">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Aujourd'hui</div>
+                        <div class="page-sub" id="pageSub">Votre journée en un coup d'œil</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+                <div class="page active" id="page-aujourdhui">
+                    <div class="today-hero">
+                        <div class="today-hero-left">
+                            <div class="today-greeting">
+                                <span class="today-wave">👋</span>
+                                <span id="todayGreeting">Bonjour</span>,
+                                <strong id="todayName">Utilisateur</strong>
+                            </div>
+                            <div class="today-date" id="todayDate">—</div>
+                        </div>
+                        <div class="today-hero-right">
+                            <div class="today-stat-pill">
+                                <i class="bi bi-list-check"></i>
+                                <span id="todayStatTasks">0</span>
+                                <small>tâches</small>
+                            </div>
+                            <div class="today-stat-pill">
+                                <i class="bi bi-calendar-event"></i>
+                                <span id="todayStatEvents">0</span>
+                                <small>événements</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="today-urgent" id="todayUrgent"></div>
+
+                    <div class="row row-2 gap-3 mb-4">
+                        <div class="card-soft today-card">
+                            <div class="head">
+                                <span>
+                                    <i class="bi bi-clock-fill" style="color:var(--ocean);"></i>
+                                    Agenda du jour
+                                    <span class="text-cosmic" id="todayAgendaCount">0</span>
+                                </span>
+                            </div>
+                            <div class="body" id="todayAgenda"></div>
+                        </div>
+
+                        <div class="card-soft today-card">
+                            <div class="head">
+                                <span>
+                                    <i class="bi bi-list-check" style="color:var(--success);"></i>
+                                    Tâches du jour
+                                    <span class="text-cosmic" id="todayTasksCount">0</span>
+                                </span>
+                                <a href="./planning.html" class="btn-card-details compact">
+                                    <i class="bi bi-arrow-right"></i> Tout voir
+                                </a>
+                            </div>
+                            <div class="body" id="todayTasks"></div>
+                        </div>
+                    </div>
+
+                    <div class="row row-2 gap-3 mb-4">
+                        <div class="card-soft today-card">
+                            <div class="head">
+                                <span>
+                                    <i class="bi bi-cash-stack" style="color:var(--danger);"></i>
+                                    Urgences financières
+                                    <span class="text-cosmic" id="todayFinanceCount">0</span>
+                                </span>
+                                <a href="./factures.html" class="btn-card-details compact">
+                                    <i class="bi bi-arrow-right"></i> Voir
+                                </a>
+                            </div>
+                            <div class="body" id="todayFinance"></div>
+                        </div>
+
+                        <div class="card-soft today-card">
+                            <div class="head">
+                                <span>
+                                    <i class="bi bi-calendar-event-fill" style="color:var(--secondary);"></i>
+                                    Événements à venir (7j)
+                                    <span class="text-cosmic" id="todayEventsCount">0</span>
+                                </span>
+                                <a href="./commandes.html" class="btn-card-details compact">
+                                    <i class="bi bi-arrow-right"></i> Voir
+                                </a>
+                            </div>
+                            <div class="body" id="todayEvents"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script>
+    if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', function(){ if(typeof initAujourdhuiPage === 'function') initAujourdhuiPage(); });
+    } else {
+        setTimeout(function(){ if(typeof initAujourdhuiPage === 'function') initAujourdhuiPage(); }, 100);
+    }
+    </script>
+    <script src="./js/page-aujourdhui.js"></script>
+</body>
+</html>

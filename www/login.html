@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Connexion ERP Premium">
+    <title>✦ Connexion — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+
+    <!-- Anti-FOUC -->
+    <script>
+        (function () {
+            try {
+                var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+                var t = p.theme || 'dark';
+                if (t === 'auto') {
+                    t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                document.documentElement.setAttribute('data-theme', t);
+                document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+                if (p.density) document.documentElement.setAttribute('data-density', p.density);
+                if (p.language) document.documentElement.setAttribute('lang', p.language);
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="login">
+
+    <div class="loader hidden" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-brand">
+                    <div class="logo-wrap"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+                    <h1 id="loginTitle">Rasoa Events</h1>
+                    <div class="sub" id="loginSub">Manager · Gestion d'Événements</div>
+                    <div class="lang-switch">
+                        <button class="active" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                        <button data-lang="en" onclick="setLanguage('en')">EN</button>
+                        <button data-lang="mg" onclick="setLanguage('mg')">MG</button>
+                    </div>
+                </div>
+
+                <div class="login-error" id="loginError">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span id="loginErrorText">Identifiants incorrects.</span>
+                </div>
+
+                <form class="login-form" id="loginForm" autocomplete="off">
+                    <div class="form-group">
+                        <label class="form-label" id="loginEmailLabel">Email</label>
+                        <div class="input-wrap">
+                            <input type="email" id="email" placeholder="votre@email.com" autocomplete="off" required>
+                            <i class="bi bi-envelope input-icon"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="loginPasswordLabel">Mot de passe</label>
+                        <div class="input-wrap">
+                            <input type="password" id="password" placeholder="Votre mot de passe" autocomplete="off" required>
+                            <i class="bi bi-lock input-icon"></i>
+                            <button type="button" class="toggle-pass" id="togglePassword"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <span id="loginBtnText">✦ Se connecter</span>
+                    </button>
+                </form>
+
+                <div class="login-footer" id="loginFooter">© 2026 · Made with <span class="heart">♥</span> in Madagascar</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/auth.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        console.log('🔐 Login — initialisation');
+
+        if(typeof supabaseClient === 'undefined' || !supabaseClient){
+            console.error('❌ supabaseClient NON DÉFINI');
+            const errorEl = document.getElementById('loginError');
+            const errorText = document.getElementById('loginErrorText');
+            if(errorEl && errorText){
+                errorText.textContent = '❌ Erreur: Supabase non initialisé. Vérifiez la console.';
+                errorEl.classList.add('show');
+            }
+            return;
+        }
+        console.log('✅ supabaseClient OK');
+
+        if(window.Prefs){
+            try { await window.Prefs.init(null); }
+            catch(e){ console.warn('Prefs.init (login) :', e); }
+        } else if(typeof loadTheme === 'function'){
+            loadTheme();
+        }
+        if(typeof setLanguage === 'function'){
+            const prefs = window.Prefs ? window.Prefs.get() : {};
+            setLanguage(prefs.language || localStorage.getItem('rasoa_lang') || 'fr');
+        }
+
+        if(typeof initGlobalListeners === 'function') initGlobalListeners();
+
+        const connected = await loadSession();
+        if(connected){
+            console.log('✅ Session existante → /hub.html');
+            window.location.href = '/hub.html';
+            return;
+        }
+        console.log('ℹ️ Pas de session — prêt pour connexion');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e){
+        e.preventDefault();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const errorEl = document.getElementById('loginError');
+        const errorText = document.getElementById('loginErrorText');
+        const btn = document.getElementById('loginBtn');
+
+        errorEl.classList.remove('show');
+
+        if(!email || !password){
+            errorText.textContent = '⚠️ Veuillez remplir tous les champs.';
+            errorEl.classList.add('show');
+            return;
+        }
+        if(typeof supabaseClient === 'undefined' || !supabaseClient){
+            errorText.textContent = '❌ Erreur de connexion à Supabase.';
+            errorEl.classList.add('show');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = '<span><div class="spinner" style="display:inline-block;margin-right:8px;"></div> Connexion...</span>';
+
+        try{
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+            if(error){
+                errorText.textContent = '❌ ' + (error.message || 'Identifiants incorrects');
+                errorEl.classList.add('show');
+                btn.disabled = false;
+                btn.innerHTML = '<span>✦ Se connecter</span>';
+                document.getElementById('password').value = '';
+                return;
+            }
+
+            if(data?.user){
+                localStorage.setItem('supabase_session', JSON.stringify(data.user));
+                currentUser = data.user;
+
+                if(window.Prefs && window.Prefs.init){
+                    try { await window.Prefs.init(data.user.id); }
+                    catch(err){ console.warn('Prefs.init (login) :', err); }
+                }
+
+                if(typeof logConnexion === 'function'){
+                    try { await logConnexion(data.user.email, 'login'); }
+                    catch(err){ console.warn('logConnexion :', err); }
+                }
+
+                btn.innerHTML = '<span><i class="bi bi-check-circle-fill"></i> Connexion réussie</span>';
+
+                setTimeout(() => {
+                    window.location.href = '/hub.html';
+                }, 600);
+            }
+        }catch(err){
+            errorText.textContent = '❌ Erreur: ' + err.message;
+            errorEl.classList.add('show');
+            btn.disabled = false;
+            btn.innerHTML = '<span>✦ Se connecter</span>';
+        }
+    });
+
+    document.getElementById('togglePassword').addEventListener('click', function(){
+        const p = document.getElementById('password');
+        const i = this.querySelector('i');
+        if(p.type === 'password'){ p.type = 'text'; i.className = 'bi bi-eye-slash'; }
+        else { p.type = 'password'; i.className = 'bi bi-eye'; }
+    });
+    </script>
+</body>
+</html>

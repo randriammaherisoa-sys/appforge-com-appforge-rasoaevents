@@ -1,0 +1,140 @@
+/* ============================================================
+   RASOA EVENTS — Form Compact V2
+   Fichier : css/form-compact.css
+   Objectif : champs compacts (44px) + labels visibles
+   ============================================================ */
+
+/* ============================================================
+   1. HAUTEUR DES CHAMPS (partout) — 44px
+   ⚠️ Utilise des sélecteurs ultra-spécifiques + !important
+   ============================================================ */
+
+html body .form-control,
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+html body select,
+html body textarea,
+html body .modal-ultra input:not([type="checkbox"]):not([type="radio"]),
+html body .modal-ultra select,
+html body .modal-ultra textarea,
+html body .modal-ultra .form-control {
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+}
+
+html body textarea,
+html body textarea.form-control,
+html body .modal-ultra textarea {
+    min-height: 82px !important;
+}
+
+/* Mobile : 46px max */
+@media (max-width: 767px) {
+    html body .form-control,
+    html body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+    html body select,
+    html body textarea,
+    html body .modal-ultra input:not([type="checkbox"]):not([type="radio"]),
+    html body .modal-ultra select,
+    html body .modal-ultra textarea,
+    html body .modal-ultra .form-control {
+        min-height: 46px !important;
+        padding: 10px 14px !important;
+        font-size: 15px !important;
+    }
+    html body textarea,
+    html body textarea.form-control,
+    html body .modal-ultra textarea {
+        min-height: 88px !important;
+    }
+}
+
+/* ============================================================
+   2. LABELS DES CHAMPS — Plus compacts
+   ============================================================ */
+html body .form-label,
+html body label.form-label,
+html body .modal-ultra .form-label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    margin-bottom: 6px !important;
+    letter-spacing: 0.08em !important;
+}
+
+html body .form-group {
+    margin-bottom: 12px !important;
+}
+
+/* ============================================================
+   3. LABELS INLINE (créés par form-enhancer.js)
+   ============================================================ */
+.field-inline-label {
+    display: none;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim, #6b7280);
+    margin-bottom: 3px;
+    margin-top: 4px;
+    padding-left: 2px;
+}
+
+@media (max-width: 767px) {
+    .field-inline-label {
+        display: block !important;
+    }
+}
+
+/* ============================================================
+   4. INPUTS SPÉCIAUX
+   ============================================================ */
+html body input[type="date"],
+html body input[type="time"],
+html body input[type="datetime-local"] {
+    min-width: 130px !important;
+}
+
+html body input[type="number"] {
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* ============================================================
+   5. MODALES — Espacement cohérent
+   ============================================================ */
+html body .modal-ultra .form-row {
+    gap: 10px !important;
+}
+
+@media (max-width: 767px) {
+    html body .modal-ultra .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+}
+
+/* ============================================================
+   6. LIGNES PRESTATIONS + RESSOURCES — Fallback CSS
+   (le JS force aussi, mais on met un CSS de secours)
+   ============================================================ */
+
+html body .lignes-container .ligne-row,
+html body .ressources-modern .ressource-row {
+    transition: all 0.2s ease;
+}
+
+html body .lignes-container .ligne-row input,
+html body .ressources-modern .ressource-row input {
+    min-height: 44px !important;
+}
+
+/* Cacher les vieux headers sur mobile (les labels dynamiques les remplacent) */
+@media (max-width: 767px) {
+    html body .lignes-header,
+    html body .ressources-modern .ressource-header {
+        display: none !important;
+    }
+}

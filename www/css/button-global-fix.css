@@ -1,0 +1,2034 @@
+/* ============================================================
+   RASOA EVENTS — RÈGLE UNIVERSELLE DES BOUTONS + FIX GLOBAUX
+   Fichier : css/button-global-fix.css
+   Version : 4.0 — Correctifs globaux intégrés
+   ⚠️ Charger EN DERNIER après TOUS les autres CSS
+   ============================================================ */
+
+button, a.btn-esm, a.btn-ghost, a.btn-pdf, a.btn-export-excel {
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-smoothing: antialiased !important;
+}
+
+button i, a.btn-esm i, a.btn-ghost i, a.btn-pdf i {
+    flex-shrink: 0 !important;
+}
+
+/* ============================================================
+   1. BOUTONS À FOND VIF → TEXTE + ICÔNE BLANCS
+   ============================================================ */
+.btn-esm, .btn-esm *, .btn-esm i, .btn-esm i::before,
+.btn-esm:hover, .btn-esm:hover *, .btn-esm:hover i,
+.btn-esm:focus, .btn-esm:focus *, .btn-esm:focus i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.btn-pdf, .btn-pdf *, .btn-pdf i, .btn-pdf i::before,
+.btn-pdf:hover, .btn-pdf:hover *, .btn-pdf:hover i,
+.btn-print-pdf, .btn-print-pdf *, .btn-print-pdf i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.btn-export-excel, .btn-export-excel *, .btn-export-excel i,
+.btn-export-excel:hover, .btn-export-excel:hover *, .btn-export-excel:hover i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.btn-download, .btn-download *, .btn-download i,
+.btn-download:hover, .btn-download:hover * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.btn-confirm, .btn-confirm *, .btn-confirm i,
+.confirm-modal .btn-confirm, .confirm-modal .btn-confirm * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   2. BOUTONS DÉTAIL (modales)
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > *,
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > * i,
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > * span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Exception : bouton RETOUR */
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"] i,
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"] i {
+    color: var(--text, #ffffff) !important;
+}
+
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"],
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"] i,
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"],
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"] i {
+    color: #4c1d95 !important;
+    -webkit-text-fill-color: #4c1d95 !important;
+}
+
+/* ============================================================
+   3. BOUTONS GHOST / CARD-DETAILS / SEE-ALL / DETAIL / RESET
+   ============================================================ */
+.btn-ghost, .btn-ghost *:not(i),
+.btn-card-details, .btn-card-details *:not(i),
+.btn-see-all, .btn-see-all *:not(i),
+.btn-detail, .btn-detail *:not(i) {
+    color: var(--text, #1a1030) !important;
+}
+
+.btn-ghost i, .btn-ghost i::before,
+.btn-card-details i, .btn-card-details i::before,
+.btn-see-all i, .btn-see-all i::before,
+.btn-detail i, .btn-detail i::before {
+    color: var(--c-module, #6C2BD9) !important;
+    -webkit-text-fill-color: var(--c-module, #6C2BD9) !important;
+}
+
+.btn-reset, .btn-reset *:not(i) {
+    color: var(--text-dim, #6b7280) !important;
+}
+.btn-reset i, .btn-reset i::before {
+    color: var(--c-module, #6C2BD9) !important;
+    -webkit-text-fill-color: var(--c-module, #6C2BD9) !important;
+}
+
+/* Survol */
+.btn-ghost:hover, .btn-ghost:hover *, .btn-ghost:hover i,
+.btn-card-details:hover, .btn-card-details:hover *, .btn-card-details:hover i,
+.btn-see-all:hover, .btn-see-all:hover *, .btn-see-all:hover i,
+.btn-detail:hover, .btn-detail:hover *, .btn-detail:hover i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.btn-reset:hover, .btn-reset:hover i {
+    color: var(--c-module, #6C2BD9) !important;
+    -webkit-text-fill-color: var(--c-module, #6C2BD9) !important;
+}
+
+/* ============================================================
+   4. BOUTONS FONCTIONNELS
+   ============================================================ */
+button[onclick*="delete"], button[onclick*="Delete"],
+button[onclick*="remove"], button[onclick*="trash"],
+button[onclick*="supprimer"], button[onclick*="Supprimer"],
+.btn-card-details[onclick*="delete"], .btn-ghost[onclick*="delete"] {
+    color: #dc2626 !important;
+}
+button[onclick*="delete"] i, button[onclick*="Delete"] i,
+button[onclick*="remove"] i, button[onclick*="trash"] i,
+button[onclick*="supprimer"] i, button[onclick*="Supprimer"] i,
+.btn-card-details[onclick*="delete"] i, .btn-ghost[onclick*="delete"] i {
+    color: #dc2626 !important;
+    -webkit-text-fill-color: #dc2626 !important;
+}
+button[onclick*="delete"]:hover, button[onclick*="delete"]:hover *,
+button[onclick*="delete"]:hover i,
+button[onclick*="trash"]:hover, button[onclick*="trash"]:hover i,
+button[onclick*="supprimer"]:hover, button[onclick*="supprimer"]:hover *,
+.btn-card-details[onclick*="delete"]:hover, .btn-card-details[onclick*="delete"]:hover i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+button[onclick*="edit"], button[onclick*="Edit"],
+button[onclick*="modifier"], button[onclick*="Modifier"],
+.btn-card-details[onclick*="edit"], .btn-ghost[onclick*="edit"] {
+    color: #0284c7 !important;
+}
+button[onclick*="edit"] i, button[onclick*="Edit"] i,
+button[onclick*="modifier"] i, button[onclick*="Modifier"] i,
+.btn-card-details[onclick*="edit"] i, .btn-ghost[onclick*="edit"] i {
+    color: #0284c7 !important;
+    -webkit-text-fill-color: #0284c7 !important;
+}
+button[onclick*="edit"]:hover, button[onclick*="edit"]:hover *,
+button[onclick*="edit"]:hover i,
+button[onclick*="modifier"]:hover, button[onclick*="modifier"]:hover *,
+.btn-card-details[onclick*="edit"]:hover, .btn-card-details[onclick*="edit"]:hover i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+button[onclick*="showDetail"], button[onclick*="showClientDetail"],
+button[onclick*="showCommandeDetail"], button[onclick*="showDevisDetail"],
+button[onclick*="showFactureDetail"], button[onclick*="showRecetteDetail"],
+button[onclick*="showUserDetail"], button[onclick*="showFournisseurDetail"],
+button[onclick*="showTransactionDetail"], button[onclick*="showTacheDetail"],
+.btn-detail {
+    color: #7c3aed !important;
+}
+button[onclick*="showDetail"] i, button[onclick*="showClientDetail"] i,
+button[onclick*="showCommandeDetail"] i, button[onclick*="showDevisDetail"] i,
+button[onclick*="showFactureDetail"] i, button[onclick*="showRecetteDetail"] i,
+button[onclick*="showUserDetail"] i, button[onclick*="showFournisseurDetail"] i,
+button[onclick*="showTransactionDetail"] i, button[onclick*="showTacheDetail"] i,
+.btn-detail i {
+    color: #7c3aed !important;
+    -webkit-text-fill-color: #7c3aed !important;
+}
+
+/* ============================================================
+   5. CAS SPÉCIFIQUES — Modales détail
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="edit"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="modifier"] {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="edit"] i,
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="modifier"] i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="delete"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="supprimer"] {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="delete"] i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="PDF"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="pdf"] {
+    background: linear-gradient(135deg, #f43f5e, #e11d48) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="PDF"] i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"],
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+}
+body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"] i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"],
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="closeModal"] {
+    background: #f8f5ff !important;
+    border-color: rgba(108, 43, 217, 0.25) !important;
+    color: #4c1d95 !important;
+}
+[data-theme="light"] body .modal-ultra:not(#avatarModal) > .modal-content > .detail-actions > [onclick*="Retour"] i {
+    color: #4c1d95 !important;
+    -webkit-text-fill-color: #4c1d95 !important;
+}
+
+/* ============================================================
+   6. FOOTERS DE MODALES
+   ============================================================ */
+body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions > .btn-esm,
+body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions > .btn-esm i,
+body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions > .btn-esm:hover,
+body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions > .btn-esm:hover i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions > .btn-ghost:not(:hover),
+body .modal-ultra:not(#avatarModal) > .modal-content > form > .form-actions > .btn-ghost:not(:hover) i {
+    color: var(--text, #ffffff) !important;
+}
+
+/* ============================================================
+   7. BOUTONS DANS LES CONFIRM MODALS
+   ============================================================ */
+.confirm-modal .btn-cancel,
+.confirm-modal .btn-cancel *,
+.confirm-modal .btn-cancel i {
+    color: var(--text, #1a1030) !important;
+}
+
+[data-theme="light"] .confirm-modal .btn-cancel,
+[data-theme="light"] .confirm-modal .btn-cancel *,
+[data-theme="light"] .confirm-modal .btn-cancel i {
+    color: #2d2640 !important;
+    -webkit-text-fill-color: #2d2640 !important;
+}
+
+.confirm-modal .btn-confirm,
+.confirm-modal .btn-confirm *,
+.confirm-modal .btn-confirm i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   8. TABLEAUX — Boutons d'actions
+   ============================================================ */
+.actions-cell .btn-card-details,
+.actions-cell .btn-ghost,
+.actions-cell .btn-detail {
+    color: var(--text, #1a1030) !important;
+}
+
+.actions-cell .btn-card-details i,
+.actions-cell .btn-ghost i,
+.actions-cell .btn-detail i {
+    color: var(--c-module, #6C2BD9) !important;
+    -webkit-text-fill-color: var(--c-module, #6C2BD9) !important;
+}
+
+[data-theme="light"] .actions-cell .btn-card-details i,
+[data-theme="light"] .actions-cell .btn-ghost i,
+[data-theme="light"] .actions-cell .btn-detail i {
+    color: #5B1FB8 !important;
+    -webkit-text-fill-color: #5B1FB8 !important;
+}
+
+/* ============================================================
+   9. THÈME CLAIR — BOUTONS COLORÉS (texte BLANC obligatoire)
+   ============================================================ */
+[data-theme="light"] .btn-esm,
+[data-theme="light"] .btn-esm *,
+[data-theme="light"] .btn-esm i,
+[data-theme="light"] .btn-pdf,
+[data-theme="light"] .btn-pdf *,
+[data-theme="light"] .btn-pdf i,
+[data-theme="light"] .btn-export-excel,
+[data-theme="light"] .btn-export-excel *,
+[data-theme="light"] .btn-export-excel i,
+[data-theme="light"] .btn-download,
+[data-theme="light"] .btn-download *,
+[data-theme="light"] .btn-download i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   10. THÈME CLAIR — BOUTONS GHOST (texte foncé lisible)
+   ============================================================ */
+[data-theme="light"] .btn-ghost:not(:hover),
+[data-theme="light"] .btn-ghost:not(:hover) *:not(i),
+[data-theme="light"] .btn-card-details:not(:hover),
+[data-theme="light"] .btn-card-details:not(:hover) *:not(i),
+[data-theme="light"] .btn-see-all:not(:hover),
+[data-theme="light"] .btn-see-all:not(:hover) *:not(i),
+[data-theme="light"] .btn-detail:not(:hover),
+[data-theme="light"] .btn-detail:not(:hover) *:not(i) {
+    color: #1a1030 !important;
+    -webkit-text-fill-color: #1a1030 !important;
+}
+
+[data-theme="light"] .btn-ghost:not(:hover) i,
+[data-theme="light"] .btn-card-details:not(:hover) i,
+[data-theme="light"] .btn-see-all:not(:hover) i,
+[data-theme="light"] .btn-detail:not(:hover) i {
+    color: #5B1FB8 !important;
+    -webkit-text-fill-color: #5B1FB8 !important;
+}
+
+[data-theme="light"] .btn-reset:not(:hover) {
+    color: #2d2640 !important;
+}
+[data-theme="light"] .btn-reset:not(:hover) i {
+    color: #5B1FB8 !important;
+    -webkit-text-fill-color: #5B1FB8 !important;
+}
+
+/* ============================================================
+   11. 🔴 BOUTONS DE FERMETURE — ROUGE VIF + X BLANC
+   Force le style partout, peu importe le mode ou l'état
+   ============================================================ */
+html body .modal-ultra .mhc-close,
+html body .modal-ultra .modal-close,
+html body .modal-ultra .btn-close,
+html body .modal-ultra .btn-close-modal,
+html body .modal-ultra .btn-cancel-modal,
+html body .modal-ultra [data-dismiss="modal"],
+html body .modal-ultra [aria-label*="fermer" i],
+html body .modal-ultra [aria-label*="close" i],
+html body .modal-ultra [title*="fermer" i],
+html body .modal-ultra [title*="close" i],
+html body .modal-ultra [id$="Close"],
+html body .modal-ultra [id$="close"],
+html body .modal-ultra [class*="close-btn"],
+html body .modal-ultra [class*="modal-close"],
+html body .modal-ultra [class*="modal__close"],
+html body .modal-header-custom .mhc-close,
+html body .modal-title > button:last-child:has(i.bi-x),
+html body .modal-title > .btn-ghost:last-child:has(i.bi-x) {
+    background: #ef4444 !important;
+    background-color: #ef4444 !important;
+    background-image: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    border: none !important;
+    outline: none !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+    transform: none !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    position: relative !important;
+    z-index: 100 !important;
+}
+
+/* Enfants — toujours blancs */
+html body .modal-ultra .mhc-close *,
+html body .modal-ultra .mhc-close *::before,
+html body .modal-ultra .mhc-close *::after,
+html body .modal-ultra .modal-close *,
+html body .modal-ultra .modal-close *::before,
+html body .modal-ultra .modal-close *::after,
+html body .modal-ultra .btn-close *,
+html body .modal-ultra .btn-close *::before,
+html body .modal-ultra .btn-close *::after,
+html body .modal-ultra .btn-close-modal *,
+html body .modal-ultra .btn-close-modal *::before,
+html body .modal-ultra .btn-close-modal *::after,
+html body .modal-ultra [class*="close-btn"] *,
+html body .modal-ultra [class*="modal-close"] *,
+html body .modal-ultra [class*="modal__close"] *,
+html body .modal-header-custom .mhc-close *,
+html body .modal-title > button:last-child:has(i.bi-x) * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+}
+
+/* Icônes Bootstrap Icons (X) */
+html body .modal-ultra .mhc-close i,
+html body .modal-ultra .mhc-close i::before,
+html body .modal-ultra .mhc-close .bi,
+html body .modal-ultra .mhc-close .bi::before,
+html body .modal-ultra .modal-close i,
+html body .modal-ultra .modal-close i::before,
+html body .modal-ultra [class*="close-btn"] i,
+html body .modal-ultra [class*="close-btn"] i::before,
+html body .modal-ultra [class*="modal-close"] i,
+html body .modal-ultra [class*="modal-close"] i::before {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    transform: none !important;
+}
+
+/* Hover */
+html body .modal-ultra .mhc-close:hover,
+html body .modal-ultra .modal-close:hover,
+html body .modal-ultra .btn-close:hover,
+html body .modal-ultra [class*="modal-close"]:hover {
+    background: #dc2626 !important;
+    background-image: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.6) !important;
+    color: #ffffff !important;
+}
+
+/* ============================================================
+   12. 🌗 MODE CLAIR — Contraste supplémentaire des boutons
+   ============================================================ */
+html body[data-theme="light"] .modal-ultra .btn-ghost,
+html body[data-theme="light"] .modal-ultra .btn-ghost *,
+html body[data-theme="light"] .modal-ultra .btn-card-details,
+html body[data-theme="light"] .modal-ultra .btn-card-details *,
+html body[data-theme="light"] .modal-ultra .btn-detail,
+html body[data-theme="light"] .modal-ultra .btn-detail *,
+html body[data-theme="light"] .modal-ultra .btn-mini,
+html body[data-theme="light"] .modal-ultra .btn-mini *,
+html body[data-theme="light"] .modal-ultra button:not([type="submit"]):not(.btn-esm):not(.btn-pdf):not(.btn-confirm):not(.mhc-close):not([class*="close"]) {
+    color: #1a1030 !important;
+    -webkit-text-fill-color: #1a1030 !important;
+    fill: #1a1030 !important;
+}
+
+html body[data-theme="light"] .modal-ultra .btn-ghost i,
+html body[data-theme="light"] .modal-ultra .btn-ghost i::before,
+html body[data-theme="light"] .modal-ultra .btn-card-details i,
+html body[data-theme="light"] .modal-ultra .btn-card-details i::before,
+html body[data-theme="light"] .modal-ultra .btn-detail i,
+html body[data-theme="light"] .modal-ultra .btn-detail i::before {
+    color: #1a1030 !important;
+    -webkit-text-fill-color: #1a1030 !important;
+}
+
+html body[data-theme="light"] .modal-ultra .btn-esm,
+html body[data-theme="light"] .modal-ultra .btn-esm *,
+html body[data-theme="light"] .modal-ultra button[type="submit"],
+html body[data-theme="light"] .modal-ultra button[type="submit"] *,
+html body[data-theme="light"] .modal-ultra .btn-pdf,
+html body[data-theme="light"] .modal-ultra .btn-pdf *,
+html body[data-theme="light"] .modal-ultra .btn-print-pdf,
+html body[data-theme="light"] .modal-ultra .btn-print-pdf *,
+html body[data-theme="light"] .modal-ultra .btn-confirm,
+html body[data-theme="light"] .modal-ultra .btn-confirm *,
+html body[data-theme="light"] .modal-ultra button[class*="primary"],
+html body[data-theme="light"] .modal-ultra button[class*="primary"] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+html body[data-theme="light"] .modal-ultra .btn-esm i,
+html body[data-theme="light"] .modal-ultra .btn-esm i::before,
+html body[data-theme="light"] .modal-ultra button[type="submit"] i,
+html body[data-theme="light"] .modal-ultra button[type="submit"] i::before {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+html body[data-theme="light"] .modal-ultra button[onclick*="delete" i],
+html body[data-theme="light"] .modal-ultra button[onclick*="delete" i] *,
+html body[data-theme="light"] .modal-ultra button[onclick*="supprimer" i],
+html body[data-theme="light"] .modal-ultra button[onclick*="supprimer" i] * {
+    color: #dc2626 !important;
+    -webkit-text-fill-color: #dc2626 !important;
+}
+
+/* ============================================================
+   13. 📱 MODALES PARAMÈTRES — Affichage en cartes
+   ============================================================ */
+html body .modal-ultra .params-options,
+html body .modal-ultra .options-grid,
+html body .modal-ultra .settings-options,
+html body .modal-ultra [class*="options-list"],
+html body .modal-ultra [class*="option-grid"] {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+html body .modal-ultra .params-options > *,
+html body .modal-ultra .options-grid > *,
+html body .modal-ultra .settings-options > *,
+html body .modal-ultra [class*="options-list"] > *,
+html body .modal-ultra [class*="option-grid"] > * {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 14px 10px !important;
+    min-height: auto !important;
+    max-height: none !important;
+    height: auto !important;
+    border-radius: 12px !important;
+    background: var(--bg-input) !important;
+    border: 1.5px solid var(--border-glass) !important;
+    text-align: center !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+}
+
+html body .modal-ultra .params-options > *.active,
+html body .modal-ultra .params-options > *.selected,
+html body .modal-ultra .options-grid > *.active,
+html body .modal-ultra .options-grid > *.selected,
+html body .modal-ultra .settings-options > *.active,
+html body .modal-ultra [class*="options-list"] > *.active,
+html body .modal-ultra [class*="option-grid"] > *.active {
+    background: rgba(139, 92, 246, 0.12) !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 4px 12px -4px rgba(139, 92, 246, 0.4) !important;
+}
+
+html body .modal-ultra .params-options > * i,
+html body .modal-ultra .options-grid > * i,
+html body .modal-ultra .settings-options > * i,
+html body .modal-ultra [class*="options-list"] > * i {
+    font-size: 20px !important;
+    color: var(--primary-light, #8b5cf6) !important;
+    margin: 0 !important;
+}
+
+html body .modal-ultra .params-options > * span,
+html body .modal-ultra .options-grid > * span,
+html body .modal-ultra .settings-options > * span {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    overflow: visible !important;
+}
+
+@media (max-width: 640px) {
+    html body .modal-ultra .params-options,
+    html body .modal-ultra .options-grid,
+    html body .modal-ultra .settings-options,
+    html body .modal-ultra [class*="options-list"],
+    html body .modal-ultra [class*="option-grid"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    html body .modal-ultra .params-options > *,
+    html body .modal-ultra .options-grid > *,
+    html body .modal-ultra .settings-options > * {
+        padding: 12px 8px !important;
+        font-size: 11px !important;
+    }
+
+    html body .modal-ultra .params-options > * i,
+    html body .modal-ultra .options-grid > * i {
+        font-size: 18px !important;
+    }
+}
+
+/* ============================================================
+   14. 👤 PROFIL — Espacement des formulaires
+   ============================================================ */
+html body .profil-form .form-group,
+html body [data-page="profil"] .form-group,
+html body .profil-tab-content .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin-bottom: 18px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+html body .profil-form .form-label,
+html body [data-page="profil"] .form-label,
+html body .profil-tab-content .form-label {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 4px !important;
+    min-height: 16px !important;
+    line-height: 1.3 !important;
+    flex-shrink: 0 !important;
+    color: var(--primary-light, #8b5cf6) !important;
+}
+
+html body .profil-form .form-control,
+html body [data-page="profil"] .form-control,
+html body .profil-tab-content .form-control,
+html body .profil-form input,
+html body [data-page="profil"] input,
+html body .profil-form textarea,
+html body [data-page="profil"] textarea,
+html body .profil-form select,
+html body [data-page="profil"] select {
+    width: 100% !important;
+    min-height: 48px !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
+}
+
+html body .profil-form textarea,
+html body [data-page="profil"] textarea {
+    min-height: 100px !important;
+    resize: vertical !important;
+    padding: 14px !important;
+}
+
+html body .profil-form .form-row,
+html body [data-page="profil"] .form-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 18px !important;
+    margin-bottom: 18px !important;
+}
+
+@media (max-width: 640px) {
+    html body .profil-form .form-row,
+    html body [data-page="profil"] .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+}
+
+html body .profil-card,
+html body [data-page="profil"] .card-soft,
+html body [data-page="profil"] .card-premium {
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+    overflow: visible !important;
+}
+
+html body [data-page="profil"] .profil-hero {
+    padding: 24px !important;
+    margin-bottom: 20px !important;
+}
+
+html body [data-page="profil"] button {
+    min-height: 44px !important;
+    max-height: 52px !important;
+    flex: 0 0 auto !important;
+    padding: 0 18px !important;
+    border-radius: 12px !important;
+}
+
+/* ============================================================
+   15. 📱 MODALES — Layout mobile (boutons non-géants)
+   ============================================================ */
+@media (max-width: 640px) {
+    html body .modal-ultra > .modal-content > form,
+    html body .modal-ultra > .modal-content > [id$="Body"],
+    html body .modal-ultra > .modal-content > .modal-body-custom {
+        padding: 18px 16px 24px !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    html body .modal-ultra > .modal-content > form > .form-actions,
+    html body .modal-ultra > .modal-content > .form-actions,
+    html body .modal-ultra > .modal-content > .modal-footer-custom {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        gap: 10px !important;
+        padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+        position: sticky !important;
+        bottom: 0 !important;
+        flex-shrink: 0 !important;
+        flex-grow: 0 !important;
+        flex-basis: auto !important;
+        max-height: none !important;
+        height: auto !important;
+        z-index: 20 !important;
+    }
+
+    html body .modal-ultra > .modal-content > form > .form-actions > button,
+    html body .modal-ultra > .modal-content > form > .form-actions > a,
+    html body .modal-ultra > .modal-content > .form-actions > button,
+    html body .modal-ultra > .modal-content > .form-actions > a,
+    html body .modal-ultra > .modal-content > .modal-footer-custom > button {
+        flex: 0 0 52px !important;
+        flex-grow: 0 !important;
+        flex-shrink: 0 !important;
+        flex-basis: 52px !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        max-height: 52px !important;
+        width: 100% !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        padding: 0 16px !important;
+        line-height: 1 !important;
+        overflow: hidden !important;
+    }
+
+    html body .modal-ultra .form-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        margin-bottom: 20px !important;
+        overflow: visible !important;
+    }
+
+    html body .modal-ultra .form-label {
+        display: block !important;
+        flex-shrink: 0 !important;
+        min-height: 16px !important;
+        line-height: 1.3 !important;
+        overflow: visible !important;
+    }
+
+    html body .modal-ultra .form-control,
+    html body .modal-ultra input,
+    html body .modal-ultra select,
+    html body .modal-ultra textarea {
+        flex-shrink: 0 !important;
+        min-height: 48px !important;
+        max-height: none !important;
+        height: auto !important;
+    }
+}
+
+/* ============================================================
+   16. 🌗 SWITCH DE THÈME — Support visuel cohérent
+   ============================================================ */
+html body .theme-toggle,
+html body .theme-btn,
+html body [onclick*="toggleDarkMode"],
+html body [onclick*="applyTheme"] {
+    min-height: 40px !important;
+    min-width: 40px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+html body[data-theme="light"] {
+    background: #f8f8fb !important;
+    color: #1a1030 !important;
+}
+
+html body[data-theme="light"] .main,
+html body[data-theme="light"] .content {
+    background: #f8f8fb !important;
+}
+
+html body[data-theme="light"] .modal-ultra > .modal-content {
+    background: #ffffff !important;
+    color: #1a1030 !important;
+}
+
+html body[data-theme="light"] .modal-ultra,
+html body[data-theme="light"] .modal-ultra p,
+html body[data-theme="light"] .modal-ultra span,
+html body[data-theme="light"] .modal-ultra div:not([class*="badge"]):not([class*="tag"]):not([class*="btn"]):not([class*="kpi"]) {
+    color: #1a1030 !important;
+}
+
+/* ============================================================
+   17. 🎨 SIDEBAR EN MODE CLAIR
+   ============================================================ */
+html body[data-theme="light"] .sidebar {
+    background: #ffffff !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+html body[data-theme="light"] .sidebar a,
+html body[data-theme="light"] .sidebar button,
+html body[data-theme="light"] .sidebar-link,
+html body[data-theme="light"] .nav-item {
+    color: #1a1030 !important;
+    -webkit-text-fill-color: #1a1030 !important;
+}
+
+html body[data-theme="light"] .sidebar a i,
+html body[data-theme="light"] .sidebar button i,
+html body[data-theme="light"] .sidebar-link i,
+html body[data-theme="light"] .nav-item i {
+    color: #6b7280 !important;
+}
+
+html body[data-theme="light"] .sidebar a.active,
+html body[data-theme="light"] .sidebar-link.active,
+html body[data-theme="light"] .nav-item.active {
+    background: rgba(139, 92, 246, 0.1) !important;
+    color: #7c3aed !important;
+}
+
+html body[data-theme="light"] .sidebar a.active i,
+html body[data-theme="light"] .sidebar-link.active i,
+html body[data-theme="light"] .nav-item.active i {
+    color: #7c3aed !important;
+}
+
+/* ============================================================
+   18. RIPPLE
+   ============================================================ */
+.btn-esm:active::after,
+.btn-pdf:active::after,
+.btn-print-pdf:active::after,
+.btn-export-excel:active::after,
+.btn-download:active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    animation: rippleEffect 0.6s ease-out;
+    pointer-events: none;
+    border-radius: inherit;
+}
+@keyframes rippleEffect {
+    from { transform: scale(0); opacity: 1; }
+    to   { transform: scale(2.5); opacity: 0; }
+}
+
+/* ============================================================
+   19. FOCUS
+   ============================================================ */
+.btn-esm:focus-visible,
+.btn-ghost:focus-visible,
+.btn-pdf:focus-visible,
+.btn-card-details:focus-visible {
+    outline: none !important;
+    box-shadow:
+        0 0 0 4px rgba(139, 92, 246, 0.3),
+        0 8px 24px -8px rgba(139, 92, 246, 0.5) !important;
+}
+/* ============================================================
+   20. 📋 FORMULAIRES — Uniformisation GLOBALE partout
+   Fixe : hauteurs d'inputs, labels, espacements
+   ============================================================ */
+
+/* Labels : toujours au-dessus, jamais écrasés */
+html body .form-group,
+html body .form-row > .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin: 0 0 18px 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    position: relative !important;
+}
+
+html body .form-label,
+html body label.form-label {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.3 !important;
+    min-height: 16px !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+    position: static !important;
+    color: #c4b5fd !important;
+}
+
+[data-theme="light"] html body .form-label,
+html body[data-theme="light"] .form-label {
+    color: #5b21b6 !important;
+}
+
+/* Inputs : hauteur NORMALE, jamais écrasés, jamais géants */
+html body input.form-control,
+html body select.form-control,
+html body textarea.form-control,
+html body .form-control,
+html body input:not([type="checkbox"]):not([type="radio"]),
+html body select,
+html body textarea {
+    width: 100% !important;
+    min-height: 46px !important;
+    height: auto !important;
+    max-height: 56px !important;
+    padding: 12px 14px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    margin: 0 !important;
+}
+
+html body textarea.form-control,
+html body textarea {
+    min-height: 90px !important;
+    max-height: 300px !important;
+    resize: vertical !important;
+    padding: 14px !important;
+}
+
+/* Rows : grille propre */
+html body .form-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 18px !important;
+    margin: 0 0 18px 0 !important;
+    align-items: start !important;
+}
+
+@media (max-width: 640px) {
+    html body .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+}
+
+/* ============================================================
+   21. 🧾 PRESTATIONS — Grille propre (devis, commandes, factures)
+   ============================================================ */
+
+html body .ligne-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) 70px 110px 110px 40px !important;
+    gap: 8px !important;
+    align-items: center !important;
+    padding: 10px 12px !important;
+    background: rgba(139, 92, 246, 0.05) !important;
+    border: 1px solid rgba(139, 92, 246, 0.15) !important;
+    border-radius: 10px !important;
+    margin-bottom: 8px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+html body .ligne-row > input,
+html body .ligne-row > select,
+html body .ligne-row > .ligne-designation,
+html body .ligne-row > .ligne-quantite,
+html body .ligne-row > .ligne-prix,
+html body .ligne-row > .ligne-total {
+    min-height: 40px !important;
+    height: 40px !important;
+    max-height: 40px !important;
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+html body .ligne-row > .ligne-total {
+    font-weight: 800 !important;
+    background: rgba(16, 185, 129, 0.08) !important;
+    color: var(--success) !important;
+    text-align: right !important;
+}
+
+html body .ligne-row > .btn-remove-ligne,
+html body .ligne-row > button.btn-remove-ligne {
+    min-height: 40px !important;
+    height: 40px !important;
+    width: 40px !important;
+    max-width: 40px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #ef4444 !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+}
+
+@media (max-width: 768px) {
+    html body .ligne-row {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-areas:
+            "designation designation"
+            "qte prix"
+            "total remove" !important;
+        gap: 8px !important;
+        padding: 12px !important;
+    }
+
+    html body .ligne-row > .ligne-designation { grid-area: designation !important; }
+    html body .ligne-row > .ligne-quantite    { grid-area: qte !important; }
+    html body .ligne-row > .ligne-prix        { grid-area: prix !important; }
+    html body .ligne-row > .ligne-total       { grid-area: total !important; }
+    html body .ligne-row > .btn-remove-ligne  { grid-area: remove !important; width: 100% !important; max-width: 100% !important; }
+
+    html body .lignes-header {
+        display: none !important;
+    }
+}
+
+/* En-tête des lignes */
+html body .lignes-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) 70px 110px 110px 40px !important;
+    gap: 8px !important;
+    padding: 6px 12px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: var(--text-dim) !important;
+    margin-bottom: 8px !important;
+}
+
+/* ============================================================
+   22. 📦 RESSOURCES (Matériels & Ingrédients) — Grille propre
+   ============================================================ */
+
+html body .ressource-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) 110px 70px 80px 100px 40px !important;
+    gap: 8px !important;
+    align-items: center !important;
+    padding: 10px 12px !important;
+    background: rgba(56, 189, 248, 0.05) !important;
+    border: 1px solid rgba(56, 189, 248, 0.15) !important;
+    border-radius: 10px !important;
+    margin-bottom: 8px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+html body .ressource-row > input,
+html body .ressource-row > select,
+html body .ressource-row > .ressource-nom,
+html body .ressource-row > .ressource-type,
+html body .ressource-row > .ressource-quantite,
+html body .ressource-row > .ressource-unite,
+html body .ressource-row > .ressource-cout {
+    min-height: 40px !important;
+    height: 40px !important;
+    max-height: 40px !important;
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+html body .ressource-row > .btn-remove,
+html body .ressource-row > button.btn-remove {
+    min-height: 40px !important;
+    height: 40px !important;
+    width: 40px !important;
+    max-width: 40px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #ef4444 !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+}
+
+@media (max-width: 768px) {
+    html body .ressource-row {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-areas:
+            "nom nom"
+            "type qte"
+            "unite cout"
+            "remove remove" !important;
+        gap: 8px !important;
+        padding: 12px !important;
+    }
+
+    html body .ressource-row > .ressource-nom      { grid-area: nom !important; }
+    html body .ressource-row > .ressource-type     { grid-area: type !important; }
+    html body .ressource-row > .ressource-quantite { grid-area: qte !important; }
+    html body .ressource-row > .ressource-unite    { grid-area: unite !important; }
+    html body .ressource-row > .ressource-cout     { grid-area: cout !important; }
+    html body .ressource-row > .btn-remove         { grid-area: remove !important; width: 100% !important; max-width: 100% !important; }
+
+    html body .ressource-header {
+        display: none !important;
+    }
+}
+
+html body .ressource-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) 110px 70px 80px 100px 40px !important;
+    gap: 8px !important;
+    padding: 6px 12px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    color: var(--text-dim) !important;
+    margin-bottom: 8px !important;
+}
+
+/* ============================================================
+   23. 🔀 TOGGLES (Interrupteurs) — Position et taille correctes
+   ============================================================ */
+
+html body .pref-row,
+html body .toggle-row,
+html body .setting-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 14px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    min-height: 60px !important;
+}
+
+html body[data-theme="light"] .pref-row,
+html body[data-theme="light"] .toggle-row,
+html body[data-theme="light"] .setting-row {
+    border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Switch iOS-like */
+html body .toggle-switch,
+html body .switch,
+html body [class*="toggle"] input[type="checkbox"] + .slider {
+    width: 48px !important;
+    height: 28px !important;
+    min-width: 48px !important;
+    min-height: 28px !important;
+    border-radius: 999px !important;
+    background: rgba(139, 92, 246, 0.2) !important;
+    position: relative !important;
+    cursor: pointer !important;
+    transition: background 0.25s ease !important;
+    flex-shrink: 0 !important;
+    display: inline-block !important;
+}
+
+/* État actif (checked) */
+html body input[type="checkbox"]:checked + .slider,
+html body input[type="checkbox"]:checked + .toggle-switch,
+html body .toggle-switch.active,
+html body .switch.active {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+}
+
+/* Cercle interne */
+html body .slider::before,
+html body .toggle-switch::before,
+html body .switch::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 3px !important;
+    left: 3px !important;
+    width: 22px !important;
+    height: 22px !important;
+    background: #ffffff !important;
+    border-radius: 50% !important;
+    transition: transform 0.25s ease !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+html body input[type="checkbox"]:checked + .slider::before,
+html body input[type="checkbox"]:checked + .toggle-switch::before,
+html body .toggle-switch.active::before,
+html body .switch.active::before {
+    transform: translateX(20px) !important;
+}
+
+/* Masquer le checkbox natif */
+html body input[type="checkbox"].toggle-input,
+html body .switch input[type="checkbox"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none !important;
+}
+
+/* ============================================================
+   24. 💬 CHAT — Barre de saisie propre
+   ============================================================ */
+
+html body .chat-composer,
+html body .chat-input-bar,
+html body .composer,
+html body [class*="composer"],
+html body [class*="chat-input"] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 64px !important;
+    background: var(--bg-card, #1a1a28) !important;
+    border-top: 1px solid rgba(139, 92, 246, 0.15) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 10 !important;
+}
+
+/* Textarea du chat */
+html body .chat-composer textarea,
+html body .chat-composer input[type="text"],
+html body .composer textarea,
+html body .composer input,
+html body [class*="chat-input"] textarea,
+html body [class*="chat-input"] input {
+    flex: 1 1 auto !important;
+    min-height: 44px !important;
+    max-height: 120px !important;
+    height: 44px !important;
+    padding: 12px 16px !important;
+    border-radius: 22px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    background: rgba(139, 92, 246, 0.08) !important;
+    border: 1.5px solid rgba(139, 92, 246, 0.2) !important;
+    color: var(--text) !important;
+    resize: none !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+}
+
+html body .chat-composer textarea::placeholder,
+html body .composer textarea::placeholder {
+    color: var(--text-dim) !important;
+    opacity: 0.6 !important;
+    line-height: 1.4 !important;
+}
+
+/* Boutons du composer (attach, send) */
+html body .chat-composer button,
+html body .composer button,
+html body [class*="composer"] > button {
+    min-height: 44px !important;
+    height: 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+}
+
+/* Bouton envoyer (send) */
+html body .chat-composer button[type="submit"],
+html body .chat-composer .btn-send,
+html body .composer .btn-send,
+html body [class*="composer"] button[class*="send"] {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4) !important;
+}
+
+/* ============================================================
+   25. 🔍 SEARCH BAR — Pas tronquée
+   ============================================================ */
+
+html body .search-wrap input,
+html body .search-wrap input[type="text"] {
+    text-overflow: ellipsis !important;
+    padding-left: 40px !important;
+    padding-right: 14px !important;
+    font-size: 14px !important;
+}
+
+/* ============================================================
+   26. 📱 ACTION CELLS dans les tableaux — Compact mobile
+   ============================================================ */
+
+@media (max-width: 640px) {
+    html body .actions-cell {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+        justify-content: flex-end !important;
+    }
+
+    html body .actions-cell > button {
+        min-width: 34px !important;
+        min-height: 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        padding: 0 !important;
+        border-radius: 8px !important;
+    }
+}
+
+/* ============================================================
+   27. 🌐 BODY & DOCUMENT — Anti-flash et transition
+   ============================================================ */
+
+html body {
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+html body *,
+html body *::before,
+html body *::after {
+    transition-property: background-color, border-color, color !important;
+    transition-duration: 0.2s !important;
+    transition-timing-function: ease !important;
+}
+
+/* Exception : ne pas transitionner les transforms et animations */
+html body button:hover,
+html body .btn-esm,
+html body .btn-pdf {
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+/* FIX INPUTS — spécificité maximale pour battre search-ux.css */
+html body input.form-control,
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="color"]):not([type="range"]):not([type="hidden"]),
+html body textarea,
+html body select:not([multiple]) {
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 11px 14px !important;
+    border: 1.5px solid rgba(139, 92, 246, 0.25) !important;
+    border-radius: 10px !important;
+    background: rgba(139, 92, 246, 0.06) !important;
+    color: inherit !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+html body textarea,
+html body textarea.form-control {
+    height: auto !important;
+    min-height: 100px !important;
+    padding: 14px !important;
+}
+/* ============================================================
+   FIX COLOR PICKER — Compact et propre
+   ============================================================ */
+html body input[type="color"] {
+    width: 60px !important;
+    height: 44px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 4px !important;
+    border: 1.5px solid rgba(139, 92, 246, 0.3) !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    display: inline-block !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    vertical-align: middle !important;
+}
+
+html body input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+}
+
+html body input[type="color"]::-webkit-color-swatch {
+    border: none !important;
+    border-radius: 6px !important;
+}
+
+html body input[type="color"]::-moz-color-swatch {
+    border: none !important;
+    border-radius: 6px !important;
+}
+
+/* ============================================================
+   FIX TOGGLES ROWS — Espacement propre et constant
+   ============================================================ */
+html body .pref-row,
+html body .toggle-row,
+html body .setting-row,
+html body .param-row,
+html body .switch-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 16px 18px !important;
+    margin: 0 0 10px 0 !important;
+    min-height: 72px !important;
+    box-sizing: border-box !important;
+    background: rgba(139, 92, 246, 0.04) !important;
+    border: 1px solid rgba(139, 92, 246, 0.1) !important;
+    border-radius: 12px !important;
+    overflow: visible !important;
+}
+
+/* Bloc texte à gauche */
+html body .pref-row > div:first-child,
+html body .toggle-row > div:first-child,
+html body .setting-row > div:first-child,
+html body .param-row > div:first-child,
+html body .switch-row > div:first-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    overflow: visible !important;
+}
+
+html body .pref-row > div:first-child strong,
+html body .toggle-row > div:first-child strong,
+html body .setting-row > div:first-child strong,
+html body .param-row > div:first-child strong,
+html body .switch-row > div:first-child strong {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: var(--text) !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+html body .pref-row > div:first-child small,
+html body .toggle-row > div:first-child small,
+html body .setting-row > div:first-child small,
+html body .param-row > div:first-child small,
+html body .switch-row > div:first-child small {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    color: var(--text-dim) !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+/* Bloc toggle à droite */
+html body .pref-row > div:last-child,
+html body .toggle-row > div:last-child,
+html body .setting-row > div:last-child,
+html body .param-row > div:last-child,
+html body .switch-row > div:last-child {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Dernier toggle de la liste : pas de marge en bas */
+html body .pref-row:last-child,
+html body .toggle-row:last-child,
+html body .setting-row:last-child,
+html body .param-row:last-child,
+html body .switch-row:last-child {
+    margin-bottom: 0 !important;
+}
+/* ============================================================
+   FIX LARGE — Espacement de toutes les listes de préférences
+   ============================================================ */
+html body [class*="pref"],
+html body [class*="notif-pref"],
+html body [class*="toggle-row"],
+html body [class*="switch-row"],
+html body [class*="setting-row"] {
+    margin-bottom: 14px !important;
+}
+
+/* Conteneurs de listes : flex column avec gap */
+html body .notif-prefs,
+html body .notifications-prefs,
+html body .prefs-list,
+html body .settings-list,
+html body [class*="prefs-list"],
+html body [class*="settings-list"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+
+/* Sécurité : dernier élément de la liste, pas de marge */
+html body [class*="pref"]:last-child,
+html body [class*="toggle-row"]:last-child,
+html body [class*="switch-row"]:last-child,
+html body [class*="setting-row"]:last-child {
+    margin-bottom: 0 !important;
+}
+/* ============================================================
+   FIX TOAST — Définitif (enfant direct de body)
+   ============================================================ */
+html body > .toast-esm,
+html body > div.toast-esm,
+html body > div[class*="toast"] {
+    position: fixed !important;
+    top: auto !important;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    max-width: calc(100vw - 32px) !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    padding: 14px 18px !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    z-index: 999999 !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    animation: none !important;
+}
+
+/* Sur grand écran : toast compact en bas à droite */
+@media (min-width: 641px) {
+    html body > .toast-esm,
+    html body > div.toast-esm,
+    html body > div[class*="toast"] {
+        left: auto !important;
+        right: 24px !important;
+        max-width: 360px !important;
+        min-width: 260px !important;
+        margin: 0 !important;
+    }
+}
+/* ============================================================
+   11. 🔴 BOUTONS DE FERMETURE — ROUGE VIF + X BLANC
+   ============================================================ */
+html body .modal-ultra .mhc-close,
+html body .modal-ultra .modal-close,
+html body .modal-ultra .btn-close,
+html body .modal-ultra .btn-close-modal,
+html body .modal-ultra .btn-cancel-modal,
+html body .modal-ultra [data-dismiss="modal"],
+html body .modal-ultra [aria-label*="fermer" i],
+html body .modal-ultra [aria-label*="close" i],
+html body .modal-ultra [title*="fermer" i],
+html body .modal-ultra [title*="close" i],
+html body .modal-ultra [id$="Close"],
+html body .modal-ultra [id$="close"],
+html body .modal-ultra [class*="close-btn"],
+html body .modal-ultra [class*="modal-close"],
+html body .modal-ultra [class*="modal__close"],
+html body .modal-header-custom .mhc-close,
+html body .modal-title > button:last-child:has(i.bi-x),
+html body .modal-title > .btn-ghost:last-child:has(i.bi-x) {
+    background: #ef4444 !important;
+    background-color: #ef4444 !important;
+    background-image: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    border: none !important;
+    outline: none !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+    transform: none !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    position: relative !important;
+    z-index: 100 !important;
+}
+
+html body .modal-ultra .mhc-close *,
+html body .modal-ultra .mhc-close *::before,
+html body .modal-ultra .mhc-close *::after,
+html body .modal-ultra .modal-close *,
+html body .modal-ultra .btn-close *,
+html body .modal-ultra .btn-close-modal *,
+html body .modal-ultra [class*="close-btn"] *,
+html body .modal-ultra [class*="modal-close"] *,
+html body .modal-header-custom .mhc-close *,
+html body .modal-title > button:last-child:has(i.bi-x) * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+}
+
+html body .modal-ultra .mhc-close i,
+html body .modal-ultra .mhc-close i::before,
+html body .modal-ultra .mhc-close .bi,
+html body .modal-ultra .mhc-close .bi::before,
+html body .modal-ultra .modal-close i,
+html body .modal-ultra .modal-close i::before,
+html body .modal-ultra [class*="close-btn"] i,
+html body .modal-ultra [class*="close-btn"] i::before,
+html body .modal-ultra [class*="modal-close"] i,
+html body .modal-ultra [class*="modal-close"] i::before {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    transform: none !important;
+}
+
+html body .modal-ultra .mhc-close:hover,
+html body .modal-ultra .modal-close:hover,
+html body .modal-ultra .btn-close:hover,
+html body .modal-ultra [class*="modal-close"]:hover {
+    background: #dc2626 !important;
+    background-image: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.6) !important;
+    color: #ffffff !important;
+}
+/* ============================================================
+   🎯 FIX UNIVERSEL — Espacements aérés partout
+   S'applique à TOUS les modules (commandes, devis, factures, recettes...)
+   ============================================================ */
+
+/* ============================================================
+   A. BLOCS TOTAL (Total Commande, Total TTC, Total HT...)
+   ============================================================ */
+
+/* Le bloc total respire au-dessus et en dessous */
+html body .lignes-total,
+html body [class*="lignes-total"],
+html body [class*="total-block"],
+html body [class*="total-commande"],
+html body [class*="total-display"],
+html body .total-line {
+    margin: 24px 0 28px 0 !important;
+    padding: 18px 22px !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+/* Ce qui suit immédiatement un bloc total respire */
+html body .lignes-total + *,
+html body [class*="lignes-total"] + *,
+html body [class*="total-block"] + *,
+html body [class*="total-commande"] + *,
+html body [class*="total-display"] + * {
+    margin-top: 28px !important;
+}
+
+/* Ce qui précède un bloc total respire aussi */
+html body * + .lignes-total,
+html body * + [class*="lignes-total"],
+html body * + [class*="total-block"] {
+    margin-top: 28px !important;
+}
+
+/* Labels de section (ACOMPTE VERSE, DESCRIPTION, etc.) */
+html body .lignes-total ~ .form-row,
+html body .lignes-total ~ .form-group,
+html body [class*="lignes-total"] ~ .form-row,
+html body [class*="lignes-total"] ~ .form-group {
+    margin-top: 28px !important;
+}
+
+/* ============================================================
+   B. LIGNES PRESTATIONS (.ligne-row)
+   ============================================================ */
+
+/* Chaque carte de prestation respire */
+html body .ligne-row {
+    margin-bottom: 16px !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+}
+
+/* La première ligne : pas de marge en haut supplémentaire */
+html body .ligne-row:first-child {
+    margin-top: 0 !important;
+}
+
+/* Le conteneur global respire aussi */
+html body .lignes-container,
+html body [id*="LignesContainer"],
+html body [class*="lignes-container"] {
+    margin: 16px 0 20px 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+/* Bouton "+ Ajouter une prestation" respire */
+html body .lignes-container + button,
+html body [id*="LignesContainer"] + button,
+html body [class*="lignes-container"] + button,
+html body button[onclick*="addDevisLigne"],
+html body button[onclick*="addFactureLigne"],
+html body button[onclick*="addLignePrestation"] {
+    margin-top: 16px !important;
+    margin-bottom: 20px !important;
+}
+
+/* ============================================================
+   C. LIGNES RESSOURCES (.ressource-row)
+   ============================================================ */
+
+html body .ressource-row {
+    margin-bottom: 16px !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+}
+
+html body .ressource-row:first-child {
+    margin-top: 0 !important;
+}
+
+/* Conteneur ressources respire */
+html body .ressources-modern,
+html body #ressourcesContainer,
+html body [class*="ressources-modern"],
+html body [class*="ressources-container"] {
+    margin: 16px 0 20px 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+/* Bouton "+ Ajouter" ressource respire */
+html body .ressources-modern + .add-row,
+html body #ressourcesContainer + .add-row,
+html body [class*="ressources-modern"] + .add-row,
+html body .add-row {
+    margin-top: 16px !important;
+    margin-bottom: 20px !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   D. BOUTONS D'ACTION (ENREGISTRER, ANNULER) — espace avant
+   ============================================================ */
+
+html body .form-actions {
+    margin-top: 32px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgba(139, 92, 246, 0.1) !important;
+}
+
+/* ============================================================
+   E. MOBILE — Mêmes espacements, légèrement réduits
+   ============================================================ */
+@media (max-width: 640px) {
+    html body .lignes-total,
+    html body [class*="lignes-total"] {
+        margin: 20px 0 24px 0 !important;
+        padding: 16px 18px !important;
+    }
+
+    html body .ligne-row,
+    html body .ressource-row {
+        margin-bottom: 14px !important;
+        padding: 16px 14px !important;
+    }
+
+    html body .form-actions {
+        margin-top: 24px !important;
+        padding-top: 16px !important;
+    }
+
+    html body .lignes-container,
+    html body .ressources-modern {
+        gap: 10px !important;
+    }
+}
+/* ============================================================
+   💬 CHAT — Barre de saisie (composer) propre et aérée
+   ============================================================ */
+
+/* Conteneur principal du composer */
+html body .chat-composer,
+html body [class*="chat-composer"],
+html body [class*="composer-wrap"],
+html body [class*="chat-input-wrap"] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    gap: 12px !important;
+    padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 72px !important;
+    background: var(--bg-card, #1a1a28) !important;
+    border-top: 1px solid rgba(139, 92, 246, 0.15) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 20 !important;
+}
+
+/* Textarea / input du chat */
+html body #chatInput,
+html body .chat-composer textarea,
+html body .chat-composer input[type="text"],
+html body [class*="chat-input"] {
+    flex: 1 1 auto !important;
+    min-height: 48px !important;
+    max-height: 140px !important;
+    height: 48px !important;
+    padding: 14px 20px !important;
+    border-radius: 24px !important;
+    font-size: 15px !important;
+    line-height: 20px !important;
+    background: rgba(139, 92, 246, 0.08) !important;
+    border: 1.5px solid rgba(139, 92, 246, 0.2) !important;
+    color: var(--text) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    resize: none !important;
+    outline: none !important;
+    display: block !important;
+    overflow-y: auto !important;
+    font-family: inherit !important;
+}
+
+html body #chatInput::placeholder,
+html body .chat-composer textarea::placeholder {
+    color: var(--text-dim, #9ca3af) !important;
+    opacity: 0.7 !important;
+    font-size: 14px !important;
+    line-height: 20px !important;
+}
+
+html body #chatInput:focus,
+html body .chat-composer textarea:focus {
+    border-color: rgba(139, 92, 246, 0.5) !important;
+    background: rgba(139, 92, 246, 0.1) !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12) !important;
+}
+
+/* Boutons du chat (attach + send) */
+html body .chat-composer > button,
+html body [class*="chat-composer"] > button,
+html body #chatAttachBtn,
+html body #chatSendBtn {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    border: none !important;
+    box-sizing: border-box !important;
+    font-size: 18px !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Bouton attach (à gauche) */
+html body #chatAttachBtn {
+    background: rgba(139, 92, 246, 0.1) !important;
+    color: var(--primary-light, #a78bfa) !important;
+}
+
+html body #chatAttachBtn:hover {
+    background: rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Bouton send (à droite) */
+html body #chatSendBtn {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35) !important;
+}
+
+html body #chatSendBtn:hover:not(:disabled) {
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.5) !important;
+    transform: translateY(-1px) !important;
+}
+
+html body #chatSendBtn:disabled {
+    opacity: 0.4 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* Barre de réponse (reply bar) au-dessus du composer */
+html body #chatReplyBar,
+html body [class*="reply-bar"] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 18px !important;
+    background: rgba(139, 92, 246, 0.08) !important;
+    border-top: 1px solid rgba(139, 92, 246, 0.15) !important;
+    min-height: 52px !important;
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   📱 Mobile — ajustements
+   ============================================================ */
+@media (max-width: 640px) {
+    html body .chat-composer,
+    html body [class*="chat-composer"] {
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        gap: 10px !important;
+        min-height: 68px !important;
+    }
+
+    html body #chatInput {
+        min-height: 44px !important;
+        height: 44px !important;
+        padding: 12px 18px !important;
+        font-size: 15px !important;
+        border-radius: 22px !important;
+    }
+
+    html body .chat-composer > button,
+    html body #chatAttachBtn,
+    html body #chatSendBtn {
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        max-width: 44px !important;
+        max-height: 44px !important;
+    }
+}

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events - Gestion des commandes">
+    <title>Commandes - Rasoa Events</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="commandes">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events - Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="pdf-loading" id="pdfLoading">
+        <div class="spinner"></div>
+        <p>Generation du document...</p>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Commandes</div>
+                        <div class="page-sub" id="pageSub">Gestion des commandes</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dd-avatar" id="ddAvatar">R</div>
+                            <div class="dd-info">
+                                <div class="dd-name" id="ddName">Utilisateur</div>
+                                <div class="dd-role" id="ddRole">Administrateur</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Mon compte</div>
+                            <a href="./profil.html" class="dropdown-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="item-label">Mon Profil<span class="item-desc">Informations personnelles</span></span>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item" onclick="switchUser()">
+                                <i class="bi bi-arrow-left-right"></i>
+                                <span class="item-label">Changer d'utilisateur</span>
+                            </button>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item danger" onclick="logoutUser()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="item-label">Deconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+                <div class="page active" id="page-commandes">
+                    <div class="card-soft table-cards-mobile">
+                        <div class="head flex-between">
+                            <span>
+                                <i class="bi bi-folder" style="color:var(--primary-light);"></i>
+                                Commandes
+                                <span class="text-cosmic" style="margin-left:6px;font-weight:800;" id="commandesCount">0</span>
+                            </span>
+                            <div class="flex gap-2" style="flex-wrap:wrap;">
+                                <button class="btn-export-excel" onclick="exportCommandesExcel()">
+                                    <i class="bi bi-file-earmark-excel"></i> Export
+                                </button>
+                                <button class="btn-esm" onclick="openCommandeModal()">
+                                    <i class="bi bi-plus-lg"></i> Nouvelle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-toolbar">
+                            <div class="search-wrap">
+                                <i class="bi bi-search"></i>
+                                <input type="text" id="commandesSearch" placeholder="Rechercher (nom, client...)" oninput="filterCommandes()">
+                            </div>
+                            <div class="filter-wrap">
+                                <select id="commandesFilter" onchange="filterCommandes()">
+                                    <option value="all">Tous</option>
+                                    <option value="EN_COURS">En cours</option>
+                                    <option value="PLANIFIE">Planifie</option>
+                                    <option value="TERMINE">Termine</option>
+                                    <option value="ANNULE">Annule</option>
+                                </select>
+                                <button class="btn-reset" onclick="resetFiltersCommandes()">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Reinitialiser
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="body scroll-container">
+                            <div class="table-wrapper">
+                                <table class="table-esm">
+                                    <thead>
+                                        <tr>
+                                            <th class="bulk-check-cell">
+                                                <input type="checkbox" class="bulk-checkbox" id="bulkSelectAllCommandes" onchange="toggleSelectAllCommandes()">
+                                            </th>
+                                            <th>Commande</th>
+                                            <th>Client</th>
+                                            <th>Type</th>
+                                            <th>Periode</th>
+                                            <th class="amount-header">Montant</th>
+                                            <th>Statut</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="commandesContainer">
+                                        <tr>
+                                            <td colspan="8" class="text-center text-faint" style="padding:16px;">
+                                                <i class="bi bi-folder" style="font-size:20px;display:block;margin-bottom:6px;opacity:0.3;"></i>
+                                                <span>Aucune commande</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COMMANDE -->
+    <div class="modal-ultra" id="commandeModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-folder-plus text-cosmic"></i>
+                <span id="commandeModalTitle">Nouvelle commande</span>
+            </div>
+            <form id="commandeForm" onsubmit="saveCommande(event)">
+                <input type="hidden" id="commandeEditId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Client *</label>
+                        <select id="commandeClient" class="form-control" required>
+                            <option value="">Selectionner...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nom *</label>
+                        <input type="text" id="commandeNom" class="form-control" required placeholder="Ex: Mariage RAKOTO">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select id="commandeType" class="form-control">
+                            <option value="MARIAGE">Mariage</option>
+                            <option value="ANNIVERSAIRE">Anniversaire</option>
+                            <option value="BAPTEME">Bapteme</option>
+                            <option value="REVEAL">Reveal</option>
+                            <option value="SEMINAIRE">Seminaire</option>
+                            <option value="CAFE">Pause Cafe</option>
+                            <option value="TRAITEUR">Traiteur</option>
+                            <option value="CANDY">Candy Bar</option>
+                            <option value="PARTY">Soiree</option>
+                            <option value="AUTRE">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Statut</label>
+                        <select id="commandeStatut" class="form-control">
+                            <option value="EN_COURS">En cours</option>
+                            <option value="PLANIFIE">Planifie</option>
+                            <option value="TERMINE">Termine</option>
+                            <option value="ANNULE">Annule</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Date de debut</label>
+                        <input type="date" id="commandeDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date de fin (optionnel)</label>
+                        <input type="date" id="commandeDateFin" class="form-control">
+                    </div>
+                </div>
+
+                <div style="border-top:1px solid var(--border-glass);padding-top:12px;margin-top:12px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+                        <h4 style="font-size:11px;font-weight:800;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;">Prestations</h4>
+                        <button type="button" class="btn-esm small" onclick="addLignePrestation()">
+                            <i class="bi bi-plus-lg"></i> Ajouter
+                        </button>
+                    </div>
+                    <div class="lignes-header">
+                        <span>Designation</span><span>Qte</span><span>Prix unitaire</span><span>Total</span><span></span>
+                    </div>
+                    <div class="lignes-container" id="lignesContainer"></div>
+                    <div class="lignes-total">
+                        <span class="label">Total commande</span>
+                        <span class="value" id="lignesTotal">0 Ar</span>
+                    </div>
+                    <input type="hidden" id="commandeMontant" value="0">
+                </div>
+
+                <div class="form-row" style="margin-top:12px;">
+                    <div class="form-group">
+                        <label class="form-label">Acompte verse (Ar)</label>
+                        <input type="number" id="commandeAcompte" class="form-control" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea id="commandeDescription" class="form-control" rows="2" placeholder="Details supplementaires..."></textarea>
+                    </div>
+                </div>
+
+                <div style="border-top:1px solid var(--border-glass);padding-top:12px;margin-top:12px;">
+                    <h4 style="font-size:11px;font-weight:800;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Materiels & Ingredients</h4>
+                    <div class="ressources-modern" id="ressourcesContainer">
+                        <div class="ressource-header">
+                            <span>Nom</span><span>Type</span><span>Qte</span><span>Unite</span><span>Cout unitaire</span><span></span>
+                        </div>
+                    </div>
+                    <div class="add-row">
+                        <button type="button" class="btn-esm small" onclick="addRessourceRow()">
+                            <i class="bi bi-plus"></i> Ajouter
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-esm" style="flex:1;">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn-ghost" onclick="closeModal('commandeModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DEVIS -->
+    <div class="modal-ultra" id="devisModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-file-earmark-text text-cosmic"></i>
+                <span id="devisModalTitle">Nouveau devis</span>
+            </div>
+            <form id="devisForm" onsubmit="saveDevis(event)">
+                <input type="hidden" id="devisEditId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Client *</label>
+                        <select id="devisClient" class="form-control" required onchange="onDevisClientChange()">
+                            <option value="">-- Selectionner un client --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Commande liee *</label>
+                        <select id="devisCommande" class="form-control" required>
+                            <option value="">-- Selectionner une commande --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Date du devis</label>
+                        <input type="date" id="devisDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date de l'evenement</label>
+                        <input type="date" id="devisDateEvenement" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Statut</label>
+                    <select id="devisStatut" class="form-control">
+                        <option value="BROUILLON">Brouillon</option>
+                        <option value="ENVOYE">Envoye</option>
+                        <option value="ACCEPTE">Accepte</option>
+                        <option value="REFUSE">Refuse</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Prestations</label>
+                    <div class="lignes-header">
+                        <span>Designation</span><span>Qte</span><span>Prix unit.</span><span>Total</span><span></span>
+                    </div>
+                    <div class="lignes-container" id="devisLignesContainer"></div>
+                    <button type="button" class="btn-ghost" onclick="addDevisLigne()" style="width:100%;justify-content:center;margin-top:8px;">
+                        <i class="bi bi-plus-circle"></i> Ajouter une prestation
+                    </button>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Remise (Ar)</label>
+                        <input type="number" id="devisRemise" class="form-control num" value="0" min="0" step="1000" oninput="recalcDevisTotaux()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">TVA (%)</label>
+                        <input type="number" id="devisTva" class="form-control num" value="20" min="0" max="100" step="0.5" oninput="recalcDevisTotaux()">
+                    </div>
+                </div>
+                <div class="lignes-total">
+                    <span class="label">Total TTC</span>
+                    <span class="value" id="devisTotalDisplay">0 Ar</span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Acompte (Ar)</label>
+                        <input type="number" id="devisAcompte" class="form-control num" value="0" min="0" step="1000" oninput="recalcDevisTotaux()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reste a payer</label>
+                        <input type="text" id="devisResteDisplay" class="form-control" value="0 Ar" readonly style="color:var(--danger);font-weight:800;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea id="devisNotes" class="form-control" rows="3" placeholder="Conditions, informations complementaires..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-esm" style="flex:1;">
+                        <i class="bi bi-save"></i> Enregistrer
+                    </button>
+                    <button type="button" class="btn-ghost" onclick="closeModal('devisModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="detailModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-info-circle text-cosmic"></i>
+                <span id="detailModalType">Details</span>
+            </div>
+            <div id="detailModalBody"></div>
+            <div class="detail-actions" id="detailModalActions"></div>
+        </div>
+    </div>
+
+    <div class="modal-ultra" id="pdfPreviewModal">
+        <div class="modal-content" style="max-width:794px;padding:14px;background:#fff;">
+            <div id="pdfPreviewContent"></div>
+            <div style="text-align:center;margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn-download" id="pdfDownloadBtn"><i class="bi bi-download"></i> Telecharger PDF</button>
+                <button class="btn-ghost" onclick="closeModal('pdfPreviewModal')"><i class="bi bi-x-lg"></i> Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">!</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Etes-vous sur de vouloir effectuer cette action ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/pdf-helpers.js"></script>
+    <script src="./js/page-factures.js"></script>
+    <script src="./js/page-devis.js"></script>
+    <script src="./js/page-commandes.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Chat interne">
+    <title>✦ Chat — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+    <link rel="stylesheet" href="./css/chat.css">
+    <link rel="stylesheet" href="./css/chat-premium.css">
+    <link rel="stylesheet" href="./css/chat-v2.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+    <!-- ❌ emoji-mart retiré -->
+</head>
+<body data-page="chat">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Chat</div>
+                        <div class="page-sub" id="pageSub">Messagerie interne</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dd-avatar" id="ddAvatar">R</div>
+                            <div class="dd-info">
+                                <div class="dd-name" id="ddName">Utilisateur</div>
+                                <div class="dd-role" id="ddRole">Administrateur</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Mon compte</div>
+                            <a href="./profil.html" class="dropdown-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="item-label">Mon Profil<span class="item-desc">Informations personnelles</span></span>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item" onclick="switchUser()">
+                                <i class="bi bi-arrow-left-right"></i>
+                                <span class="item-label">Changer d'utilisateur</span>
+                            </button>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item danger" onclick="logoutUser()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="item-label">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+                <div class="page active" id="page-chat">
+
+                    <div class="chat-layout" id="chatLayout">
+
+                        <aside class="chat-sidebar-module" id="chatSidebarModule">
+                            <div class="chat-mod-header">
+                                <div class="chat-mod-title">
+                                    <span class="chat-mod-title-icon">
+                                        <i class="bi bi-chat-square-text-fill"></i>
+                                    </span>
+                                    <div class="chat-mod-title-text">
+                                        <strong>Messagerie</strong>
+                                        <small id="chatModPresence">— en ligne</small>
+                                    </div>
+                                </div>
+                                <button class="chat-mod-new-btn" id="chatNewDmBtn" title="Nouveau message">
+                                    <i class="bi bi-plus-lg"></i>
+                                </button>
+                            </div>
+
+                            <div class="chat-mod-search">
+                                <i class="bi bi-search"></i>
+                                <input type="text" id="chatSearch" placeholder="Rechercher…" autocomplete="off">
+                            </div>
+
+                            <nav class="chat-mod-list" id="chatModList">
+                                <div class="chat-mod-section">
+                                    <div class="chat-mod-section-title">Salons publics</div>
+                                    <div class="chat-channel-list" id="chatChannelsPublic"></div>
+                                </div>
+                                <div class="chat-mod-section">
+                                    <div class="chat-mod-section-title">Salons privés</div>
+                                    <div class="chat-channel-list" id="chatChannelsPrivate"></div>
+                                </div>
+                                <div class="chat-mod-section">
+                                    <div class="chat-mod-section-title">Messages directs</div>
+                                    <div class="chat-channel-list" id="chatChannelsDm"></div>
+                                </div>
+                            </nav>
+
+                            <div class="chat-mod-me">
+                                <div class="chat-me-avatar" id="chatMeAvatar">R</div>
+                                <div class="chat-me-info">
+                                    <strong id="chatMeName">Utilisateur</strong>
+                                    <small>
+                                        <span class="chat-status-dot online"></span>
+                                        En ligne
+                                    </small>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <main class="chat-conversation" id="chatConversation">
+                            <header class="chat-conv-header">
+                                <button class="chat-conv-menu" id="chatConvMenu">
+                                    <i class="bi bi-list"></i>
+                                </button>
+                                <div class="chat-conv-info">
+                                    <div class="chat-conv-avatar" id="chatHeaderAvatar">
+                                        <i class="bi bi-hash"></i>
+                                    </div>
+                                    <div class="chat-conv-text">
+                                        <h2 class="chat-conv-title" id="chatHeaderTitle">Sélectionnez un salon</h2>
+                                        <p class="chat-conv-sub" id="chatHeaderSub">—</p>
+                                    </div>
+                                </div>
+                                <div class="chat-conv-actions">
+                                    <button class="chat-conv-btn" id="chatCallAudioBtn" title="Appel audio (bientôt)">
+                                        <i class="bi bi-telephone-fill"></i>
+                                    </button>
+                                    <button class="chat-conv-btn" id="chatCallVideoBtn" title="Appel vidéo (bientôt)">
+                                        <i class="bi bi-camera-video-fill"></i>
+                                    </button>
+                                    <button class="chat-conv-btn" id="chatMembersBtn" title="Membres">
+                                        <i class="bi bi-people-fill"></i>
+                                    </button>
+                                </div>
+                            </header>
+
+                            <div class="chat-msgs-wrap" id="chatMessagesWrap">
+                                <div class="chat-msgs" id="chatMessages" role="log" aria-live="polite">
+                                    <div class="chat-empty" id="chatEmpty">
+                                        <div class="chat-empty-icon"><i class="bi bi-chat-dots-fill"></i></div>
+                                        <h3>Bienvenue dans le chat</h3>
+                                        <p>Sélectionnez un salon ou démarrez une conversation</p>
+                                    </div>
+                                </div>
+                                <button class="chat-scroll-bottom" id="chatScrollBottom" hidden>
+                                    <i class="bi bi-arrow-down"></i>
+                                    <span id="chatScrollBottomCount">0</span>
+                                </button>
+                            </div>
+
+                            <div class="chat-typing" id="chatTyping" hidden>
+                                <span class="chat-typing-dots">
+                                    <span></span><span></span><span></span>
+                                </span>
+                                <span id="chatTypingText">Quelqu'un écrit…</span>
+                            </div>
+
+                            <div class="chat-composer" id="chatComposer">
+                                <div class="chat-reply-bar" id="chatReplyBar" hidden>
+                                    <div class="chat-reply-info">
+                                        <span class="chat-reply-label">Répondre à <strong id="chatReplyName"></strong></span>
+                                        <span class="chat-reply-preview" id="chatReplyPreview"></span>
+                                    </div>
+                                    <button class="chat-reply-close" id="chatReplyClose"><i class="bi bi-x-lg"></i></button>
+                                </div>
+
+                                <div class="chat-attachments-preview" id="chatAttachmentsPreview" hidden></div>
+
+                                <div class="chat-input-row">
+                                    <button class="chat-input-btn" id="chatAttachBtn" title="Joindre">
+                                        <i class="bi bi-paperclip"></i>
+                                    </button>
+
+                                    <div class="chat-input-wrap">
+                                        <textarea id="chatInput" class="chat-input" placeholder="Écrire un message…" rows="1" maxlength="4000" autocomplete="off"></textarea>
+                                        <div class="chat-mention-autocomplete" id="chatMentionAutocomplete" hidden></div>
+                                    </div>
+
+                                    <!-- ❌ Bouton emoji retiré -->
+
+                                    <button class="chat-send-btn" id="chatSendBtn" disabled>
+                                        <i class="bi bi-send-fill"></i>
+                                    </button>
+                                </div>
+
+                                <div class="chat-composer-footer">
+                                    <span class="chat-composer-hint">
+                                        <kbd>Entrée</kbd> envoyer · <kbd>Maj+Entrée</kbd> ligne
+                                    </span>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emoji picker conservé uniquement pour les réactions sur message -->
+    <div class="chat-emoji-picker" id="chatEmojiPicker" hidden></div>
+    <input type="file" id="chatFileInput" multiple hidden>
+
+    <div class="modal-ultra" id="chatNewDmModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-chat-dots-fill"></i>
+                <span>Nouveau message direct</span>
+            </div>
+            <div class="chat-dm-picker-body">
+                <div class="chat-dm-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="chatDmSearchInput" placeholder="Rechercher un membre…" autocomplete="off">
+                </div>
+                <div class="chat-dm-list" id="chatDmList"></div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-ghost" onclick="closeModal('chatNewDmModal')">
+                    <i class="bi bi-x-lg"></i> Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+
+    <script src="./js/chat/chat-config.js"></script>
+    <script src="./js/chat/chat-core.js"></script>
+    <script src="./js/chat/chat-supabase.js"></script>
+    <script src="./js/chat/chat-dm.js"></script>
+    <script src="./js/chat/chat-ui.js"></script>
+    <script src="./js/chat/chat-messages.js"></script>
+    <script src="./js/chat/chat-realtime.js"></script>
+    <script src="./js/chat/chat-presence.js"></script>
+    <script src="./js/chat/chat-files.js"></script>
+    <script src="./js/chat/chat-shortcuts.js"></script>
+    <script src="./js/chat/chat-notifications.js"></script>
+    <script src="./js/chat/chat-init.js"></script>
+</body>
+</html>

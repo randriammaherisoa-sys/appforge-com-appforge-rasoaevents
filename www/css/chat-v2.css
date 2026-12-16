@@ -1,0 +1,684 @@
+/* ============================================================
+   RASOA EVENTS — Chat V2
+   Fichier : css/chat-v2.css
+   Version : 3.9 — FIX padding content (spécificité HTML BODY)
+   ⚠️ À charger APRÈS chat.css et chat-premium.css
+   ============================================================ */
+
+/* ============================================================
+   1. PERFORMANCE
+   ============================================================ */
+.chat-msgs { will-change: scroll-position; }
+.chat-message-content { transform: translateZ(0); backface-visibility: hidden; }
+
+/* ============================================================
+   2. LAYOUT GLOBAL
+   ============================================================ */
+
+html body[data-page="chat"] {
+    overflow: hidden !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body[data-page="chat"] .app {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+html body[data-page="chat"] .main {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   3. TOPBAR
+   ============================================================ */
+
+html body[data-page="chat"] .topbar {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    z-index: 100 !important;
+    padding: 10px 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+}
+
+@media (min-width: 768px) {
+    html body[data-page="chat"] .topbar {
+        left: 260px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    html body[data-page="chat"] .topbar {
+        left: 0 !important;
+    }
+}
+
+/* ============================================================
+   4. 🔥🔥🔥 FIX CONTENT — PADDING FORCÉ (spécificité HTML BODY)
+   Le sélecteur le plus spécifique possible pour écraser tout
+   ============================================================ */
+
+html body[data-page="chat"] .content,
+html body[data-page="chat"] #contentArea,
+html body[data-page="chat"] .main > .content,
+html body[data-page="chat"] .main > #contentArea {
+    /* 🔥 PADDING GÉNÉREUX — on force !important + specificity max */
+    padding: 24px 24px 24px 24px !important;
+    padding-top: 84px !important; /* 60px topbar + 24px espace */
+
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+html body[data-page="chat"] .page,
+html body[data-page="chat"] .page.active,
+html body[data-page="chat"] #page-chat {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Décalage sidebar app */
+@media (min-width: 768px) {
+    html body[data-page="chat"] .main {
+        margin-left: 260px !important;
+        width: calc(100% - 260px) !important;
+        max-width: calc(100% - 260px) !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* ============================================================
+   5. CHAT LAYOUT
+   ============================================================ */
+
+html body[data-page="chat"] .chat-layout {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    display: grid !important;
+    grid-template-columns: 320px minmax(0, 1fr) !important;
+    gap: 16px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    align-items: stretch !important;
+}
+
+/* ============================================================
+   6. CARTES PREMIUM
+   ============================================================ */
+
+html body[data-page="chat"] .chat-sidebar-module,
+html body[data-page="chat"] .chat-conversation {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+
+    border-radius: 24px !important;
+    background:
+        linear-gradient(135deg,
+            rgba(139, 92, 246, 0.03),
+            rgba(6, 182, 212, 0.02)),
+        var(--ch-panel, #13111f) !important;
+    border: 1px solid rgba(139, 92, 246, 0.18) !important;
+    box-shadow:
+        0 20px 50px -20px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 0 80px -40px rgba(139, 92, 246, 0.4) !important;
+
+    position: relative !important;
+    box-sizing: border-box !important;
+}
+
+/* Barre lumineuse */
+html body[data-page="chat"] .chat-sidebar-module::before,
+html body[data-page="chat"] .chat-conversation::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 3px !important;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        #8b5cf6 25%,
+        #06b6d4 50%,
+        #ec4899 75%,
+        transparent 100%) !important;
+    background-size: 200% 100% !important;
+    animation: chatCardShine 5s linear infinite !important;
+    border-radius: 24px 24px 0 0 !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+    filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.9)) !important;
+}
+
+@keyframes chatCardShine {
+    0% { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+}
+
+html body[data-page="chat"] .chat-mod-header {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.12) !important;
+    background: linear-gradient(135deg,
+        rgba(139, 92, 246, 0.08),
+        transparent) !important;
+}
+
+html body[data-page="chat"] .chat-conv-header {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    border-radius: 24px 24px 0 0 !important;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.12) !important;
+    background: linear-gradient(135deg,
+        rgba(139, 92, 246, 0.06),
+        transparent) !important;
+}
+
+html body[data-page="chat"] .chat-mod-list {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 8px 4px !important;
+}
+
+html body[data-page="chat"] .chat-mod-me {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    margin-top: auto !important;
+    border-top: 1px solid rgba(139, 92, 246, 0.12) !important;
+    background: linear-gradient(135deg,
+        transparent,
+        rgba(139, 92, 246, 0.05)) !important;
+    border-radius: 0 0 24px 24px !important;
+}
+
+html body[data-page="chat"] .chat-msgs-wrap {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+html body[data-page="chat"] .chat-msgs {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 20px 24px 24px !important;
+    scroll-behavior: smooth !important;
+}
+
+html body[data-page="chat"] .chat-typing {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+}
+
+html body[data-page="chat"] .chat-composer {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    border-radius: 0 0 24px 24px !important;
+    border-top: 1px solid rgba(139, 92, 246, 0.12) !important;
+    background: linear-gradient(180deg,
+        transparent,
+        rgba(139, 92, 246, 0.05)) !important;
+    padding: 14px 18px 12px !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+}
+
+/* ============================================================
+   7. AVATARS FORCÉS
+   ============================================================ */
+
+html body[data-page="chat"] .chat-message .chat-message-avatar,
+html body[data-page="chat"] .chat-message.mine .chat-message-avatar,
+html body[data-page="chat"] .chat-message:not(.mine) .chat-message-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    flex: 0 0 38px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 14px !important;
+    text-align: center !important;
+    line-height: 1 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+    align-self: flex-end !important;
+    cursor: pointer !important;
+    border: 2px solid var(--ch-panel, #13111f) !important;
+    box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.3) !important;
+    position: relative !important;
+    isolation: isolate !important;
+}
+
+html body[data-page="chat"] .chat-sidebar-module .chat-me-avatar,
+html body[data-page="chat"] .chat-mod-me .chat-me-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    flex: 0 0 40px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    font-size: 15px !important;
+    text-align: center !important;
+    line-height: 1 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+    border: 2px solid var(--ch-panel, #13111f) !important;
+    box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.3) !important;
+    position: relative !important;
+    isolation: isolate !important;
+}
+
+html body[data-page="chat"] .chat-channel .chat-channel-icon {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    flex: 0 0 44px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    font-size: 15px !important;
+    text-align: center !important;
+    line-height: 1 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+    position: relative !important;
+    isolation: isolate !important;
+}
+
+html body[data-page="chat"] .chat-channel .chat-channel-icon.hash,
+html body[data-page="chat"] .chat-channel-icon.hash {
+    background-image: linear-gradient(135deg, #06b6d4, #8b5cf6) !important;
+    background-size: auto !important;
+    font-size: 18px !important;
+    color: #fff !important;
+}
+
+html body[data-page="chat"] .chat-conv-header .chat-conv-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    flex: 0 0 40px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    font-size: 15px !important;
+}
+
+html body[data-page="chat"] .chat-me-avatar[style*="background-image"],
+html body[data-page="chat"] .chat-channel-icon[style*="background-image"],
+html body[data-page="chat"] .chat-conv-avatar[style*="background-image"],
+html body[data-page="chat"] .chat-message-avatar[style*="background-image"] {
+    background-blend-mode: normal !important;
+    background-color: transparent !important;
+}
+
+/* ============================================================
+   8. BULLES
+   ============================================================ */
+html body[data-page="chat"] .chat-message {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+}
+
+html body[data-page="chat"] .chat-message + .chat-message { margin-top: 0 !important; }
+
+html body[data-page="chat"] .chat-message-body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    align-self: flex-start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: auto !important;
+    max-width: min(600px, calc(100% - 50px)) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 3px !important;
+    position: relative !important;
+}
+
+html body[data-page="chat"] .chat-message.mine .chat-message-body {
+    align-items: flex-end !important;
+    align-self: flex-end !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+
+html body[data-page="chat"] .chat-message:not(.mine) .chat-message-body {
+    align-items: flex-start !important;
+    align-self: flex-start !important;
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+html body[data-page="chat"] .chat-message-content {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    line-height: 1.45 !important;
+    padding: 10px 15px !important;
+    font-size: 13.5px !important;
+    border-radius: 18px 18px 18px 4px !important;
+    box-shadow:
+        0 2px 8px -2px rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+
+html body[data-page="chat"] .chat-message.mine .chat-message-content {
+    padding: 8px 62px 8px 12px !important;
+    border-radius: 18px 18px 4px 18px !important;
+    box-shadow:
+        0 6px 20px -8px rgba(139, 92, 246, 0.55),
+        0 2px 6px -2px rgba(139, 92, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+html body[data-page="chat"] .chat-message:not(.mine) .chat-message-content {
+    padding: 8px 12px !important;
+}
+
+html body[data-page="chat"] .chat-message.grouped .chat-message-avatar {
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* ============================================================
+   9. COMPOSER
+   ============================================================ */
+html body[data-page="chat"] .chat-input-row {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 44px !important;
+}
+
+html body[data-page="chat"] .chat-input-btn,
+html body[data-page="chat"] .chat-send-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    flex: 0 0 44px !important;
+    align-self: flex-end !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+html body[data-page="chat"] .chat-input-wrap {
+    display: flex !important;
+    align-items: flex-end !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    align-self: flex-end !important;
+}
+
+html body[data-page="chat"] .chat-input {
+    border-radius: 24px !important;
+    padding: 12px 18px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    min-height: 46px !important;
+    max-height: 120px !important;
+    background: #ffffff !important;
+    color: #0f2542 !important;
+    width: 100% !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    align-self: flex-end !important;
+}
+
+html body[data-page="chat"] .chat-composer-footer,
+html body[data-page="chat"] .chat-composer-hint {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   10. THÈME CLAIR
+   ============================================================ */
+html[data-theme="light"] body[data-page="chat"] .chat-sidebar-module,
+html[data-theme="light"] body[data-page="chat"] .chat-conversation {
+    background:
+        linear-gradient(135deg,
+            rgba(124, 58, 237, 0.03),
+            rgba(8, 145, 178, 0.02)),
+        #ffffff !important;
+    border-color: rgba(124, 58, 237, 0.18) !important;
+    box-shadow:
+        0 20px 50px -20px rgba(20, 20, 60, 0.2),
+        0 0 0 1px rgba(0, 0, 0, 0.02) inset,
+        0 0 80px -40px rgba(124, 58, 237, 0.3) !important;
+}
+
+/* ============================================================
+   11. RESPONSIVE MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    html body[data-page="chat"] .content,
+    html body[data-page="chat"] #contentArea {
+        padding: 0 !important;
+        padding-top: 60px !important;
+    }
+
+    html body[data-page="chat"] .chat-layout {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+        padding: 0 !important;
+    }
+
+    html body[data-page="chat"] .chat-sidebar-module,
+    html body[data-page="chat"] .chat-conversation {
+        border-radius: 0 !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-top: none !important;
+        box-shadow: none !important;
+    }
+
+    html body[data-page="chat"] .chat-sidebar-module::before,
+    html body[data-page="chat"] .chat-conversation::before {
+        display: none !important;
+    }
+
+    html body[data-page="chat"] .chat-conv-header,
+    html body[data-page="chat"] .chat-composer {
+        border-radius: 0 !important;
+    }
+
+    html body[data-page="chat"] .chat-sidebar-module {
+        position: fixed !important;
+        top: 60px !important;
+        left: 0 !important;
+        width: min(310px, 88vw) !important;
+        height: calc(100dvh - 60px) !important;
+        z-index: 9999 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        border-radius: 0 20px 20px 0 !important;
+        box-shadow: 8px 0 40px rgba(0, 0, 0, 0.5) !important;
+        background: var(--ch-panel, #111b21) !important;
+        overflow: hidden !important;
+    }
+
+    html body[data-page="chat"] .chat-layout.sidebar-open .chat-sidebar-module {
+        transform: translateX(0) !important;
+    }
+
+    html body[data-page="chat"] .chat-layout.sidebar-open::before {
+        content: '' !important;
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        backdrop-filter: blur(4px) !important;
+        -webkit-backdrop-filter: blur(4px) !important;
+        z-index: 9998 !important;
+    }
+
+    html body[data-page="chat"] .chat-message-body {
+        max-width: calc(100% - 46px) !important;
+    }
+
+    html body[data-page="chat"] .chat-message-content {
+        font-size: 14px !important;
+        padding: 9px 13px !important;
+    }
+
+    html body[data-page="chat"] .chat-message-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        max-width: 32px !important;
+        flex: 0 0 32px !important;
+        font-size: 12px !important;
+    }
+
+    html body[data-page="chat"] .chat-message-actions {
+        display: none !important;
+    }
+
+    html body[data-page="chat"] #chatCallAudioBtn,
+    html body[data-page="chat"] #chatCallVideoBtn {
+        display: none !important;
+    }
+
+    html body[data-page="chat"] .chat-msgs {
+        padding: 12px !important;
+        gap: 6px !important;
+    }
+}

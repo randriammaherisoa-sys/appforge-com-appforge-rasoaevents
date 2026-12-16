@@ -1,0 +1,1071 @@
+/* ============================================================
+   RASOA EVENTS — Chat WhatsApp Fix (V5)
+   Fichier : css/chat-whatsapp-fix.css
+   ⚠️ Chargé APRÈS chat-whatsapp.css
+   Fix complet de la barre de message (composer)
+   ============================================================ */
+
+/* ============================================================
+   1. KILL — Neutralise les min-heights cassants
+   ============================================================ */
+
+.chat-message,
+.chat-message-body,
+.chat-message-content {
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+}
+
+.chat-message-content {
+    display: inline-block !important;
+    width: fit-content !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* ============================================================
+   2. KILL — Padding cohérent
+   ============================================================ */
+
+.chat-message.mine .chat-message-content {
+    padding: 6px 62px 6px 10px !important;
+}
+
+.chat-message:not(.mine) .chat-message-content {
+    padding: 6px 10px 6px 10px !important;
+}
+
+/* ============================================================
+   3. KILL — Gaps cassants
+   ============================================================ */
+
+.chat-msgs {
+    gap: 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.chat-message + .chat-message {
+    margin-top: 2px !important;
+}
+
+.chat-message:not(.grouped) + .chat-message:not(.grouped) {
+    margin-top: 8px !important;
+}
+
+.chat-message.grouped + .chat-message.grouped {
+    margin-top: 1px !important;
+}
+
+/* ============================================================
+   4. KILL — Layout sidebar et conversation
+   ============================================================ */
+
+.chat-sidebar-module,
+.chat-conversation {
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+/* ============================================================
+   5. ✅ FIX COMPLET — BARRE DE MESSAGE (COMPOSER)
+   ============================================================ */
+
+/* Conteneur principal */
+.chat-composer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    background: var(--wa-bg-header, #202c33) !important;
+    border-top: 1px solid var(--wa-divider, rgba(134, 150, 160, 0.15)) !important;
+    flex-shrink: 0 !important;
+    min-height: 72px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+/* Row : alignement propre */
+.chat-input-row {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Bouton (attach + send) — 48x48 rond */
+.chat-input-btn,
+.chat-send-btn {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    flex: 0 0 48px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    align-self: flex-end !important;
+}
+
+/* Bouton attach */
+.chat-input-btn {
+    background: transparent !important;
+    border: none !important;
+    color: var(--wa-text-mid, #8696a0) !important;
+    cursor: pointer !important;
+    font-size: 20px !important;
+    transition: background 0.15s ease !important;
+}
+
+.chat-input-btn:hover {
+    background: var(--wa-bg-hover, rgba(255, 255, 255, 0.05)) !important;
+    color: var(--wa-accent, #8b5cf6) !important;
+}
+
+.chat-input-btn i {
+    font-size: 22px !important;
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+}
+
+/* Bouton envoyer */
+.chat-send-btn {
+    background: linear-gradient(135deg, var(--wa-accent, #8b5cf6), var(--wa-accent-2, #ec4899)) !important;
+    border: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    cursor: pointer !important;
+    font-size: 18px !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35) !important;
+    transition: filter 0.2s ease, transform 0.2s ease !important;
+}
+
+.chat-send-btn:hover:not(:disabled) {
+    filter: brightness(1.1) !important;
+    transform: translateY(-1px) !important;
+}
+
+.chat-send-btn:disabled {
+    background: rgba(134, 150, 160, 0.3) !important;
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.chat-send-btn i {
+    font-size: 18px !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    pointer-events: none !important;
+}
+
+/* Wrap de l'input */
+.chat-input-wrap {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-self: flex-end !important;
+}
+
+/* ✅ LE TEXTAREA — HAUTEUR ET PADDING PROPRES */
+.chat-input {
+    width: 100% !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    max-height: 120px !important;
+    padding: 13px 20px !important;
+    background: var(--wa-bg-input, #2a3942) !important;
+    background-color: var(--wa-bg-input, #2a3942) !important;
+    color: var(--wa-text, #e9edef) !important;
+    -webkit-text-fill-color: var(--wa-text, #e9edef) !important;
+    border: none !important;
+    border-radius: 24px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 22px !important;
+    resize: none !important;
+    outline: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    caret-color: var(--wa-accent, #8b5cf6) !important;
+    display: block !important;
+    margin: 0 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    align-self: flex-end !important;
+    transition: box-shadow 0.2s ease !important;
+}
+
+.chat-input::placeholder {
+    color: var(--wa-text-faint, #667781) !important;
+    -webkit-text-fill-color: var(--wa-text-faint, #667781) !important;
+    font-weight: 400 !important;
+    line-height: 22px !important;
+}
+
+.chat-input:focus,
+.chat-input:focus-visible {
+    background: var(--wa-bg-input, #2a3942) !important;
+    background-color: var(--wa-bg-input, #2a3942) !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.4) !important;
+}
+
+/* Barre de réponse (reply bar) */
+.chat-reply-bar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 4px !important;
+    background: var(--wa-bg-hover, rgba(255, 255, 255, 0.05)) !important;
+    border-left: 3px solid var(--wa-accent, #8b5cf6) !important;
+    border-radius: 8px !important;
+}
+
+.chat-reply-bar[hidden] {
+    display: none !important;
+}
+
+.chat-reply-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+}
+
+.chat-reply-label {
+    font-size: 11px !important;
+    color: var(--wa-accent, #8b5cf6) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+}
+
+.chat-reply-preview {
+    font-size: 12px !important;
+    color: var(--wa-text-mid, #8696a0) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.chat-reply-close {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--wa-text-mid, #8696a0) !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+}
+
+.chat-reply-close:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #ef4444 !important;
+}
+
+/* Footer caché */
+.chat-composer-footer,
+.chat-composer-hint {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   6. KILL — Neutralise les focus outlines cassants
+   ============================================================ */
+
+.chat-input:focus,
+.chat-input:focus-visible {
+    outline: none !important;
+    border: none !important;
+}
+
+.search-wrap input:focus,
+.search-wrap input:focus-visible,
+.chat-mod-search input:focus,
+.chat-mod-search input:focus-visible {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   7. THÈME CLAIR
+   ============================================================ */
+[data-theme="light"] .chat-input {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f2542 !important;
+    -webkit-text-fill-color: #0f2542 !important;
+    caret-color: #6C2BD9 !important;
+}
+
+[data-theme="light"] .chat-input::placeholder {
+    color: #8a8a9c !important;
+    -webkit-text-fill-color: #8a8a9c !important;
+}
+
+[data-theme="light"] .chat-input:focus {
+    background: #ffffff !important;
+    box-shadow: 0 0 0 2px #6C2BD9 !important;
+}
+
+/* ============================================================
+   8. MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    .chat-composer {
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        gap: 6px !important;
+        min-height: 64px !important;
+    }
+
+    .chat-input-row {
+        gap: 8px !important;
+        min-height: 44px !important;
+    }
+
+    .chat-input-btn,
+    .chat-send-btn {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        max-width: 44px !important;
+        max-height: 44px !important;
+        flex: 0 0 44px !important;
+        font-size: 18px !important;
+    }
+
+    .chat-input-btn i {
+        font-size: 20px !important;
+    }
+
+    .chat-send-btn i {
+        font-size: 16px !important;
+    }
+
+    .chat-input {
+        font-size: 16px !important;
+        padding: 11px 16px !important;
+        min-height: 44px !important;
+        height: 44px !important;
+        max-height: 100px !important;
+        border-radius: 22px !important;
+        line-height: 20px !important;
+    }
+}
+/* ============================================================
+   FIX 1 — SUPPRESSION DES QUEUES DE BULLES (marques vertes)
+   ============================================================ */
+html body .chat-message-content::before,
+html body .chat-message-content::after,
+html body .chat-message.mine .chat-message-content::after,
+html body .chat-message:not(.mine) .chat-message-content::before {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    border: none !important;
+}
+
+/* ============================================================
+   FIX 2 — BARRE "RÉPONDRE À" cachée par défaut
+   Ne s'affiche QUE si elle a un contenu de réponse (data)
+   ============================================================ */
+html body .chat-reply-bar {
+    display: none !important;
+}
+
+/* Afficher UNIQUEMENT quand elle a un vrai contenu */
+html body .chat-reply-bar:not([hidden]):has(.chat-reply-preview:not(:empty)) {
+    display: flex !important;
+}
+
+/* Ou si elle a un attribut explicite */
+html body .chat-reply-bar[data-active="true"] {
+    display: flex !important;
+}
+
+/* Style propre de la barre quand elle s'affiche */
+html body .chat-reply-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 14px !important;
+    margin-bottom: 8px !important;
+    background: var(--wa-bg-hover, rgba(139, 92, 246, 0.08)) !important;
+    border-left: 3px solid var(--wa-accent, #8b5cf6) !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+}
+
+/* Force hide si pas de contenu (contre la règle ci-dessus) */
+html body .chat-reply-bar[hidden],
+html body .chat-reply-bar:empty,
+html body .chat-reply-bar .chat-reply-preview:empty ~ .chat-reply-close:only-child {
+    display: none !important;
+}
+
+/* ============================================================
+   FIX 3 — TEXTAREA : placeholder sur UNE seule ligne
+   ============================================================ */
+html body .chat-input {
+    min-height: 48px !important;
+    height: 48px !important;
+    max-height: 120px !important;
+    padding: 13px 20px !important;
+    font-size: 15px !important;
+    line-height: 22px !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    white-space: nowrap !important;
+    overflow-x: hidden !important;
+    text-overflow: ellipsis !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+html body .chat-input::placeholder {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 15px !important;
+    line-height: 22px !important;
+    opacity: 1 !important;
+    color: var(--wa-text-faint, #667781) !important;
+    -webkit-text-fill-color: var(--wa-text-faint, #667781) !important;
+}
+
+/* ============================================================
+   FIX 4 — Retirer le focus automatique à l'ouverture
+   ============================================================ */
+html body .chat-input:not(:focus)::placeholder {
+    color: var(--wa-text-faint, #667781) !important;
+}
+/* ============================================================
+   FIX ALIGNEMENT — Composer chat
+   - Même hauteur que le footer sidebar
+   - Inputs centrés verticalement
+   ============================================================ */
+
+/* 1. Le composer a une hauteur FIXE comme le footer sidebar */
+html body .chat-composer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 16px !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    box-sizing: border-box !important;
+    background: var(--wa-bg-header, #202c33) !important;
+    border-top: 1px solid var(--wa-divider, rgba(134, 150, 160, 0.15)) !important;
+}
+
+/* 2. La row alignée verticalement au centre */
+html body .chat-input-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 3. Les boutons attach/send : centrés verticalement */
+html body .chat-input-btn,
+html body .chat-send-btn {
+    align-self: center !important;
+    margin: 0 !important;
+}
+
+/* 4. La wrap de l'input : centrée verticalement */
+html body .chat-input-wrap {
+    display: flex !important;
+    align-items: center !important;
+    align-self: center !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 5. L'input : centré, hauteur fixe, padding équilibré */
+html body .chat-input {
+    display: flex !important;
+    align-items: center !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 10px 18px !important;
+    line-height: 24px !important;
+    box-sizing: border-box !important;
+    align-self: center !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+}
+
+/* 6. Le placeholder parfaitement centré */
+html body .chat-input::placeholder {
+    line-height: 24px !important;
+    font-size: 15px !important;
+    vertical-align: middle !important;
+}
+
+/* ============================================================
+   MATCH — Footer sidebar a la MÊME hauteur
+   ============================================================ */
+html body .chat-mod-me {
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    padding: 0 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   Header conversation : même hauteur aussi (symétrie)
+   ============================================================ */
+html body .chat-conv-header {
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+}
+
+html body .chat-mod-header {
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+}
+
+/* ============================================================
+   Barre "Répondre à" — quand elle s'affiche, composer grandit
+   ============================================================ */
+html body .chat-composer:has(.chat-reply-bar[data-active="true"]) {
+    height: auto !important;
+    min-height: 64px !important;
+    max-height: none !important;
+    flex-direction: column !important;
+    padding: 12px 16px !important;
+    gap: 8px !important;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    html body .chat-composer {
+        height: 60px !important;
+        min-height: 60px !important;
+        max-height: 60px !important;
+        padding: 0 12px !important;
+    }
+
+    html body .chat-mod-me {
+        height: 60px !important;
+        min-height: 60px !important;
+        max-height: 60px !important;
+    }
+
+    html body .chat-conv-header,
+    html body .chat-mod-header {
+        height: 56px !important;
+        min-height: 56px !important;
+        max-height: 56px !important;
+    }
+
+    html body .chat-input {
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        padding: 8px 16px !important;
+        font-size: 15px !important;
+    }
+
+    html body .chat-input-btn,
+    html body .chat-send-btn {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+    }
+}
+/* ============================================================
+   FIX FINAL — Composer chat
+   - Input plus aéré vers le bas
+   - Suppression de la scrollbar bleue dans le textarea
+   ============================================================ */
+
+/* 1. INPUT : padding équilibré + suppression de la scrollbar */
+html body .chat-input {
+    /* Padding équilibré haut/bas */
+    padding: 12px 44px 12px 18px !important;
+    line-height: 22px !important;
+    box-sizing: border-box !important;
+
+    /* SUPPRESSION SCROLLBAR (Firefox) */
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+
+    /* Empêche le scroll interne */
+    overflow-y: hidden !important;
+    overflow-x: hidden !important;
+}
+
+/* SUPPRESSION SCROLLBAR (WebKit - Chrome, Safari, Edge) */
+html body .chat-input::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+html body .chat-input::-webkit-scrollbar-track,
+html body .chat-input::-webkit-scrollbar-thumb,
+html body .chat-input::-webkit-scrollbar-corner {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* 2. LE WRAP doit être aligné pour bien contenir l'input */
+html body .chat-input-wrap {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+}
+
+/* 3. Hauteur du composer ajustée pour accueillir le padding */
+html body .chat-composer {
+    height: 68px !important;
+    min-height: 68px !important;
+    max-height: 68px !important;
+    padding: 0 16px !important;
+    align-items: center !important;
+}
+
+html body .chat-input {
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+}
+
+/* 4. Le bouton send reste collé à droite sans être écrasé */
+html body .chat-send-btn {
+    flex-shrink: 0 !important;
+    z-index: 2 !important;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    html body .chat-composer {
+        height: 64px !important;
+        min-height: 64px !important;
+        max-height: 64px !important;
+        padding: 0 12px !important;
+    }
+
+    html body .chat-input {
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+        padding: 11px 40px 11px 16px !important;
+        font-size: 15px !important;
+        line-height: 22px !important;
+    }
+}
+/* ============================================================
+   FIX FINAL — Retour à la ligne + alignement vertical
+   ============================================================ */
+
+/* ============================================================
+   1. INPUT : retour à la ligne automatique (word-wrap)
+   ============================================================ */
+html body .chat-input {
+    /* Retour à la ligne forcé */
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+
+    /* Hauteur adaptative (min 48, max 120) */
+    height: auto !important;
+    min-height: 48px !important;
+    max-height: 120px !important;
+
+    /* Padding symétrique */
+    padding: 12px 18px !important;
+    line-height: 22px !important;
+    font-size: 15px !important;
+
+    /* Scroll vertical si dépassement */
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    /* Scrollbar invisible */
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+
+    box-sizing: border-box !important;
+    display: block !important;
+}
+
+html body .chat-input::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+}
+
+/* Placeholder : pas de retour à la ligne (reste court) */
+html body .chat-input::placeholder {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 22px !important;
+}
+
+/* ============================================================
+   2. COMPOSER : alignement vertical parfait
+   ============================================================ */
+html body .chat-composer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 72px !important;
+    height: auto !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Row : centrage vertical des enfants */
+html body .chat-input-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Boutons attach et send : centrés */
+html body .chat-input-btn,
+html body .chat-send-btn {
+    align-self: center !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Wrap de l'input : centré */
+html body .chat-input-wrap {
+    display: flex !important;
+    align-items: center !important;
+    align-self: center !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   3. MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    html body .chat-composer {
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        min-height: 68px !important;
+    }
+
+    html body .chat-input-row {
+        gap: 8px !important;
+    }
+
+    html body .chat-input {
+        padding: 10px 16px !important;
+        font-size: 15px !important;
+        min-height: 44px !important;
+        max-height: 100px !important;
+        line-height: 20px !important;
+    }
+}
+/* ============================================================
+   FIX FINAL — Composer hauteur compacte
+   ============================================================ */
+
+/* 1. Le composer prend la hauteur STRICTEMENT nécessaire */
+html body .chat-composer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-end !important;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 64px !important;
+    height: auto !important;
+    max-height: none !important;
+    gap: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 2. La barre de réponse cachée ne prend AUCUNE place */
+html body .chat-reply-bar[hidden],
+html body .chat-reply-bar:not([data-active="true"]) {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+/* 3. La row ne prend que la hauteur de son contenu */
+html body .chat-input-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* 4. Boutons et input : hauteur fixe 48px */
+html body .chat-input-btn,
+html body .chat-send-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    flex: 0 0 44px !important;
+    align-self: center !important;
+    margin: 0 !important;
+}
+
+html body .chat-input {
+    min-height: 44px !important;
+    max-height: 120px !important;
+    padding: 11px 18px !important;
+    line-height: 22px !important;
+    font-size: 15px !important;
+    box-sizing: border-box !important;
+}
+
+/* 5. Le wrap : collé au contenu */
+html body .chat-input-wrap {
+    display: flex !important;
+    align-items: center !important;
+    align-self: center !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 6. Tuer tout élément qui pourrait prendre de la place entre reply-bar et input-row */
+html body .chat-composer > *:not(.chat-input-row):not(.chat-reply-bar):not(.chat-attachments-preview) {
+    display: none !important;
+}
+
+/* 7. Preview de pièces jointes : prend sa place seulement si visible */
+html body .chat-attachments-preview[hidden],
+html body .chat-attachments-preview:empty {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    html body .chat-composer {
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+        min-height: 60px !important;
+    }
+
+    html body .chat-input-btn,
+    html body .chat-send-btn {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
+        flex: 0 0 40px !important;
+    }
+
+    html body .chat-input {
+        min-height: 40px !important;
+        padding: 10px 16px !important;
+        font-size: 15px !important;
+    }
+}
+/* ============================================================
+   FIX SPÉCIFICITÉ — Battre chat-v2.css
+   Utilise le même sélecteur pour garantir la victoire
+   ============================================================ */
+
+html body[data-page="chat"] .chat-composer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-end !important;
+    gap: 0 !important;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    border-top: 1px solid var(--wa-divider, rgba(139, 92, 246, 0.12)) !important;
+}
+
+/* Reply bar cachée = 0 espace */
+html body[data-page="chat"] .chat-reply-bar[hidden],
+html body[data-page="chat"] .chat-reply-bar:not([data-active="true"]) {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: hidden !important;
+}
+
+/* Reply bar visible = gap 8px rétabli */
+html body[data-page="chat"] .chat-composer:has(.chat-reply-bar[data-active="true"]) {
+    gap: 8px !important;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Preview pièces jointes cachée = 0 espace */
+html body[data-page="chat"] .chat-attachments-preview[hidden],
+html body[data-page="chat"] .chat-attachments-preview:empty {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Input row : hauteur compacte */
+html body[data-page="chat"] .chat-input-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Input : hauteur fixe */
+html body[data-page="chat"] .chat-input {
+    min-height: 44px !important;
+    height: 44px !important;
+    max-height: 120px !important;
+    padding: 11px 18px !important;
+    line-height: 22px !important;
+    font-size: 15px !important;
+    box-sizing: border-box !important;
+}
+
+/* Boutons 44x44 */
+html body[data-page="chat"] .chat-input-btn,
+html body[data-page="chat"] .chat-send-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    flex: 0 0 44px !important;
+    align-self: center !important;
+    margin: 0 !important;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    html body[data-page="chat"] .chat-composer {
+        padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    html body[data-page="chat"] .chat-input-btn,
+    html body[data-page="chat"] .chat-send-btn {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
+        flex: 0 0 40px !important;
+    }
+
+    html body[data-page="chat"] .chat-input {
+        min-height: 40px !important;
+        height: 40px !important;
+        padding: 9px 16px !important;
+        font-size: 15px !important;
+    }
+}
+/* 🔥 LA SEULE RÈGLE QUI COMPTE */
+html body[data-page="chat"] .chat-reply-bar[hidden] {
+    display: none !important;
+}

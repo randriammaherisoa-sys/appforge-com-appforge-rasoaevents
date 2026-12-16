@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Mon Profil">
+    <title>✦ Mon Profil — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/avatar-modal.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="profil">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Mon Profil</div>
+                        <div class="page-sub" id="pageSub">Gérez vos informations</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dd-avatar" id="ddAvatar">R</div>
+                            <div class="dd-info">
+                                <div class="dd-name" id="ddName">Utilisateur</div>
+                                <div class="dd-role" id="ddRole">Administrateur</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Mon compte</div>
+                            <a href="./profil.html" class="dropdown-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="item-label">Mon Profil<span class="item-desc">Informations personnelles</span></span>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item" onclick="switchUser()">
+                                <i class="bi bi-arrow-left-right"></i>
+                                <span class="item-label">Changer d'utilisateur</span>
+                            </button>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item danger" onclick="logoutUser()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="item-label">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+
+                <div class="profil-hero">
+                    <div class="ph-avatar-wrap">
+                        <div class="ph-avatar" id="profilAvatar">
+                            <span id="profilAvatarText">R</span>
+                            <img id="profilAvatarImg" style="display:none;" alt="Avatar">
+                        </div>
+                        <button class="ph-avatar-edit" onclick="openAvatarPicker()" title="Changer l'avatar">
+                            <i class="bi bi-camera-fill"></i>
+                        </button>
+                    </div>
+                    <div class="ph-info">
+                        <div class="ph-name" id="profilName">Utilisateur</div>
+                        <div class="ph-role" id="profilRole">EMPLOYE</div>
+                        <div class="ph-email" id="profilEmail">—</div>
+                    </div>
+                    <div class="ph-stats">
+                        <div class="ph-stat">
+                            <div class="ph-stat-num" id="statTaches">0</div>
+                            <div class="ph-stat-lbl">Tâches faites</div>
+                        </div>
+                        <div class="ph-stat">
+                            <div class="ph-stat-num" id="statCommandes">0</div>
+                            <div class="ph-stat-lbl">Commandes gérées</div>
+                        </div>
+                        <div class="ph-stat">
+                            <div class="ph-stat-num" id="statConnexions">0</div>
+                            <div class="ph-stat-lbl">Connexions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profil-tabs">
+                    <button class="ptab active" data-tab="infos" onclick="switchProfilTab('infos')">
+                        <i class="bi bi-person-fill"></i> Informations
+                    </button>
+                    <button class="ptab" data-tab="securite" onclick="switchProfilTab('securite')">
+                        <i class="bi bi-shield-lock-fill"></i> Sécurité
+                    </button>
+                    <button class="ptab" data-tab="preferences" onclick="switchProfilTab('preferences')">
+                        <i class="bi bi-sliders"></i> Préférences
+                    </button>
+                    <button class="ptab" data-tab="notifications" onclick="switchProfilTab('notifications')">
+                        <i class="bi bi-bell-fill"></i> Notifications
+                    </button>
+                    <button class="ptab" data-tab="activite" onclick="switchProfilTab('activite')">
+                        <i class="bi bi-activity"></i> Activité
+                    </button>
+                </div>
+
+                <div class="profil-tab-content active" id="tab-infos">
+                    <div class="profil-card">
+                        <div class="pc-header">
+                            <i class="bi bi-person-fill"></i>
+                            <span>Informations personnelles</span>
+                        </div>
+                        <form id="infosForm" onsubmit="saveInfos(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Nom complet *</label>
+                                    <input type="text" id="pInfosNom" class="form-control" required placeholder="Jean Rakoto">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Téléphone</label>
+                                    <input type="tel" id="pInfosTel" class="form-control" placeholder="034 12 345 67">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" id="pInfosEmail" class="form-control" required readonly style="opacity:0.7;cursor:not-allowed;">
+                                    <div class="field-hint">L'email ne peut pas être modifié (contactez un admin)</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Entreprise</label>
+                                    <input type="text" id="pInfosEntreprise" class="form-control" placeholder="Rasoa Events">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Ville</label>
+                                    <input type="text" id="pInfosVille" class="form-control" placeholder="Antananarivo">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Adresse</label>
+                                    <input type="text" id="pInfosAdresse" class="form-control" placeholder="Rue, quartier...">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Site web</label>
+                                <input type="url" id="pInfosSite" class="form-control" placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Bio / Description</label>
+                                <textarea id="pInfosBio" class="form-control" rows="3" placeholder="Quelques mots sur vous..."></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-esm" style="flex:1;">
+                                    <i class="bi bi-check-lg"></i> Enregistrer
+                                </button>
+                                <button type="button" class="btn-ghost" onclick="resetInfosForm()">Annuler</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="profil-tab-content" id="tab-securite">
+                    <div class="profil-card">
+                        <div class="pc-header">
+                            <i class="bi bi-shield-lock-fill"></i>
+                            <span>Changer le mot de passe</span>
+                        </div>
+                        <form id="passwordForm" onsubmit="savePassword(event)">
+                            <div class="form-group">
+                                <label class="form-label">Mot de passe actuel *</label>
+                                <div style="position:relative;">
+                                    <input type="password" id="pCurrentPass" class="form-control" required style="padding-right:44px;">
+                                    <button type="button" class="toggle-pass-btn" onclick="togglePass('pCurrentPass', this)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-dim);cursor:pointer;padding:8px;font-size:16px;">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nouveau mot de passe *</label>
+                                <div style="position:relative;">
+                                    <input type="password" id="pNewPass" class="form-control" required style="padding-right:44px;" placeholder="Min. 6 caractères">
+                                    <button type="button" class="toggle-pass-btn" onclick="togglePass('pNewPass', this)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-dim);cursor:pointer;padding:8px;font-size:16px;">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="pass-strength" id="passStrength">
+                                    <div class="ps-bar"><div class="ps-fill" id="psFill"></div></div>
+                                    <div class="ps-label" id="psLabel">—</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Confirmer le nouveau mot de passe *</label>
+                                <div style="position:relative;">
+                                    <input type="password" id="pConfirmPass" class="form-control" required style="padding-right:44px;">
+                                    <button type="button" class="toggle-pass-btn" onclick="togglePass('pConfirmPass', this)" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-dim);cursor:pointer;padding:8px;font-size:16px;">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-esm" style="flex:1;">
+                                    <i class="bi bi-shield-check"></i> Changer le mot de passe
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="profil-card danger-zone">
+                        <div class="pc-header" style="color:var(--danger);">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                            <span>Zone sensible</span>
+                        </div>
+                        <p style="font-size:12px;color:var(--text-dim);line-height:1.6;margin-bottom:12px;">
+                            Ces actions sont irréversibles. Soyez prudent.
+                        </p>
+                        <div class="danger-actions">
+                            <button class="btn-ghost danger" onclick="exportMyData()">
+                                <i class="bi bi-download"></i> Exporter mes données
+                            </button>
+                            <button class="btn-ghost danger" onclick="confirmDeleteAccount()">
+                                <i class="bi bi-trash-fill"></i> Supprimer mon compte
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profil-tab-content" id="tab-preferences">
+                    <div class="profil-card">
+                        <div class="pc-header">
+                            <i class="bi bi-palette-fill"></i>
+                            <span>Apparence</span>
+                        </div>
+                        <div class="pref-grid">
+                            <div class="pref-item">
+                                <div>
+                                    <div class="pref-label">Thème</div>
+                                    <div class="pref-desc">Clair ou sombre</div>
+                                </div>
+                                <div class="pref-theme-picker">
+                                    <button class="theme-btn" data-theme-val="dark" onclick="setMyTheme('dark')">
+                                        <i class="bi bi-moon-stars-fill"></i>
+                                    </button>
+                                    <button class="theme-btn" data-theme-val="light" onclick="setMyTheme('light')">
+                                        <i class="bi bi-sun-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="pref-item">
+                                <div>
+                                    <div class="pref-label">Couleur d'accent</div>
+                                    <div class="pref-desc">Personnalisez votre interface</div>
+                                </div>
+                                <input type="color" id="prefAccentColor" class="pref-color-input" onchange="setMyAccentColor(this.value)">
+                            </div>
+                            <div class="pref-item">
+                                <div>
+                                    <div class="pref-label">Densité</div>
+                                    <div class="pref-desc">Compact, confort ou spacieux</div>
+                                </div>
+                                <select id="prefDensite" class="pref-select" onchange="setMyDensity(this.value)">
+                                    <option value="compact">Compact</option>
+                                    <option value="confort">Confort</option>
+                                    <option value="spacieux">Spacieux</option>
+                                </select>
+                            </div>
+                            <div class="pref-item">
+                                <div>
+                                    <div class="pref-label">Taille du texte</div>
+                                    <div class="pref-desc">Petite, normale ou grande</div>
+                                </div>
+                                <select id="prefFontSize" class="pref-select" onchange="setMyFontSize(this.value)">
+                                    <option value="petite">Petite</option>
+                                    <option value="normale">Normale</option>
+                                    <option value="grande">Grande</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="pc-header">
+                            <i class="bi bi-globe2"></i>
+                            <span>Langue & Région</span>
+                        </div>
+                        <div class="pref-grid">
+                            <div class="pref-item">
+                                <div>
+                                    <div class="pref-label">Langue de l'interface</div>
+                                    <div class="pref-desc">La langue dans laquelle vous naviguez</div>
+                                </div>
+                                <select id="prefLangue" class="pref-select" onchange="setMyLanguage(this.value)">
+                                    <option value="fr">🇫🇷 Français</option>
+                                    <option value="en">🇬🇧 English</option>
+                                    <option value="mg">🇲🇬 Malagasy</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profil-tab-content" id="tab-notifications">
+                    <div class="profil-card">
+                        <div class="pc-header">
+                            <i class="bi bi-bell-fill"></i>
+                            <span>Mes préférences de notification</span>
+                        </div>
+                        <div class="notif-prefs">
+                            <div class="pref-item">
+                                <div>
+                                    <div class="pref-label">Notifications push</div>
+                                    <div class="pref-desc">Recevoir des alertes sur cet appareil</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="prefNotifPush" onchange="setMyNotifPref('notif_push', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="pref-item">
+                                <div>
+                                    <div class="pref-label">Sons</div>
+                                    <div class="pref-desc">Jouer un son à chaque notification</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="prefNotifSound" onchange="setMyNotifPref('notif_sound', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="pref-item">
+                                <div>
+                                    <div class="pref-label">Notifications email</div>
+                                    <div class="pref-desc">Recevoir un résumé par email</div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="prefNotifEmail" onchange="setMyNotifPref('notif_email', this.checked)">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div style="margin-top:14px;padding:12px;background:var(--bg-input);border-radius:10px;border:1px solid var(--border-glass);">
+                            <button class="btn-ghost" style="width:100%;justify-content:center;" onclick="testMyNotification()">
+                                <i class="bi bi-bell-fill"></i> Tester une notification
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profil-tab-content" id="tab-activite">
+                    <div class="profil-card">
+                        <div class="pc-header">
+                            <i class="bi bi-clock-history"></i>
+                            <span>Historique de connexion</span>
+                        </div>
+                        <div id="loginHistoryList" class="history-list">
+                            <div class="empty-state-small">
+                                <i class="bi bi-inbox"></i>
+                                <p>Aucun historique</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="pc-header">
+                            <i class="bi bi-activity"></i>
+                            <span>Mes dernières actions</span>
+                        </div>
+                        <div id="actionsLogList" class="history-list">
+                            <div class="empty-state-small">
+                                <i class="bi bi-inbox"></i>
+                                <p>Aucune action enregistrée</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         MODALE AVATAR — 3 étapes : Preview → Crop → Confirmation
+         ============================================================ -->
+    <div class="modal-ultra" id="avatarModal">
+        <div class="modal-content">
+
+            <div class="modal-title">
+                <i class="bi bi-camera-fill"></i>
+                <span id="avatarModalTitle">Changer l'avatar</span>
+            </div>
+
+            <!-- ============================================================
+                 ÉTAPE 1 : APERÇU AVANT CHOIX
+                 ============================================================ -->
+            <div class="avatar-modal-content" id="avatarStep1">
+                <div class="avatar-preview-step">
+
+                    <div class="avatar-preview-circle" id="avatarPreviewCircle">
+                        <span id="avatarPreviewText">R</span>
+                        <img id="avatarPreviewImg" style="display:none;" alt="Preview">
+                    </div>
+
+                    <div class="avatar-preview-text">
+                        Choisissez une image carrée de préférence<br>
+                        JPG, PNG ou WEBP · Max 2 Mo
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 ÉTAPE 2 : CROP
+                 ============================================================ -->
+            <div class="avatar-modal-content" id="avatarStep2" style="display:none;">
+                <div class="avatar-crop-step">
+
+                    <div class="avatar-crop-zone" id="avatarCropZone">
+                        <img id="avatarCropImg" alt="Recadrage" draggable="false">
+                        <div class="avatar-crop-grid"></div>
+                        <div class="avatar-crop-overlay"></div>
+                    </div>
+
+                    <div class="avatar-zoom-wrap">
+                        <i class="bi bi-zoom-out"></i>
+                        <input type="range" id="avatarZoom" min="1" max="3" step="0.02" value="1">
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+
+                    <div class="avatar-crop-tools">
+                        <button type="button" onclick="rotateAvatarLeft()" title="Rotation gauche">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </button>
+                        <button type="button" onclick="rotateAvatarRight()" title="Rotation droite">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                        <button type="button" onclick="resetAvatarCrop()" title="Réinitialiser">
+                            <i class="bi bi-arrow-repeat"></i> Reset
+                        </button>
+                    </div>
+
+                    <div class="avatar-crop-hint">
+                        Glissez pour repositionner · Zoomez avec le curseur · Pincez sur mobile
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 ÉTAPE 3 : CONFIRMATION
+                 ============================================================ -->
+            <div class="avatar-modal-content" id="avatarStep3" style="display:none;">
+                <div class="avatar-confirm-step">
+
+                    <div class="avatar-confirm-icon">
+                        <i class="bi bi-check2-circle"></i>
+                    </div>
+
+                    <div class="avatar-confirm-title">
+                        Prêt à enregistrer
+                    </div>
+
+                    <div class="avatar-confirm-sub">
+                        Vérifiez votre nouvel avatar avant de le sauvegarder
+                    </div>
+
+                    <div class="avatar-confirm-preview">
+                        <div class="avatar-confirm-circle" id="avatarConfirmCircle">
+                            <img id="avatarConfirmImg" alt="Nouvel avatar">
+                        </div>
+                    </div>
+
+                    <div class="avatar-confirm-hint">
+                        Cette photo sera visible dans la barre supérieure et sur votre profil
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 LOADER
+                 ============================================================ -->
+            <div class="avatar-uploading" id="avatarUploading" style="display:none;">
+                <div class="spinner"></div>
+                <p>Enregistrement de l'avatar...</p>
+            </div>
+
+            <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+
+            <!-- ============================================================
+                 FOOTER ÉTAPE 1 : Preview → Retour / Choisir
+                 ============================================================ -->
+            <div class="form-actions" id="avatarFooterStep1">
+                <button type="button" class="btn-ghost" onclick="closeAvatarModal()">
+                    <i class="bi bi-arrow-left"></i> Retour
+                </button>
+                <button type="button" class="btn-esm" onclick="AvatarCrop.pick()">
+                    <i class="bi bi-upload"></i> Choisir une image
+                </button>
+            </div>
+
+            <!-- ============================================================
+                 FOOTER ÉTAPE 2 : Crop → Annuler / Continuer
+                 ============================================================ -->
+            <div class="form-actions" id="avatarFooterStep2" style="display:none;">
+                <button type="button" class="btn-ghost" onclick="cancelAvatarCrop()">
+                    <i class="bi bi-x-lg"></i> Annuler
+                </button>
+                <button type="button" class="btn-esm" onclick="goToConfirmStep()">
+                    <i class="bi bi-arrow-right"></i> Continuer
+                </button>
+            </div>
+
+            <!-- ============================================================
+                 FOOTER ÉTAPE 3 : Confirmation → Modifier / Enregistrer
+                 ============================================================ -->
+            <div class="form-actions" id="avatarFooterStep3" style="display:none;">
+                <button type="button" class="btn-ghost" onclick="backToCropStep()">
+                    <i class="bi bi-arrow-left"></i> Modifier
+                </button>
+                <button type="button" class="btn-esm" onclick="saveCroppedAvatar()">
+                    <i class="bi bi-check-lg"></i> Enregistrer
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/avatar-modal.js"></script>
+    <script src="./js/page-profil.js"></script>
+</body>
+</html>

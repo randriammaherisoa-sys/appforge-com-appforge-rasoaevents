@@ -1,0 +1,2985 @@
+/* ============================================================
+   RASOA EVENTS — CRITICAL FIXES V3 (TRUE KILL)
+   Fichier : css/critical-fixes.css
+   ⚠️ Chargé EN DERNIER après TOUS
+   ============================================================ */
+
+/* ============================================================
+   1. 🔥 BOUTONS DE FERMETURE — ROUGE VIF UNIFORME
+   Parent + Enfants : tout est aligné, sans exception
+   ============================================================ */
+
+/* ---------- PARENT : conteneur cliquable ---------- */
+.mhc-close,
+.modal-close,
+.btn-close,
+.btn-close-modal,
+.btn-cancel-modal,
+[data-dismiss="modal"],
+[aria-label*="fermer" i],
+[aria-label*="close" i],
+[aria-label*="annuler" i],
+[title*="fermer" i],
+[title*="close" i],
+[title*="annuler" i],
+[id$="Close"],
+[id$="close"],
+[id*="close-btn"],
+[class*="close-btn"],
+[class*="modal-close"],
+[class*="modal__close"],
+button[onclick*="closeModal"],
+button[onclick*="closeConfirm"],
+button[onclick*="closeDrill"],
+button[onclick*="closeAvatar"],
+button[onclick*="cancelSection"],
+button[onclick*="closeCmdPalette"],
+button[onclick*="closeContextMenu"],
+.modal-header-custom .mhc-close,
+.modal-title > button:last-child,
+.modal-title > .btn-ghost:last-child,
+.avatar-close,
+.drill-close,
+.confirm-close {
+    /* FOND ROUGE VIF */
+    background: #ef4444 !important;
+    background-color: #ef4444 !important;
+    background-image: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+
+    /* TEXTE ET ICÔNE BLANCS */
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+
+    /* BORDURE : AUCUNE */
+    border: none !important;
+    border-width: 0 !important;
+    outline: none !important;
+
+    /* TAILLE GARANTIE */
+    min-width: 40px !important;
+    min-height: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+
+    /* LAYOUT */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    /* INTERACTION */
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+
+    /* OMBRE */
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4) !important;
+
+    /* ÉVITER ZOOM */
+    transform: none !important;
+    transition: background 0.2s ease, box-shadow 0.2s ease !important;
+
+    /* TYPO */
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+
+    /* POSITION */
+    position: relative !important;
+    z-index: 100 !important;
+}
+
+/* ---------- ENFANTS : tout en blanc, transparent, non cliquable ---------- */
+.mhc-close *,
+.mhc-close *::before,
+.mhc-close *::after,
+.modal-close *,
+.modal-close *::before,
+.modal-close *::after,
+.btn-close *,
+.btn-close *::before,
+.btn-close *::after,
+.btn-close-modal *,
+.btn-close-modal *::before,
+.btn-close-modal *::after,
+.btn-cancel-modal *,
+.btn-cancel-modal *::before,
+.btn-cancel-modal *::after,
+[data-dismiss="modal"] *,
+[data-dismiss="modal"] *::before,
+[data-dismiss="modal"] *::after,
+[aria-label*="fermer" i] *,
+[aria-label*="fermer" i] *::before,
+[aria-label*="fermer" i] *::after,
+[aria-label*="close" i] *,
+[aria-label*="close" i] *::before,
+[aria-label*="close" i] *::after,
+[aria-label*="annuler" i] *,
+[aria-label*="annuler" i] *::before,
+[aria-label*="annuler" i] *::after,
+[title*="fermer" i] *,
+[title*="fermer" i] *::before,
+[title*="fermer" i] *::after,
+[title*="close" i] *,
+[title*="close" i] *::before,
+[title*="close" i] *::after,
+[title*="annuler" i] *,
+[title*="annuler" i] *::before,
+[title*="annuler" i] *::after,
+[id$="Close"] *,
+[id$="Close"] *::before,
+[id$="Close"] *::after,
+[id$="close"] *,
+[id$="close"] *::before,
+[id$="close"] *::after,
+[id*="close-btn"] *,
+[id*="close-btn"] *::before,
+[id*="close-btn"] *::after,
+[class*="close-btn"] *,
+[class*="close-btn"] *::before,
+[class*="close-btn"] *::after,
+[class*="modal-close"] *,
+[class*="modal-close"] *::before,
+[class*="modal-close"] *::after,
+[class*="modal__close"] *,
+[class*="modal__close"] *::before,
+[class*="modal__close"] *::after,
+button[onclick*="closeModal"] *,
+button[onclick*="closeModal"] *::before,
+button[onclick*="closeModal"] *::after,
+button[onclick*="closeConfirm"] *,
+button[onclick*="closeConfirm"] *::before,
+button[onclick*="closeConfirm"] *::after,
+button[onclick*="closeDrill"] *,
+button[onclick*="closeDrill"] *::before,
+button[onclick*="closeDrill"] *::after,
+button[onclick*="closeAvatar"] *,
+button[onclick*="closeAvatar"] *::before,
+button[onclick*="closeAvatar"] *::after,
+button[onclick*="cancelSection"] *,
+button[onclick*="cancelSection"] *::before,
+button[onclick*="cancelSection"] *::after,
+button[onclick*="closeCmdPalette"] *,
+button[onclick*="closeCmdPalette"] *::before,
+button[onclick*="closeCmdPalette"] *::after,
+button[onclick*="closeContextMenu"] *,
+button[onclick*="closeContextMenu"] *::before,
+button[onclick*="closeContextMenu"] *::after,
+.modal-header-custom .mhc-close *,
+.modal-header-custom .mhc-close *::before,
+.modal-header-custom .mhc-close *::after,
+.modal-title > button:last-child *,
+.modal-title > button:last-child *::before,
+.modal-title > button:last-child *::after,
+.modal-title > .btn-ghost:last-child *,
+.modal-title > .btn-ghost:last-child *::before,
+.modal-title > .btn-ghost:last-child *::after,
+.avatar-close *,
+.avatar-close *::before,
+.avatar-close *::after,
+.drill-close *,
+.drill-close *::before,
+.drill-close *::after,
+.confirm-close *,
+.confirm-close *::before,
+.confirm-close *::after {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: inherit !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    transform: none !important;
+}
+
+/* ---------- ICÔNES BOOTSTRAP : uniformisées ---------- */
+.mhc-close i,
+.mhc-close i::before,
+.mhc-close .bi,
+.mhc-close .bi::before,
+.modal-close i,
+.modal-close i::before,
+.modal-close .bi,
+.modal-close .bi::before,
+.btn-close i,
+.btn-close i::before,
+.btn-close .bi,
+.btn-close .bi::before,
+.btn-close-modal i,
+.btn-close-modal i::before,
+.btn-close-modal .bi,
+.btn-close-modal .bi::before,
+.btn-cancel-modal i,
+.btn-cancel-modal i::before,
+.btn-cancel-modal .bi,
+.btn-cancel-modal .bi::before,
+[data-dismiss="modal"] i,
+[data-dismiss="modal"] i::before,
+[data-dismiss="modal"] .bi,
+[data-dismiss="modal"] .bi::before,
+[id$="Close"] i,
+[id$="Close"] i::before,
+[id$="Close"] .bi,
+[id$="Close"] .bi::before,
+[id$="close"] i,
+[id$="close"] i::before,
+[id$="close"] .bi,
+[id$="close"] .bi::before,
+[class*="close-btn"] i,
+[class*="close-btn"] i::before,
+[class*="close-btn"] .bi,
+[class*="close-btn"] .bi::before,
+[class*="modal-close"] i,
+[class*="modal-close"] i::before,
+[class*="modal-close"] .bi,
+[class*="modal-close"] .bi::before,
+.drill-close i,
+.drill-close i::before,
+.drill-close .bi,
+.drill-close .bi::before,
+.avatar-close i,
+.avatar-close i::before,
+.avatar-close .bi,
+.avatar-close .bi::before,
+.confirm-close i,
+.confirm-close i::before,
+.confirm-close .bi,
+.confirm-close .bi::before {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    transform: none !important;
+}
+
+/* ---------- HOVER : parent + enfants unifiés ---------- */
+.mhc-close:hover,
+.modal-close:hover,
+.btn-close:hover,
+.btn-close-modal:hover,
+.btn-cancel-modal:hover,
+[data-dismiss="modal"]:hover,
+[aria-label*="fermer" i]:hover,
+[aria-label*="close" i]:hover,
+[aria-label*="annuler" i]:hover,
+[title*="fermer" i]:hover,
+[title*="close" i]:hover,
+[title*="annuler" i]:hover,
+[id$="Close"]:hover,
+[id$="close"]:hover,
+[id*="close-btn"]:hover,
+[class*="close-btn"]:hover,
+[class*="modal-close"]:hover,
+[class*="modal__close"]:hover,
+button[onclick*="closeModal"]:hover,
+button[onclick*="closeConfirm"]:hover,
+button[onclick*="closeDrill"]:hover,
+button[onclick*="closeAvatar"]:hover,
+button[onclick*="cancelSection"]:hover,
+button[onclick*="closeCmdPalette"]:hover,
+button[onclick*="closeContextMenu"]:hover,
+.modal-header-custom .mhc-close:hover,
+.modal-title > button:last-child:hover,
+.modal-title > .btn-ghost:last-child:hover,
+.avatar-close:hover,
+.drill-close:hover,
+.confirm-close:hover {
+    background: #dc2626 !important;
+    background-color: #dc2626 !important;
+    background-image: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.6) !important;
+    transform: none !important;
+}
+
+.mhc-close:hover *,
+.mhc-close:hover i::before,
+.mhc-close:hover .bi::before,
+.modal-close:hover *,
+.modal-close:hover i::before,
+.modal-close:hover .bi::before,
+.btn-close:hover *,
+.btn-close:hover i::before,
+.btn-close:hover .bi::before,
+.btn-close-modal:hover *,
+.btn-close-modal:hover i::before,
+.btn-close-modal:hover .bi::before,
+.btn-cancel-modal:hover *,
+.btn-cancel-modal:hover i::before,
+.btn-cancel-modal:hover .bi::before,
+[data-dismiss="modal"]:hover *,
+[data-dismiss="modal"]:hover i::before,
+[data-dismiss="modal"]:hover .bi::before,
+[id$="Close"]:hover *,
+[id$="Close"]:hover i::before,
+[id$="Close"]:hover .bi::before,
+[id$="close"]:hover *,
+[id$="close"]:hover i::before,
+[id$="close"]:hover .bi::before,
+[class*="close-btn"]:hover *,
+[class*="close-btn"]:hover i::before,
+[class*="close-btn"]:hover .bi::before,
+[class*="modal-close"]:hover *,
+[class*="modal-close"]:hover i::before,
+[class*="modal-close"]:hover .bi::before,
+.drill-close:hover *,
+.drill-close:hover i::before,
+.drill-close:hover .bi::before,
+.avatar-close:hover *,
+.avatar-close:hover i::before,
+.avatar-close:hover .bi::before,
+.confirm-close:hover *,
+.confirm-close:hover i::before,
+.confirm-close:hover .bi::before {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+    stroke: #ffffff !important;
+}
+/* ============================================================
+   2. 🔥🔥🔥 BOUTONS PRINCIPAUX — TEXTE + ICÔNES VISIBLES
+   ============================================================ */
+
+/* Boutons vifs → texte blanc */
+.btn-esm,
+.btn-esm *,
+.btn-esm i,
+.btn-esm i::before,
+.btn-esm:hover,
+.btn-esm:hover *,
+.btn-esm:hover i,
+.btn-pdf,
+.btn-pdf *,
+.btn-pdf i,
+.btn-pdf i::before,
+.btn-pdf:hover,
+.btn-pdf:hover *,
+.btn-print-pdf,
+.btn-print-pdf *,
+.btn-print-pdf i,
+.btn-export-excel,
+.btn-export-excel *,
+.btn-export-excel i,
+.btn-download,
+.btn-download *,
+.btn-download i,
+.btn-confirm,
+.btn-confirm *,
+.btn-confirm i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+/* Boutons ghost → texte thème */
+.btn-ghost,
+.btn-ghost *:not(i):not(.bi),
+.btn-card-details,
+.btn-card-details *:not(i):not(.bi),
+.btn-see-all,
+.btn-see-all *:not(i):not(.bi),
+.btn-reset,
+.btn-reset *:not(i):not(.bi) {
+    color: var(--text, #f0f0ff) !important;
+    -webkit-text-fill-color: var(--text, #f0f0ff) !important;
+}
+
+/* Icônes ghost → couleur accent */
+.btn-ghost i,
+.btn-ghost .bi,
+.btn-card-details i,
+.btn-card-details .bi,
+.btn-see-all i,
+.btn-see-all .bi,
+.btn-reset i,
+.btn-reset .bi {
+    color: var(--primary-light, #a78bfa) !important;
+    -webkit-text-fill-color: var(--primary-light, #a78bfa) !important;
+}
+
+[data-theme="light"] .btn-ghost i,
+[data-theme="light"] .btn-card-details i,
+[data-theme="light"] .btn-reset i {
+    color: #6C2BD9 !important;
+    -webkit-text-fill-color: #6C2BD9 !important;
+}
+
+/* Hover ghost */
+.btn-ghost:hover,
+.btn-ghost:hover *:not(i):not(.bi),
+.btn-card-details:hover,
+.btn-card-details:hover *:not(i):not(.bi) {
+    color: var(--text, #ffffff) !important;
+    -webkit-text-fill-color: var(--text, #ffffff) !important;
+}
+
+[data-theme="light"] .btn-ghost:hover,
+[data-theme="light"] .btn-ghost:hover *:not(i):not(.bi) {
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+}
+
+/* ============================================================
+   3. 🔥🔥🔥 CHAT — HAUTEUR PLEINE GARANTIE + PAS DE TOPBAR CHEVAUCHANT
+   ============================================================ */
+
+body[data-page="chat"] {
+    overflow: hidden !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body[data-page="chat"] .app {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body[data-page="chat"] .main {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Topbar : hauteur fixe */
+body[data-page="chat"] .topbar {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+}
+
+/* Content : la partie restante */
+body[data-page="chat"] .content,
+body[data-page="chat"] #contentArea {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding-top: 0 !important;
+}
+
+body[data-page="chat"] .page,
+body[data-page="chat"] .page.active,
+body[data-page="chat"] #page-chat {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Layout : 2 cartes côte à côte */
+body[data-page="chat"] .chat-layout {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    display: grid !important;
+    grid-template-columns: 320px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 12px !important;
+    padding-top: 0 !important; /* ⚠️ pas de padding-top, le topbar est déjà là */
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    align-items: stretch !important;
+}
+
+/* Sidebar */
+body[data-page="chat"] .chat-sidebar-module {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+    background: var(--wa-bg-panel, #111b21) !important;
+    border: 1px solid var(--wa-divider, rgba(134, 150, 160, 0.15)) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Conversation */
+body[data-page="chat"] .chat-conversation {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+    background: var(--wa-bg-panel, #111b21) !important;
+    border: 1px solid var(--wa-divider, rgba(134, 150, 160, 0.15)) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Header conversation */
+body[data-page="chat"] .chat-conv-header {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    max-height: 60px !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+/* Sidebar header */
+body[data-page="chat"] .chat-mod-header {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+/* Messages wrap : LA clé du scroll */
+body[data-page="chat"] .chat-msgs-wrap {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+body[data-page="chat"] .chat-msgs {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    touch-action: pan-y !important;
+    padding: 16px 20px 12px !important;
+}
+
+/* Composer */
+body[data-page="chat"] .chat-composer {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 20 !important;
+    border-radius: 0 0 16px 16px !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    body[data-page="chat"] .chat-layout {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+        padding: 0 !important;
+    }
+
+    body[data-page="chat"] .chat-sidebar-module {
+        border-radius: 0 !important;
+        position: fixed !important;
+        top: 60px !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: calc(100dvh - 60px) !important;
+        z-index: 9999 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    body[data-page="chat"] .chat-layout.sidebar-open .chat-sidebar-module {
+        transform: translateX(0) !important;
+    }
+
+    body[data-page="chat"] .chat-conversation {
+        border-radius: 0 !important;
+    }
+
+    body[data-page="chat"] .chat-conv-header {
+        border-radius: 0 !important;
+    }
+
+    body[data-page="chat"] .chat-composer {
+        border-radius: 0 !important;
+    }
+}
+
+/* ============================================================
+   4. 🔥🔥🔥 BULLES — HAUTEUR AUTO ABSOLUE
+   ============================================================ */
+
+.chat-message,
+.chat-message *,
+.chat-message-body,
+.chat-message-content {
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+.chat-message {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    width: 100% !important;
+    flex-shrink: 0 !important;
+}
+
+.chat-message-body {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: auto !important;
+    flex: 0 1 auto !important;
+    max-width: 60% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.chat-message.mine .chat-message-body {
+    margin-left: auto !important;
+    align-items: flex-end !important;
+}
+
+.chat-message:not(.mine) .chat-message-body {
+    margin-right: auto !important;
+    align-items: flex-start !important;
+}
+
+.chat-message-content {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+
+    /* ⚠️ AUCUNE HAUTEUR FORCÉE */
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 6px 10px 6px 10px !important;
+    margin: 0 !important;
+
+    font-size: 14.2px !important;
+    line-height: 1.35 !important;
+
+    border-radius: 7.5px !important;
+    position: relative !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    box-sizing: border-box !important;
+
+    word-wrap: break-word !important;
+    overflow-wrap: anywhere !important;
+    white-space: pre-wrap !important;
+    vertical-align: top !important;
+}
+
+/* Le contenu interne ne pousse pas */
+.chat-message-content p,
+.chat-message-content p:only-child {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline !important;
+    line-height: inherit !important;
+}
+
+.chat-message-content p + p {
+    display: block !important;
+    margin-top: 2px !important;
+}
+
+/* Bulle envoyée avec meta */
+.chat-message.mine .chat-message-content {
+    padding-right: 62px !important;
+}
+
+/* Espacement entre messages */
+.chat-message + .chat-message {
+    margin-top: 2px !important;
+}
+
+.chat-message:not(.grouped) + .chat-message:not(.grouped) {
+    margin-top: 8px !important;
+}
+
+.chat-message.grouped + .chat-message.grouped {
+    margin-top: 1px !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .chat-message-body {
+        max-width: 78% !important;
+    }
+
+    .chat-message.mine .chat-message-content {
+        padding: 6px 58px 6px 10px !important;
+    }
+}
+
+/* ============================================================
+   5. 🔥🔥🔥 ATTACHMENTS CHAT — Nettoyage
+   ============================================================ */
+
+.chat-message-attachments {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    margin-top: 4px !important;
+    max-width: 100% !important;
+}
+
+.chat-attachment-image {
+    display: block !important;
+    position: relative !important;
+    max-width: 280px !important;
+    max-height: 280px !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    background: #1a1a28 !important;
+    cursor: zoom-in !important;
+    flex-shrink: 0 !important;
+}
+
+.chat-attachment-image img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 280px !important;
+    object-fit: cover !important;
+    border-radius: 8px !important;
+}
+
+.chat-attachment {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 8px 10px !important;
+    background: rgba(0, 0, 0, 0.25) !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    transition: background 0.15s ease !important;
+    max-width: 320px !important;
+    box-sizing: border-box !important;
+    text-decoration: none !important;
+    border: none !important;
+}
+
+[data-theme="light"] .chat-attachment {
+    background: rgba(0, 0, 0, 0.06) !important;
+}
+
+.chat-attachment:hover {
+    background: rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="light"] .chat-attachment:hover {
+    background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ============================================================
+   6. 🔥🔥🔥 TOAST
+   ============================================================ */
+
+.toast-esm {
+    z-index: 999999 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: linear-gradient(135deg, #1a1a28, #0f0f1a) !important;
+    border: 1px solid rgba(139, 92, 246, 0.4) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+}
+
+[data-theme="light"] .toast-esm {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #1a1030 !important;
+}
+
+.toast-esm.error { border-color: #ef4444 !important; background: #7f1d1d !important; }
+.toast-esm.success { border-color: #10b981 !important; background: #064e3b !important; }
+.toast-esm.info { border-color: #06b6d4 !important; background: #164e63 !important; }
+.toast-esm.warning { border-color: #f59e0b !important; background: #78350f !important; }
+
+/* ============================================================
+   7. 🔥🔥🔥 BOUTONS — Empêcher le zoom géant
+   ============================================================ */
+
+button:hover,
+button:active,
+button:focus,
+.btn:hover,
+.btn:active,
+.btn-esm:hover,
+.btn-ghost:hover,
+.btn-card-details:hover,
+.btn-reset:hover,
+.topbar-icon:hover,
+.menu-toggle:hover,
+.notif-btn:hover,
+.search-trigger:hover,
+.topbar-tab:hover,
+.chat-conv-btn:hover,
+.chat-input-btn:hover,
+.chat-send-btn:hover:not(:disabled) {
+    transform: none !important;
+}
+
+button i,
+button .bi,
+button i::before,
+.btn-esm i,
+.btn-ghost i,
+.btn-card-details i,
+.btn-reset i,
+.topbar i,
+.topbar-icon i {
+    transform: none !important;
+    transition: color 0.2s ease !important;
+}
+
+button:hover i,
+button:hover .bi,
+.btn-esm:hover i,
+.btn-ghost:hover i,
+.btn-card-details:hover i,
+.topbar-icon:hover i,
+.menu-toggle:hover i,
+.search-trigger:hover i,
+.notif-btn:hover i {
+    transform: none !important;
+    font-size: inherit !important;
+}
+
+/* ============================================================
+   8. 🔥🔥🔥 INPUTS — Contraste forcé
+   ============================================================ */
+
+body:not([data-theme="light"]) input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="color"]):not([type="range"]),
+body:not([data-theme="light"]) textarea,
+body:not([data-theme="light"]) select {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #a78bfa !important;
+}
+
+body:not([data-theme="light"]) input::placeholder,
+body:not([data-theme="light"]) textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="color"]):not([type="range"]),
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    caret-color: #6C2BD9 !important;
+}
+
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+    color: #7a6f91 !important;
+    -webkit-text-fill-color: #7a6f91 !important;
+}
+/* ============================================================
+   9. 🔥 MESSAGES MEDIA-ONLY — Pas de bulle redondante
+   ============================================================ */
+
+.chat-message.media-only .chat-message-content {
+    display: none !important;
+}
+
+.chat-message.media-only .chat-message-body {
+    background: transparent !important;
+}
+
+/* Meta standalone pour les messages media-only */
+.wa-meta-standalone {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    font-size: 11px !important;
+    color: var(--wa-text-mid, #8696a0) !important;
+    -webkit-text-fill-color: var(--wa-text-mid, #8696a0) !important;
+    margin-top: 2px !important;
+    padding: 0 4px !important;
+    line-height: 1 !important;
+    align-self: flex-end !important;
+}
+
+.wa-meta-standalone .wa-tick {
+    font-size: 13px !important;
+    color: var(--wa-text-mid, #8696a0) !important;
+    letter-spacing: -2px !important;
+}
+
+.wa-meta-standalone .wa-tick.read {
+    color: #53bdeb !important;
+}
+
+/* Pour les messages reçus media-only */
+.chat-message.media-only:not(.mine) .wa-meta-standalone {
+    display: none !important;
+}
+
+.chat-message.media-only:not(.mine) .chat-message-time {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    padding: 0 4px !important;
+}
+/* ============================================================
+   10. 🔥 FIX — Chat : ne pas chevaucher la sidebar principale
+   La sidebar de l'app fait 260px, le chat doit démarrer après
+   ============================================================ */
+
+/* Desktop / tablette : pousser le contenu à droite de la sidebar */
+@media (min-width: 768px) {
+
+    body[data-page="chat"] .main {
+        margin-left: 260px !important;
+        width: calc(100% - 260px) !important;
+        max-width: calc(100% - 260px) !important;
+        box-sizing: border-box !important;
+    }
+
+    body[data-page="chat"] .topbar {
+        left: 260px !important;
+        right: 0 !important;
+        width: auto !important;
+        max-width: none !important;
+    }
+
+    body[data-page="chat"] .content,
+    body[data-page="chat"] #contentArea {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Le layout du chat prend tout l'espace disponible */
+    body[data-page="chat"] .chat-layout {
+        grid-template-columns: 320px minmax(0, 1fr) !important;
+        padding: 12px !important;
+        padding-top: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* La sidebar du chat ne doit PAS être fixed sur desktop */
+    body[data-page="chat"] .chat-sidebar-module {
+        position: relative !important;
+        transform: none !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        z-index: 1 !important;
+        border-radius: 16px !important;
+    }
+}
+
+/* Mobile : la sidebar app est en overlay, pas de margin */
+@media (max-width: 767px) {
+    body[data-page="chat"] .main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    body[data-page="chat"] .topbar {
+        left: 0 !important;
+        right: 0 !important;
+    }
+}
+
+/* ============================================================
+   11. 🔥 FIX — SIDEBAR APP : ne pas cacher le chat
+   La sidebar app est en fixed, elle a un z-index
+   Le chat doit être SOUS elle en z-index mais À CÔTÉ en position
+   ============================================================ */
+
+/* Assure que la sidebar app reste au-dessus */
+body[data-page="chat"] .sidebar {
+    z-index: 200 !important;
+    width: 260px !important;
+    max-width: 260px !important;
+}
+
+/* Le chat layout ne doit pas se superposer à la sidebar */
+body[data-page="chat"] .chat-layout {
+    position: relative !important;
+    z-index: 1 !important;
+    margin-left: 0 !important;
+}
+
+/* Si le layout est dans un container plus large, il doit se limiter */
+body[data-page="chat"] #contentArea .chat-layout {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+/* ============================================================
+   12. 🔥 FIX COMPOSER CHAT — Footer supprimé, tout aligné
+   ============================================================ */
+
+/* Cacher complètement le footer d'aide */
+body[data-page="chat"] .chat-composer-footer,
+body[data-page="chat"] .chat-composer-hint,
+.chat-composer-footer,
+.chat-composer-hint {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Composer : layout propre sans espace vide */
+body[data-page="chat"] .chat-composer,
+.chat-composer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 10px 16px 12px !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    background: var(--wa-bg-header, #202c33) !important;
+    border-top: 1px solid var(--wa-divider, rgba(134, 150, 160, 0.15)) !important;
+    flex-shrink: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+/* Row : alignement parfait vertical */
+body[data-page="chat"] .chat-input-row,
+.chat-input-row {
+    display: flex !important;
+    align-items: center !important;
+    align-items: flex-end !important;
+    gap: 8px !important;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Bouton attach : aligné */
+body[data-page="chat"] .chat-input-btn,
+.chat-input-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    flex: 0 0 44px !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: none !important;
+    color: var(--wa-text-mid, #8696a0) !important;
+    -webkit-text-fill-color: var(--wa-text-mid, #8696a0) !important;
+    cursor: pointer !important;
+    font-size: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-self: flex-end !important;
+}
+
+body[data-page="chat"] .chat-input-btn:hover {
+    background: var(--wa-bg-hover, #202c33) !important;
+    color: var(--wa-accent, #8b5cf6) !important;
+    -webkit-text-fill-color: var(--wa-accent, #8b5cf6) !important;
+}
+
+/* Input wrap : même hauteur que les boutons */
+body[data-page="chat"] .chat-input-wrap,
+.chat-input-wrap {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Input : alignement vertical parfait */
+body[data-page="chat"] .chat-input,
+.chat-input {
+    width: 100% !important;
+    padding: 11px 16px !important;
+    background: var(--wa-bg-input, #2a3942) !important;
+    color: var(--wa-text, #e9edef) !important;
+    -webkit-text-fill-color: var(--wa-text, #e9edef) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    line-height: 20px !important;
+    resize: none !important;
+    outline: none !important;
+    min-height: 44px !important;
+    max-height: 120px !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    caret-color: var(--wa-accent, #8b5cf6) !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+/* Bouton send : même alignement */
+body[data-page="chat"] .chat-send-btn,
+.chat-send-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    flex: 0 0 44px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, var(--wa-accent, #8b5cf6), var(--wa-accent-2, #ec4899)) !important;
+    border: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    cursor: pointer !important;
+    font-size: 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-self: flex-end !important;
+    box-shadow: none !important;
+    transition: filter 0.2s ease !important;
+}
+
+body[data-page="chat"] .chat-send-btn:hover:not(:disabled) {
+    filter: brightness(1.1) !important;
+    transform: none !important;
+}
+
+body[data-page="chat"] .chat-send-btn:disabled {
+    background: rgba(134, 150, 160, 0.3) !important;
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    filter: none !important;
+}
+
+body[data-page="chat"] .chat-send-btn i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 16px !important;
+    pointer-events: none !important;
+}
+
+/* Mobile : compact */
+@media (max-width: 767px) {
+    body[data-page="chat"] .chat-composer,
+    .chat-composer {
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+        gap: 0 !important;
+    }
+
+    body[data-page="chat"] .chat-input-row,
+    .chat-input-row {
+        gap: 6px !important;
+    }
+
+    body[data-page="chat"] .chat-input-btn,
+    body[data-page="chat"] .chat-send-btn,
+    .chat-input-btn,
+    .chat-send-btn {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+        flex: 0 0 40px !important;
+        font-size: 18px !important;
+    }
+
+    body[data-page="chat"] .chat-input,
+    .chat-input {
+        font-size: 16px !important;
+        padding: 10px 14px !important;
+        min-height: 40px !important;
+        max-height: 100px !important;
+        border-radius: 20px !important;
+    }
+}
+
+/* Thème clair */
+[data-theme="light"] body[data-page="chat"] .chat-input,
+[data-theme="light"] .chat-input {
+    background: #ffffff !important;
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] body[data-page="chat"] .chat-input::placeholder {
+    color: #8a8a9c !important;
+    -webkit-text-fill-color: #8a8a9c !important;
+}
+/* ============================================================
+   13. 🔥 UNIFICATION — Composer chat + Recherche partout
+   Style unique, propre, sans fond blanc résiduel
+   ============================================================ */
+
+/* ============================================================
+   13.1 COMPOSER DU CHAT — Design WhatsApp natif
+   ============================================================ */
+
+/* Container principal */
+body[data-page="chat"] .chat-composer,
+.chat-composer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 10px 12px !important;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    background: var(--wa-bg-header, #202c33) !important;
+    border-top: 1px solid var(--wa-divider, rgba(134, 150, 160, 0.15)) !important;
+    flex-shrink: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+/* Row : alignement strict, pas de débordement */
+body[data-page="chat"] .chat-input-row,
+.chat-input-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+/* Bouton attach — carré parfait 44x44 */
+body[data-page="chat"] .chat-input-btn,
+.chat-input-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    flex: 0 0 44px !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: var(--wa-text-mid, #8696a0) !important;
+    -webkit-text-fill-color: var(--wa-text-mid, #8696a0) !important;
+    cursor: pointer !important;
+    font-size: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+body[data-page="chat"] .chat-input-btn:hover {
+    background: rgba(139, 92, 246, 0.15) !important;
+    color: var(--wa-accent, #8b5cf6) !important;
+    -webkit-text-fill-color: var(--wa-accent, #8b5cf6) !important;
+}
+
+body[data-page="chat"] .chat-input-btn i {
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+    pointer-events: none !important;
+    font-size: inherit !important;
+}
+
+/* Input wrap — même hauteur */
+body[data-page="chat"] .chat-input-wrap,
+.chat-input-wrap {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 🔥 TEXTAREA — LE FIX PRINCIPAL */
+body[data-page="chat"] .chat-input,
+.chat-input,
+textarea.chat-input {
+    /* Reset COMPLET */
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 11px 18px !important;
+    margin: 0 !important;
+
+    /* FOND UNIQUE ET PROPRE */
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+
+    /* TEXTE */
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    caret-color: #8b5cf6 !important;
+
+    /* BORDURE — une seule, fine */
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    border-radius: 22px !important;
+
+    /* RESET TOUT */
+    outline: 0 !important;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.04),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    letter-spacing: 0.005em !important;
+
+    resize: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    box-sizing: border-box !important;
+    display: block !important;
+    vertical-align: middle !important;
+}
+
+/* Focus : subtil */
+body[data-page="chat"] .chat-input:focus,
+.chat-input:focus {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-color: rgba(139, 92, 246, 0.5) !important;
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.12),
+        0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    outline: 0 !important;
+}
+
+/* Placeholder */
+body[data-page="chat"] .chat-input::placeholder,
+.chat-input::placeholder {
+    color: rgba(15, 23, 42, 0.4) !important;
+    -webkit-text-fill-color: rgba(15, 23, 42, 0.4) !important;
+    font-weight: 400 !important;
+}
+
+/* Bouton send — carré parfait 44x44 */
+body[data-page="chat"] .chat-send-btn,
+.chat-send-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    flex: 0 0 44px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    border: none !important;
+    outline: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    cursor: pointer !important;
+    font-size: 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35) !important;
+    transition: filter 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body[data-page="chat"] .chat-send-btn:hover:not(:disabled) {
+    filter: brightness(1.08) !important;
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.5) !important;
+    transform: none !important;
+}
+
+body[data-page="chat"] .chat-send-btn:disabled {
+    background: rgba(134, 150, 160, 0.25) !important;
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+body[data-page="chat"] .chat-send-btn i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 16px !important;
+    pointer-events: none !important;
+}
+
+/* Cacher définitivement le footer */
+body[data-page="chat"] .chat-composer-footer,
+body[data-page="chat"] .chat-composer-hint,
+.chat-composer-footer,
+.chat-composer-hint {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Thème sombre : adapter le fond du textarea */
+body:not([data-theme="light"])[data-page="chat"] .chat-input,
+body:not([data-theme="light"]) .chat-input {
+    background: #2a3942 !important;
+    background-color: #2a3942 !important;
+    color: #e9edef !important;
+    -webkit-text-fill-color: #e9edef !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: none !important;
+}
+
+body:not([data-theme="light"])[data-page="chat"] .chat-input::placeholder {
+    color: rgba(233, 237, 239, 0.4) !important;
+    -webkit-text-fill-color: rgba(233, 237, 239, 0.4) !important;
+}
+
+body:not([data-theme="light"])[data-page="chat"] .chat-input:focus {
+    background: #2a3942 !important;
+    border-color: rgba(139, 92, 246, 0.6) !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    body[data-page="chat"] .chat-composer,
+    .chat-composer {
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body[data-page="chat"] .chat-input-row {
+        gap: 6px !important;
+        min-height: 40px !important;
+    }
+
+    body[data-page="chat"] .chat-input-btn,
+    body[data-page="chat"] .chat-send-btn {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+        flex: 0 0 40px !important;
+        font-size: 18px !important;
+    }
+
+    body[data-page="chat"] .chat-input-wrap {
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+    }
+
+    body[data-page="chat"] .chat-input {
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        padding: 10px 14px !important;
+        font-size: 16px !important;
+        border-radius: 20px !important;
+        line-height: 20px !important;
+    }
+}
+
+/* ============================================================
+   13.2 RECHERCHE PARTOUT — Design unifié propre
+   ============================================================ */
+
+/* Wrapper — une seule bordure visible */
+.table-toolbar .search-wrap,
+.fourn-toolbar .search-wrap,
+.search-wrap {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+
+    padding: 0 14px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    /* FOND UNIQUE */
+    background: rgba(139, 92, 246, 0.04) !important;
+    background-color: rgba(139, 92, 246, 0.04) !important;
+    background-image: none !important;
+
+    /* UNE SEULE BORDURE */
+    border: 1.5px solid rgba(139, 92, 246, 0.14) !important;
+    border-radius: 12px !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+
+    flex: 1 1 280px !important;
+    min-width: 200px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+
+    transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+.search-wrap:hover {
+    background: rgba(139, 92, 246, 0.07) !important;
+    border-color: rgba(139, 92, 246, 0.25) !important;
+}
+
+.search-wrap:focus-within {
+    background: rgba(139, 92, 246, 0.09) !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12) !important;
+}
+
+/* Icône dans le wrapper */
+.search-wrap > i,
+.search-wrap > .bi {
+    color: rgba(240, 240, 255, 0.55) !important;
+    -webkit-text-fill-color: rgba(240, 240, 255, 0.55) !important;
+    font-size: 17px !important;
+    flex-shrink: 0 !important;
+    opacity: 1 !important;
+    width: 20px !important;
+    height: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+    transition: color 0.2s ease !important;
+}
+
+.search-wrap:focus-within > i {
+    color: #8b5cf6 !important;
+    -webkit-text-fill-color: #8b5cf6 !important;
+}
+
+/* 🔥 INPUT DE RECHERCHE — FOND TOTALEMENT TRANSPARENT */
+.search-wrap input,
+.table-toolbar .search-wrap input,
+.fourn-toolbar .search-wrap input,
+.chat-mod-search input,
+#hubSearch,
+#cmdInput,
+.cmd-search input {
+    /* RESET COMPLET */
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    /* 🔥 AUCUN FOND — TRANSPARENT ABSOLU */
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    /* 🔥 AUCUNE BORDURE */
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+
+    /* 🔥 AUCUNE OMBRE */
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    -moz-box-shadow: none !important;
+    text-shadow: none !important;
+
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    outline-offset: 0 !important;
+
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+
+    /* TEXTE */
+    color: var(--text, #f0f0ff) !important;
+    -webkit-text-fill-color: var(--text, #f0f0ff) !important;
+    caret-color: #8b5cf6 !important;
+
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+/* Focus input : AUCUN changement */
+.search-wrap input:focus,
+.search-wrap input:focus-visible,
+.search-wrap input:active,
+.search-wrap input:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+}
+
+/* Placeholder */
+.search-wrap input::placeholder {
+    color: rgba(240, 240, 255, 0.4) !important;
+    -webkit-text-fill-color: rgba(240, 240, 255, 0.4) !important;
+    font-weight: 400 !important;
+    opacity: 1 !important;
+}
+
+/* Chrome : retirer les éléments natifs */
+.search-wrap input::-webkit-search-decoration,
+.search-wrap input::-webkit-search-cancel-button,
+.search-wrap input::-webkit-search-results-button,
+.search-wrap input::-webkit-search-results-decoration {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    display: none !important;
+}
+
+/* Autofill Chrome */
+.search-wrap input:-webkit-autofill,
+.search-wrap input:-webkit-autofill:hover,
+.search-wrap input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: var(--text, #f0f0ff) !important;
+    background-color: transparent !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+    border: 0 !important;
+    outline: 0 !important;
+}
+
+/* Thème clair : texte foncé, fond transparent */
+[data-theme="light"] .search-wrap {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border-color: rgba(108, 43, 217, 0.14) !important;
+}
+
+[data-theme="light"] .search-wrap:hover {
+    background: #f8f7fc !important;
+    border-color: rgba(108, 43, 217, 0.25) !important;
+}
+
+[data-theme="light"] .search-wrap:focus-within {
+    background: #ffffff !important;
+    border-color: #6C2BD9 !important;
+    box-shadow: 0 0 0 3px rgba(108, 43, 217, 0.12) !important;
+}
+
+[data-theme="light"] .search-wrap > i {
+    color: rgba(45, 38, 64, 0.6) !important;
+    -webkit-text-fill-color: rgba(45, 38, 64, 0.6) !important;
+}
+
+[data-theme="light"] .search-wrap:focus-within > i {
+    color: #6C2BD9 !important;
+    -webkit-text-fill-color: #6C2BD9 !important;
+}
+
+[data-theme="light"] .search-wrap input {
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    caret-color: #6C2BD9 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+[data-theme="light"] .search-wrap input::placeholder {
+    color: #7a6f91 !important;
+    -webkit-text-fill-color: #7a6f91 !important;
+}
+
+[data-theme="light"] .search-wrap input:-webkit-autofill {
+    -webkit-text-fill-color: #0a0818 !important;
+    background-color: transparent !important;
+}
+
+/* ============================================================
+   13.3 FIX — Autres textareas du site (commandes, devis, etc.)
+   ============================================================ */
+
+/* Textareas dans les modales : fond sombre / clair cohérent */
+.modal-ultra textarea,
+.modal-ultra .form-control[rows],
+textarea.form-control {
+    background: rgba(0, 0, 0, 0.3) !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    color: var(--text, #ffffff) !important;
+    -webkit-text-fill-color: var(--text, #ffffff) !important;
+    border: 1.5px solid rgba(139, 92, 246, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    min-height: 90px !important;
+    height: auto !important;
+    line-height: 1.5 !important;
+    resize: vertical !important;
+}
+
+.modal-ultra textarea:focus,
+textarea.form-control:focus {
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15) !important;
+    outline: 0 !important;
+}
+
+[data-theme="light"] .modal-ultra textarea,
+[data-theme="light"] textarea.form-control {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    border-color: rgba(108, 43, 217, 0.2) !important;
+}
+
+[data-theme="light"] .modal-ultra textarea::placeholder {
+    color: #7a6f91 !important;
+    -webkit-text-fill-color: #7a6f91 !important;
+}
+
+/* ============================================================
+   13.4 FIX — Champs dans lignes prestations / ressources
+   ============================================================ */
+
+.lignes-container input,
+.ressources-modern input,
+.ressources-modern select,
+.ligne-row input,
+.ressource-row input {
+    background: rgba(0, 0, 0, 0.25) !important;
+    color: var(--text, #ffffff) !important;
+    -webkit-text-fill-color: var(--text, #ffffff) !important;
+    border: 1px solid rgba(139, 92, 246, 0.18) !important;
+    border-radius: 8px !important;
+}
+
+[data-theme="light"] .lignes-container input,
+[data-theme="light"] .ressources-modern input,
+[data-theme="light"] .ligne-row input,
+[data-theme="light"] .ressource-row input {
+    background: #ffffff !important;
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    border-color: rgba(108, 43, 217, 0.15) !important;
+}
+/* ============================================================
+   14. 🔥🔥🔥 FIX FINAL — Focus + Textarea + Recherche
+   ⚠️ À METTRE EN TOUT DERNIER
+   ============================================================ */
+
+/* ============================================================
+   14.1 KILL — TOUT focus outline / ring / box-shadow natif
+   Chrome / Firefox / Safari ajoutent des focus rings par défaut
+   ============================================================ */
+
+input:focus,
+input:focus-visible,
+input:active,
+textarea:focus,
+textarea:focus-visible,
+textarea:active,
+select:focus,
+select:focus-visible,
+select:active {
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    -moz-box-shadow: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    border-color: transparent !important;
+}
+
+/* KILL encore plus fort pour les inputs de recherche */
+input[type="search"]:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* KILL pour Firefox */
+input::-moz-focus-inner,
+textarea::-moz-focus-inner,
+select::-moz-focus-inner,
+button::-moz-focus-inner {
+    border: 0 !important;
+    padding: 0 !important;
+}
+
+/* KILL pour Safari */
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    outline: none !important;
+}
+
+/* ============================================================
+   14.2 CHAT — Textarea WhatsApp PROPRE
+   ============================================================ */
+
+body[data-page="chat"] .chat-input,
+.chat-input {
+    /* RESET TOTAL */
+    width: 100% !important;
+    padding: 11px 16px !important;
+    margin: 0 !important;
+
+    /* Fond */
+    background: #2a3942 !important;
+    background-color: #2a3942 !important;
+    background-image: none !important;
+
+    /* Texte */
+    color: #e9edef !important;
+    -webkit-text-fill-color: #e9edef !important;
+    caret-color: #8b5cf6 !important;
+
+    /* Bordure : AUCUNE */
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+
+    /* Forme arrondie */
+    border-radius: 22px !important;
+
+    /* Ombre : AUCUNE */
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+
+    /* Outline : AUCUN */
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-offset: 0 !important;
+
+    /* Typo */
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 22px !important;
+
+    /* Reset */
+    resize: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+
+    /* ⚠️ HAUTEUR : laisse le JS gérer, mais avec min/max */
+    min-height: 44px !important;
+    max-height: 120px !important;
+}
+
+/* ÉTAT FOCUS : STRICTEMENT IDENTIQUE */
+body[data-page="chat"] .chat-input:focus,
+body[data-page="chat"] .chat-input:focus-visible,
+body[data-page="chat"] .chat-input:active,
+.chat-input:focus,
+.chat-input:focus-visible,
+.chat-input:active {
+    background: #2a3942 !important;
+    background-color: #2a3942 !important;
+    color: #e9edef !important;
+    -webkit-text-fill-color: #e9edef !important;
+    border: 0 !important;
+    border-radius: 22px !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+/* Placeholder */
+body[data-page="chat"] .chat-input::placeholder,
+.chat-input::placeholder {
+    color: rgba(134, 150, 160, 0.7) !important;
+    -webkit-text-fill-color: rgba(134, 150, 160, 0.7) !important;
+    font-weight: 400 !important;
+    opacity: 1 !important;
+}
+
+/* Thème clair : textarea propre */
+[data-theme="light"] body[data-page="chat"] .chat-input,
+[data-theme="light"] .chat-input {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    caret-color: #6C2BD9 !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="light"] body[data-page="chat"] .chat-input:focus,
+[data-theme="light"] body[data-page="chat"] .chat-input:focus-visible {
+    background: #ffffff !important;
+    border: 1px solid rgba(108, 43, 217, 0.5) !important;
+    box-shadow: 0 0 0 3px rgba(108, 43, 217, 0.12) !important;
+    outline: 0 !important;
+}
+
+[data-theme="light"] body[data-page="chat"] .chat-input::placeholder {
+    color: #8a8a9c !important;
+    -webkit-text-fill-color: #8a8a9c !important;
+}
+
+/* ============================================================
+   14.3 CHAT — Wrapper du textarea propre
+   ============================================================ */
+
+body[data-page="chat"] .chat-input-wrap,
+.chat-input-wrap {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    border-radius: 22px !important;
+}
+
+body[data-page="chat"] .chat-input-wrap:focus-within,
+.chat-input-wrap:focus-within {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+}
+
+/* ============================================================
+   14.4 CHAT — Row du composer
+   ============================================================ */
+
+body[data-page="chat"] .chat-input-row,
+.chat-input-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   14.5 CHAT — Boutons attach et send
+   ============================================================ */
+
+body[data-page="chat"] .chat-input-btn,
+body[data-page="chat"] .chat-send-btn,
+.chat-input-btn,
+.chat-send-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    flex: 0 0 44px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+body[data-page="chat"] .chat-input-btn,
+.chat-input-btn {
+    background: transparent !important;
+    color: #8696a0 !important;
+    -webkit-text-fill-color: #8696a0 !important;
+    cursor: pointer !important;
+    font-size: 20px !important;
+}
+
+body[data-page="chat"] .chat-input-btn:hover,
+.chat-input-btn:hover {
+    background: rgba(139, 92, 246, 0.15) !important;
+    color: #8b5cf6 !important;
+    -webkit-text-fill-color: #8b5cf6 !important;
+}
+
+body[data-page="chat"] .chat-input-btn:focus,
+body[data-page="chat"] .chat-input-btn:focus-visible,
+.chat-input-btn:focus,
+.chat-input-btn:focus-visible {
+    background: rgba(139, 92, 246, 0.15) !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+body[data-page="chat"] .chat-send-btn,
+.chat-send-btn {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    cursor: pointer !important;
+    font-size: 18px !important;
+    transition: filter 0.2s ease !important;
+}
+
+body[data-page="chat"] .chat-send-btn:hover:not(:disabled),
+.chat-send-btn:hover:not(:disabled) {
+    filter: brightness(1.08) !important;
+    transform: none !important;
+}
+
+body[data-page="chat"] .chat-send-btn:disabled,
+.chat-send-btn:disabled {
+    background: rgba(134, 150, 160, 0.3) !important;
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    filter: none !important;
+    transform: none !important;
+}
+
+body[data-page="chat"] .chat-send-btn i,
+.chat-send-btn i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 16px !important;
+    pointer-events: none !important;
+}
+
+/* ============================================================
+   14.6 COMPOSER — Container
+   ============================================================ */
+
+body[data-page="chat"] .chat-composer,
+.chat-composer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 8px 16px !important;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #202c33 !important;
+    border-top: 1px solid rgba(134, 150, 160, 0.15) !important;
+    flex-shrink: 0 !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+[data-theme="light"] body[data-page="chat"] .chat-composer,
+[data-theme="light"] .chat-composer {
+    background: #f0f2f5 !important;
+    border-top-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Cacher footer */
+body[data-page="chat"] .chat-composer-footer,
+body[data-page="chat"] .chat-composer-hint,
+.chat-composer-footer,
+.chat-composer-hint {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   14.7 RECHERCHE — Input interne 100% clean
+   ============================================================ */
+
+/* TOUS les inputs de recherche dans le chat ET le site */
+.chat-mod-search input,
+.search-wrap input,
+.table-toolbar .search-wrap input,
+.fourn-toolbar .search-wrap input,
+#hubSearch,
+#cmdInput,
+.cmd-search input,
+.devisSearch-input,
+.clientsSearch-input,
+input[type="search"] {
+    /* RESET TOTAL */
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    /* FOND TRANSPARENT */
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    /* AUCUNE BORDURE */
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+
+    /* AUCUNE OMBRE */
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    -moz-box-shadow: none !important;
+
+    /* AUCUN OUTLINE */
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    outline-offset: 0 !important;
+
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+
+    /* TEXTE */
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+    caret-color: #8b5cf6 !important;
+
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+
+    box-sizing: border-box !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* FOCUS : STRICTEMENT IDENTIQUE */
+.chat-mod-search input:focus,
+.chat-mod-search input:focus-visible,
+.chat-mod-search input:active,
+.search-wrap input:focus,
+.search-wrap input:focus-visible,
+.search-wrap input:active,
+.search-wrap input:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    outline: 0 !important;
+    outline-offset: 0 !important;
+}
+
+/* Autofill */
+.chat-mod-search input:-webkit-autofill,
+.search-wrap input:-webkit-autofill,
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: inherit !important;
+    background-color: transparent !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* Chrome : retirer la croix X */
+input::-webkit-search-decoration,
+input::-webkit-search-cancel-button,
+input::-webkit-search-results-button,
+input::-webkit-search-results-decoration {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    display: none !important;
+}
+
+/* Firefox : retirer la bordure pointillée */
+input::-moz-focus-inner {
+    border: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   14.8 WRAPPER RECHERCHE — Le seul à avoir une bordure
+   ============================================================ */
+
+.search-wrap,
+.chat-mod-search {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+
+    padding: 0 14px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    background: rgba(139, 92, 246, 0.04) !important;
+    background-image: none !important;
+
+    border: 1.5px solid rgba(139, 92, 246, 0.14) !important;
+    border-radius: 12px !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+.chat-mod-search {
+    /* Override WhatsApp pour cohérence */
+    margin: 8px 12px !important;
+    background: rgba(139, 92, 246, 0.06) !important;
+    border: 1.5px solid rgba(139, 92, 246, 0.12) !important;
+    border-radius: 12px !important;
+}
+
+.search-wrap:hover,
+.chat-mod-search:hover {
+    background: rgba(139, 92, 246, 0.07) !important;
+    border-color: rgba(139, 92, 246, 0.25) !important;
+}
+
+.search-wrap:focus-within,
+.chat-mod-search:focus-within {
+    background: rgba(139, 92, 246, 0.09) !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12) !important;
+}
+
+/* Thème clair : wrapper propre */
+[data-theme="light"] .search-wrap,
+[data-theme="light"] .chat-mod-search {
+    background: #ffffff !important;
+    border-color: rgba(108, 43, 217, 0.14) !important;
+}
+
+[data-theme="light"] .search-wrap:hover,
+[data-theme="light"] .chat-mod-search:hover {
+    background: #f8f7fc !important;
+    border-color: rgba(108, 43, 217, 0.25) !important;
+}
+
+[data-theme="light"] .search-wrap:focus-within,
+[data-theme="light"] .chat-mod-search:focus-within {
+    background: #ffffff !important;
+    border-color: #6C2BD9 !important;
+    box-shadow: 0 0 0 3px rgba(108, 43, 217, 0.12) !important;
+}
+
+/* Icônes de recherche */
+.search-wrap > i,
+.chat-mod-search > i {
+    color: rgba(240, 240, 255, 0.55) !important;
+    -webkit-text-fill-color: rgba(240, 240, 255, 0.55) !important;
+    font-size: 17px !important;
+    flex-shrink: 0 !important;
+    opacity: 1 !important;
+    width: 20px !important;
+    height: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+}
+
+.search-wrap:focus-within > i,
+.chat-mod-search:focus-within > i {
+    color: #8b5cf6 !important;
+    -webkit-text-fill-color: #8b5cf6 !important;
+}
+
+[data-theme="light"] .search-wrap > i,
+[data-theme="light"] .chat-mod-search > i {
+    color: rgba(45, 38, 64, 0.6) !important;
+    -webkit-text-fill-color: rgba(45, 38, 64, 0.6) !important;
+}
+
+[data-theme="light"] .search-wrap:focus-within > i,
+[data-theme="light"] .chat-mod-search:focus-within > i {
+    color: #6C2BD9 !important;
+    -webkit-text-fill-color: #6C2BD9 !important;
+}
+
+/* Thème clair : texte */
+[data-theme="light"] .search-wrap input,
+[data-theme="light"] .chat-mod-search input {
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    caret-color: #6C2BD9 !important;
+}
+
+[data-theme="light"] .search-wrap input::placeholder,
+[data-theme="light"] .chat-mod-search input::placeholder {
+    color: #7a6f91 !important;
+    -webkit-text-fill-color: #7a6f91 !important;
+}
+
+/* Thème sombre : texte */
+body:not([data-theme="light"]) .search-wrap input,
+body:not([data-theme="light"]) .chat-mod-search input {
+    color: #f0f0ff !important;
+    -webkit-text-fill-color: #f0f0ff !important;
+    caret-color: #a78bfa !important;
+}
+
+body:not([data-theme="light"]) .search-wrap input::placeholder,
+body:not([data-theme="light"]) .chat-mod-search input::placeholder {
+    color: rgba(240, 240, 255, 0.4) !important;
+    -webkit-text-fill-color: rgba(240, 240, 255, 0.4) !important;
+}
+/* ============================================================
+   🎨 FIX FINAL VISUEL — Search + Textarea (polish max)
+   À METTRE EN TOUT DERNIER dans critical-fixes.css
+   ============================================================ */
+
+/* ============================================================
+   1. KILL TOTAL du focus ring natif Chrome/Safari/Firefox
+   ============================================================ */
+*:focus,
+*:focus-visible,
+*:focus-within {
+    outline: none !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    outline-offset: 0 !important;
+    -webkit-focus-ring-color: transparent !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+button:focus {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    border-color: inherit !important;
+}
+
+/* ============================================================
+   2. SEARCH — Wrapper propre (le seul à avoir une bordure)
+   ============================================================ */
+.search-wrap,
+.chat-mod-search {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+
+    padding: 0 14px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    background: rgba(139, 92, 246, 0.05) !important;
+    border: 1.5px solid rgba(139, 92, 246, 0.15) !important;
+    border-radius: 12px !important;
+
+    box-shadow: none !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.search-wrap:hover,
+.chat-mod-search:hover {
+    background: rgba(139, 92, 246, 0.08) !important;
+    border-color: rgba(139, 92, 246, 0.3) !important;
+}
+
+.search-wrap:focus-within,
+.chat-mod-search:focus-within {
+    background: rgba(139, 92, 246, 0.08) !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15) !important;
+}
+
+/* ============================================================
+   3. SEARCH — Input 100% transparent, ZERO bordure
+   ============================================================ */
+.search-wrap input,
+.chat-mod-search input,
+input[type="search"] {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    outline-offset: 0 !important;
+    -webkit-focus-ring-color: transparent !important;
+
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+    caret-color: #8b5cf6 !important;
+
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+
+    box-sizing: border-box !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+.search-wrap input:focus,
+.search-wrap input:focus-visible,
+.search-wrap input:active,
+.search-wrap input:hover,
+.chat-mod-search input:focus,
+.chat-mod-search input:focus-visible,
+.chat-mod-search input:active,
+.chat-mod-search input:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    outline: 0 !important;
+    -webkit-focus-ring-color: transparent !important;
+}
+
+/* Autofill */
+.search-wrap input:-webkit-autofill,
+.chat-mod-search input:-webkit-autofill,
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: inherit !important;
+    background-color: transparent !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* Retirer la croix X de Chrome */
+input::-webkit-search-decoration,
+input::-webkit-search-cancel-button,
+input::-webkit-search-results-button,
+input::-webkit-search-results-decoration {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    display: none !important;
+}
+
+/* Retirer la bordure pointillée Firefox */
+input::-moz-focus-inner,
+textarea::-moz-focus-inner,
+button::-moz-focus-inner {
+    border: 0 !important;
+    padding: 0 !important;
+}
+
+/* ============================================================
+   4. TEXTAREA CHAT — Fond bleu, arrondi parfait, padding propre
+   ============================================================ */
+body[data-page="chat"] .chat-input,
+.chat-input {
+    width: 100% !important;
+    padding: 11px 16px !important;
+    margin: 0 !important;
+
+    background: #2a3942 !important;
+    background-color: #2a3942 !important;
+    background-image: none !important;
+
+    color: #e9edef !important;
+    -webkit-text-fill-color: #e9edef !important;
+    caret-color: #8b5cf6 !important;
+
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+
+    /* 🔥 Arrondi qui s'applique MÊME avec height inline */
+    border-radius: 22px !important;
+    -webkit-border-radius: 22px !important;
+    -moz-border-radius: 22px !important;
+
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-offset: 0 !important;
+    -webkit-focus-ring-color: transparent !important;
+
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 22px !important;
+
+    resize: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    display: block !important;
+
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+
+    min-height: 44px !important;
+    max-height: 120px !important;
+    height: auto !important; /* laisse le JS gérer, mais avec min/max */
+}
+
+/* ⚠️ IMPORTANT : forcer l'arrondi MÊME quand height inline est présent */
+body[data-page="chat"] .chat-input[style*="height"],
+.chat-input[style*="height"] {
+    border-radius: 22px !important;
+    -webkit-border-radius: 22px !important;
+    padding: 11px 16px !important;
+    background: #2a3942 !important;
+    background-color: #2a3942 !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+}
+
+/* Focus : STRICTEMENT identique */
+body[data-page="chat"] .chat-input:focus,
+body[data-page="chat"] .chat-input:focus-visible,
+body[data-page="chat"] .chat-input:active,
+.chat-input:focus,
+.chat-input:focus-visible,
+.chat-input:active {
+    background: #2a3942 !important;
+    background-color: #2a3942 !important;
+    color: #e9edef !important;
+    -webkit-text-fill-color: #e9edef !important;
+    border: 0 !important;
+    border-radius: 22px !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    -webkit-focus-ring-color: transparent !important;
+}
+
+/* Placeholder */
+body[data-page="chat"] .chat-input::placeholder,
+.chat-input::placeholder {
+    color: rgba(134, 150, 160, 0.7) !important;
+    -webkit-text-fill-color: rgba(134, 150, 160, 0.7) !important;
+    font-weight: 400 !important;
+    opacity: 1 !important;
+}
+
+/* ============================================================
+   5. WRAPPER textarea — pas de bordure parasite
+   ============================================================ */
+body[data-page="chat"] .chat-input-wrap,
+.chat-input-wrap {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+}
+
+body[data-page="chat"] .chat-input-wrap:focus-within,
+.chat-input-wrap:focus-within {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    -webkit-focus-ring-color: transparent !important;
+}
+
+/* ============================================================
+   6. ROW composer — alignement vertical propre
+   ============================================================ */
+body[data-page="chat"] .chat-input-row,
+.chat-input-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   7. Thème clair : textarea propre
+   ============================================================ */
+[data-theme="light"] body[data-page="chat"] .chat-input,
+[data-theme="light"] .chat-input {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    caret-color: #6C2BD9 !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    border-radius: 22px !important;
+}
+
+[data-theme="light"] body[data-page="chat"] .chat-input:focus,
+[data-theme="light"] .chat-input:focus {
+    background: #ffffff !important;
+    border: 1px solid rgba(108, 43, 217, 0.5) !important;
+    box-shadow: 0 0 0 3px rgba(108, 43, 217, 0.12) !important;
+    outline: 0 !important;
+}
+
+[data-theme="light"] body[data-page="chat"] .chat-input::placeholder,
+[data-theme="light"] .chat-input::placeholder {
+    color: #8a8a9c !important;
+    -webkit-text-fill-color: #8a8a9c !important;
+}
+
+/* ============================================================
+   8. Thème clair : search wrapper
+   ============================================================ */
+[data-theme="light"] .search-wrap,
+[data-theme="light"] .chat-mod-search {
+    background: #ffffff !important;
+    border-color: rgba(108, 43, 217, 0.15) !important;
+}
+
+[data-theme="light"] .search-wrap:focus-within,
+[data-theme="light"] .chat-mod-search:focus-within {
+    background: #ffffff !important;
+    border-color: #6C2BD9 !important;
+    box-shadow: 0 0 0 3px rgba(108, 43, 217, 0.12) !important;
+}
+
+[data-theme="light"] .search-wrap input,
+[data-theme="light"] .chat-mod-search input {
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    caret-color: #6C2BD9 !important;
+}
+
+[data-theme="light"] .search-wrap input::placeholder,
+[data-theme="light"] .chat-mod-search input::placeholder {
+    color: #7a6f91 !important;
+    -webkit-text-fill-color: #7a6f91 !important;
+}
+
+/* ============================================================
+   9. Icônes search
+   ============================================================ */
+.search-wrap > i,
+.chat-mod-search > i {
+    color: rgba(139, 92, 246, 0.6) !important;
+    -webkit-text-fill-color: rgba(139, 92, 246, 0.6) !important;
+    font-size: 17px !important;
+    flex-shrink: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none !important;
+}
+
+.search-wrap:focus-within > i,
+.chat-mod-search:focus-within > i {
+    color: #8b5cf6 !important;
+    -webkit-text-fill-color: #8b5cf6 !important;
+}
+
+/* ============================================================
+   🔥🔥🔥 FIX V12 — Retour à l'absolute MAIS propre
+   ⚠️ SUPPRIME TOUS les blocs FIX V1 à V11 avant
+   ⚠️ Colle UNIQUEMENT ceci à la fin
+   ============================================================ */
+
+/* ============================================================
+   1. LA BULLE — inline-block, taille du contenu, padding normal
+   ============================================================ */
+.chat-message.mine .chat-message-content,
+.chat-message:not(.mine) .chat-message-content,
+.chat-message-content {
+    display: inline-block !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: min(640px, calc(100vw - 200px)) !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    padding: 8px 12px !important;
+    padding-bottom: 22px !important;       /* 🔥 espace pour le meta en absolute */
+    margin: 0 !important;
+
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    overflow-wrap: anywhere !important;
+    text-align: left !important;
+
+    vertical-align: top !important;
+    overflow: visible !important;
+}
+
+/* Si pas de meta, pas besoin d'espace en bas */
+.chat-message.mine .chat-message-content:not(:has(.wa-meta)) {
+    padding-bottom: 8px !important;
+}
+
+/* Image seule */
+.chat-message.mine .chat-message-content:has(img),
+.chat-message.mine.media-only .chat-message-content {
+    padding: 3px !important;
+}
+
+/* Tuer les whitespace text nodes */
+.chat-message-content { font-size: 0 !important; }
+
+.chat-message-content > *,
+.chat-message-content p,
+.chat-message-content strong,
+.chat-message-content em,
+.chat-message-content code,
+.chat-message-content a,
+.chat-message-content span:not(.wa-meta):not(.wa-tick) {
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+}
+
+.chat-message-content p,
+.chat-message-content p:only-child {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.chat-message-content p + p {
+    display: block !important;
+    margin-top: 2px !important;
+}
+
+/* ============================================================
+   2. META — absolute, bas-droite de la bulle, TAILLE RÉDUITE
+   ============================================================ */
+.chat-message.mine .chat-message-content .wa-meta,
+.chat-message.mine .chat-message-content > .wa-meta,
+.chat-message-content > .wa-meta,
+.chat-message-content .wa-meta,
+span.wa-meta {
+    position: absolute !important;
+    bottom: 5px !important;
+    right: 8px !important;
+    top: auto !important;
+    left: auto !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    font-size: 9.5px !important;           /* 🔥 plus petit */
+    line-height: 1 !important;
+    white-space: nowrap !important;
+
+    color: rgba(17, 27, 33, 0.5) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    pointer-events: none !important;
+    float: none !important;
+    flex: none !important;
+    z-index: 5 !important;
+}
+
+/* Ticks */
+.wa-meta .wa-tick,
+span.wa-tick,
+.chat-message.mine .chat-message-content .wa-meta .wa-tick {
+    font-size: 11px !important;
+    line-height: 1 !important;
+    letter-spacing: -1px !important;
+    color: rgba(17, 27, 33, 0.5) !important;
+    margin: 0 !important;
+    margin-left: 1px !important;
+}
+
+.wa-meta .wa-tick.read,
+span.wa-tick.read {
+    color: #53bdeb !important;
+}
+
+/* ============================================================
+   3. BODY
+   ============================================================ */
+.chat-message.mine .chat-message-body,
+.chat-message:not(.mine) .chat-message-body,
+.chat-message-body {
+    display: block !important;
+    width: auto !important;
+    max-width: min(640px, calc(100vw - 200px)) !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+.chat-message.mine .chat-message-body {
+    text-align: right !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+
+/* ============================================================
+   4. MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    .chat-message.mine .chat-message-content,
+    .chat-message-content {
+        padding: 7px 10px !important;
+        padding-bottom: 20px !important;
+        font-size: 13px !important;
+    }
+    .chat-message.mine .chat-message-content:not(:has(.wa-meta)) {
+        padding-bottom: 7px !important;
+    }
+    .wa-meta {
+        bottom: 4px !important;
+        right: 7px !important;
+        font-size: 9px !important;
+    }
+    .wa-tick {
+        font-size: 10px !important;
+    }
+}

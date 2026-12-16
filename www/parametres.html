@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Paramètres de l'ERP">
+    <title>✦ Paramètres — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="parametres">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Paramètres</div>
+                        <div class="page-sub" id="pageSub">Configuration de l'ERP</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dd-avatar" id="ddAvatar">R</div>
+                            <div class="dd-info">
+                                <div class="dd-name" id="ddName">Utilisateur</div>
+                                <div class="dd-role" id="ddRole">Administrateur</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Mon compte</div>
+                            <a href="./profil.html" class="dropdown-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="item-label">Mon Profil<span class="item-desc">Informations personnelles</span></span>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item danger" onclick="logoutUser()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="item-label">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+
+                <!-- HERO -->
+                <div class="dash-hero">
+                    <div class="dash-hero-left">
+                        <div class="dash-hero-greeting">⚙️ Configuration</div>
+                        <div class="dash-hero-title">Paramètres de l'ERP</div>
+                        <div class="dash-hero-sub">Personnalisez Rasoa Events selon vos besoins</div>
+                    </div>
+                    <div class="dash-hero-actions">
+                        <button class="hero-btn" onclick="resetAllSettings()">
+                            <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+                        </button>
+                        <button class="hero-btn primary" onclick="saveAllSettings()">
+                            <i class="bi bi-check-lg"></i> Tout sauvegarder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GRILLE DE SECTIONS -->
+                <div class="params-sections">
+
+                    <div class="param-card" onclick="openSection('identite')">
+                        <div class="pc-icon identite"><i class="bi bi-building"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Identité de l'entreprise</div>
+                            <div class="pc-desc">Nom, logo, slogan, coordonnées, mentions légales</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('apparence')">
+                        <div class="pc-icon apparence"><i class="bi bi-palette-fill"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Apparence</div>
+                            <div class="pc-desc">Thème, couleurs, animations, densité d'affichage</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('langue')">
+                        <div class="pc-icon langue"><i class="bi bi-globe2"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Langue & Région</div>
+                            <div class="pc-desc">Langue, devise, format de date, fuseau horaire</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('finance')">
+                        <div class="pc-icon finance"><i class="bi bi-cash-stack"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Finance</div>
+                            <div class="pc-desc">TVA, arrondis, format des montants, conditions paiement</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('documents')">
+                        <div class="pc-icon documents"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Documents PDF</div>
+                            <div class="pc-desc">En-tête, pied de page, signatures, QR code</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('notifications')">
+                        <div class="pc-icon notifications"><i class="bi bi-bell-fill"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Notifications</div>
+                            <div class="pc-desc">Push, sons, rappels, notifications par événement</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('alertes')">
+                        <div class="pc-icon alertes"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Alertes métier</div>
+                            <div class="pc-desc">Échéances, stock bas, tâches en retard, relances</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('comportement')">
+                        <div class="pc-icon comportement"><i class="bi bi-sliders2"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Comportement</div>
+                            <div class="pc-desc">Drag&drop, raccourcis, sauvegarde auto, page d'accueil</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('securite')">
+                        <div class="pc-icon securite"><i class="bi bi-shield-lock-fill"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Sécurité</div>
+                            <div class="pc-desc">2FA, journal des actions, exports, sessions</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                    <div class="param-card" onclick="openSection('donnees')">
+                        <div class="pc-icon donnees"><i class="bi bi-database-fill"></i></div>
+                        <div class="pc-info">
+                            <div class="pc-title">Données</div>
+                            <div class="pc-desc">Sauvegardes, import/export, réinitialisation</div>
+                        </div>
+                        <div class="pc-arrow"><i class="bi bi-chevron-right"></i></div>
+                    </div>
+
+                </div>
+
+                <!-- INFO VERSION -->
+                <div class="params-footer">
+                    <div class="pf-version">
+                        <i class="bi bi-info-circle"></i>
+                        <span>Rasoa Events ERP · Version 2.0 · 2026</span>
+                    </div>
+                    <div class="pf-links">
+                        <a href="#" onclick="showChangelog(event)">Nouveautés</a>
+                        <a href="#" onclick="showHelp(event)">Aide</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SECTION -->
+    <div class="modal-ultra" id="sectionModal">
+        <div class="modal-content" style="display:flex;flex-direction:column;max-height:92vh;">
+            <div class="modal-header-custom">
+                <div class="mhc-left">
+                    <div class="mhc-icon" id="sectionIconWrap">
+                        <i class="bi bi-gear-fill" id="sectionIcon"></i>
+                    </div>
+                    <div class="mhc-titles">
+                        <div class="mhc-title" id="sectionTitle">Paramètres</div>
+                        <div class="mhc-sub" id="sectionSub">Modifiez les paramètres ci-dessous</div>
+                    </div>
+                </div>
+                <button class="mhc-close" onclick="cancelSectionSettings()" title="Fermer">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div id="sectionBody" class="modal-body-custom"></div>
+
+            <div class="modal-footer-custom" id="sectionModalFooter">
+                <button type="button" class="btn-ghost mfc-cancel" onclick="cancelSectionSettings()">
+                    <i class="bi bi-arrow-counterclockwise"></i> Annuler
+                </button>
+                <button type="button" class="btn-esm mfc-save" id="btnSaveSection" onclick="saveSectionSettings()">
+                    <i class="bi bi-check-lg"></i> Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <!-- SCRIPTS -->
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/page-parametres.js"></script>
+</body>
+</html>

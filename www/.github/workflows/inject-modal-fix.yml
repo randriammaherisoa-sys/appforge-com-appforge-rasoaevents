@@ -1,0 +1,65 @@
+name: Inject modal-fix.css
+
+on:
+  # Déclenchement manuel depuis l'onglet "Actions"
+  workflow_dispatch:
+
+  # Ou automatique sur push des HTML ou du script
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'tools/inject-modal-fix.py'
+      - '**/*.html'
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write      # nécessaire pour commit+push
+
+    steps:
+      - name: 📥 Checkout du repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🐍 Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 🔧 Lancer l'injection
+        run: python3 tools/inject-modal-fix.py
+
+      - name: 🔍 Vérifier les changements
+        id: git-check
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "Aucun changement"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "Changements détectés :"
+            git diff --stat
+          fi
+
+      - name: 💾 Commit et push
+        if: steps.git-check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "*.html"
+          git commit -m "chore: auto-inject modal-fix.css [skip ci]"
+          git push
+
+      - name: ✅ Résumé
+        run: |
+          echo "### ✅ Workflow terminé" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.git-check.outputs.changed }}" == "true" ]; then
+            echo "📝 Des fichiers ont été modifiés et commités." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "👍 Aucun changement nécessaire." >> $GITHUB_STEP_SUMMARY
+          fi

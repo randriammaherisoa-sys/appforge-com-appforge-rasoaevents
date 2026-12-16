@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events - Espace client">
+    <title>Espace client - Rasoa Events</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="client-acces" style="background:var(--bg-deep);">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events - Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="fourn-error hidden" id="errorScreen">
+        <div class="fe-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+        <div class="fe-title">Acces invalide</div>
+        <div class="fe-message" id="errorMessage">Ce lien d'acces est introuvable ou expire.</div>
+        <div class="fe-hint">Contactez Rasoa Events pour obtenir un nouveau lien.</div>
+    </div>
+
+    <div class="fourn-app hidden" id="clientApp">
+
+        <header class="fourn-header">
+            <div class="fh-brand">
+                <img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto">
+                <div>
+                    <div class="fh-company">RASOA EVENTS</div>
+                    <div class="fh-sub">Espace client</div>
+                </div>
+            </div>
+            <div class="fh-user">
+                <div class="fh-user-icon" id="fhUserIcon">👤</div>
+                <div class="fh-user-info">
+                    <div class="fh-user-name" id="fhUserName">Client</div>
+                    <div class="fh-user-type" id="fhUserType">-</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="fourn-content" id="fournContent">
+
+            <div class="fourn-hero">
+                <div class="fournh-greeting" id="fournhGreeting">Bonjour</div>
+                <div class="fournh-title" id="fournhTitle">Bienvenue</div>
+                <div class="fournh-sub" id="fournhSub">Vos commandes et documents</div>
+            </div>
+
+            <div class="fourn-stats">
+                <div class="fourn-stat">
+                    <div class="fs-num" id="fsTotal">0</div>
+                    <div class="fs-lbl">Commandes</div>
+                </div>
+                <div class="fourn-stat">
+                    <div class="fs-num" id="fsDevis" style="color:var(--gold);">0</div>
+                    <div class="fs-lbl">Devis</div>
+                </div>
+                <div class="fourn-stat">
+                    <div class="fs-num" id="fsFactures" style="color:var(--success);">0</div>
+                    <div class="fs-lbl">Factures</div>
+                </div>
+                <div class="fourn-stat">
+                    <div class="fs-num" id="fsReste" style="color:var(--danger);">0 Ar</div>
+                    <div class="fs-lbl">Reste a payer</div>
+                </div>
+            </div>
+
+            <div class="client-tabs">
+                <button class="client-tab active" data-tab="commandes" onclick="switchClientTab('commandes')">
+                    <i class="bi bi-folder-fill"></i> Commandes
+                </button>
+                <button class="client-tab" data-tab="devis" onclick="switchClientTab('devis')">
+                    <i class="bi bi-file-earmark-text-fill"></i> Devis
+                </button>
+                <button class="client-tab" data-tab="factures" onclick="switchClientTab('factures')">
+                    <i class="bi bi-receipt"></i> Factures
+                </button>
+            </div>
+
+            <div class="client-tab-content active" id="tab-commandes">
+                <div class="fourn-missions" id="clientCommandes">
+                    <div class="empty-premium">
+                        <div class="empty-icn"><i class="bi bi-inbox"></i></div>
+                        <div class="empty-title">Aucune commande</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="client-tab-content" id="tab-devis">
+                <div class="fourn-missions" id="clientDevis"></div>
+            </div>
+
+            <div class="client-tab-content" id="tab-factures">
+                <div class="fourn-missions" id="clientFactures"></div>
+            </div>
+
+        </div>
+
+        <footer class="fourn-footer">
+            <div class="ff-brand">
+                <img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto">
+                <div>
+                    <div class="ff-name">RASOA EVENTS</div>
+                    <div class="ff-contact">+261 34 70 636 04 - zrandrianantoandro427@gmail.com</div>
+                </div>
+            </div>
+            <div class="ff-note">
+                © 2026 - Espace client securise
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="modal-ultra" id="clientDetailModal">
+        <div class="modal-content">
+            <div class="modal-title">
+                <i class="bi bi-info-circle text-cosmic"></i>
+                <span>Detail</span>
+            </div>
+            <div id="clientDetailBody"></div>
+            <div class="detail-actions" id="clientDetailActions"></div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/page-client-acces.js"></script>
+</body>
+</html>

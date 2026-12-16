@@ -1,0 +1,468 @@
+/* ============================================================
+   RASOA EVENTS — UX INNOVATIONS (styles)
+   Fichier : css/ux-innovations.css
+   Version : 1.0
+   ============================================================ */
+
+/* ============================================================
+   1. MODE FOCUS
+   ============================================================ */
+body.focus-mode .sidebar {
+  transform: translateX(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+body.focus-mode .topbar {
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+body.focus-mode .main {
+  margin-left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.focus-mode .content {
+  padding-top: 20px !important;
+}
+
+body.focus-mode .sidebar-overlay {
+  display: none !important;
+}
+
+/* ============================================================
+   2. BOTTOM SHEET (mobile)
+   ============================================================ */
+@media (max-width: 640px) {
+  .modal-ultra .modal-content.bottom-sheet {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    max-height: 90vh !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 24px 24px 0 0 !important;
+    background: var(--bg-elevated, #1a1a28) !important;
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6) !important;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    z-index: 10 !important;
+  }
+
+  .modal-ultra .modal-content.bottom-sheet.open {
+    transform: translateY(0);
+  }
+
+  .bottom-sheet__handle {
+    width: 44px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    margin: 10px auto 6px;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .bottom-sheet__handle:active {
+    cursor: grabbing;
+  }
+
+  .modal-ultra .modal-content.bottom-sheet .modal-title,
+  .modal-ultra .modal-content.bottom-sheet form {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .modal-ultra .modal-content.bottom-sheet form {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px !important;
+  }
+
+  .bottom-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 8;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .bottom-sheet-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Sur desktop, cacher les bottom sheets */
+@media (min-width: 641px) {
+  .bottom-sheet,
+  .bottom-sheet-backdrop {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   3. PULL TO REFRESH (mobile)
+   ============================================================ */
+.pull-to-refresh {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translate(-50%, -80px);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--c-primary, #8b5cf6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 9997;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 10px 30px -6px rgba(139, 92, 246, 0.6);
+  pointer-events: none;
+}
+
+.pull-to-refresh.visible {
+  transform: translate(-50%, 20px);
+}
+
+.pull-to-refresh.refreshing i {
+  animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (min-width: 641px) {
+  .pull-to-refresh {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   4. FAB ADAPTATIF (mobile)
+   ============================================================ */
+@media (max-width: 640px) {
+  .fab-menu {
+    position: fixed;
+    bottom: 88px;
+    right: 20px;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+
+  .fab-menu__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--bg-elevated, #1a1a28);
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+    border-radius: 999px;
+    color: var(--text-primary, #fff);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    min-height: 44px;
+  }
+
+  .fab-menu__item i {
+    font-size: 16px;
+    color: var(--c-primary, #8b5cf6);
+  }
+
+  .fab-menu.open .fab-menu__item {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .fab-menu.open .fab-menu__item:nth-child(1) { transition-delay: 60ms; }
+  .fab-menu.open .fab-menu__item:nth-child(2) { transition-delay: 120ms; }
+  .fab-menu.open .fab-menu__item:nth-child(3) { transition-delay: 180ms; }
+
+  .fab-main {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    color: #fff;
+    font-size: 22px;
+    box-shadow: 0 12px 32px -6px rgba(139, 92, 246, 0.7);
+    border: none;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding: 0;
+  }
+
+  .fab-main i {
+    transition: transform 0.3s ease;
+  }
+
+  .fab-main.open {
+    transform: rotate(45deg);
+  }
+
+  .fab-main:active {
+    transform: scale(0.92);
+  }
+}
+
+/* Sur desktop, cacher le FAB */
+@media (min-width: 641px) {
+  .fab-main,
+  .fab-menu {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   5. ASSISTANT CONTEXTUEL (desktop)
+   ============================================================ */
+.contextual-assistant {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  color: #fff;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 9998;
+  box-shadow: 0 10px 30px -8px rgba(139, 92, 246, 0.6);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.contextual-assistant:hover {
+  transform: scale(1.1) rotate(-8deg);
+  box-shadow: 0 16px 40px -8px rgba(139, 92, 246, 0.8);
+}
+
+.assistant-popup {
+  position: fixed;
+  bottom: 80px;
+  left: 20px;
+  width: min(340px, calc(100vw - 40px));
+  background: var(--bg-elevated, #1a1a28);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  animation: fadeInScale 0.3s ease;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.assistant-popup__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.08), transparent);
+}
+
+.assistant-popup__header h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary, #fff);
+}
+
+.assistant-popup__close {
+  background: none;
+  border: none;
+  color: var(--text-muted, #a0a0b8);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.assistant-popup__close:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+.assistant-popup__body {
+  padding: 16px 18px;
+  font-size: 12px;
+  color: var(--text-primary, #fff);
+  line-height: 1.6;
+}
+
+.assistant-popup__body p {
+  margin: 0;
+}
+
+.assistant-popup__tips {
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(139, 92, 246, 0.06);
+  border-left: 3px solid var(--c-primary, #8b5cf6);
+  border-radius: 6px;
+}
+
+.assistant-popup__tips strong {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c-primary, #8b5cf6);
+}
+
+.assistant-popup__tips ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 11px;
+  color: var(--text-muted, #a0a0b8);
+}
+
+.assistant-popup__tips li {
+  margin-bottom: 4px;
+}
+
+/* Sur mobile, cacher l'assistant */
+@media (max-width: 640px) {
+  .contextual-assistant,
+  .assistant-popup {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   6. TIMELINE
+   ============================================================ */
+.timeline-item {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 70px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--c-primary, #8b5cf6), transparent);
+}
+
+.timeline-time {
+  min-width: 55px;
+  text-align: right;
+  font-family: var(--font-number, 'Anton', sans-serif);
+  font-size: 14px;
+  color: var(--text-muted, #a0a0b8);
+  padding-top: 6px;
+}
+
+.timeline-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--dot-color, var(--c-primary, #8b5cf6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 12px -4px var(--dot-color, var(--c-primary, #8b5cf6));
+}
+
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.timeline-title {
+  font-weight: 700;
+  color: var(--text-primary, #fff);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.timeline-meta {
+  font-size: 11px;
+  color: var(--text-muted, #a0a0b8);
+}
+
+@media (max-width: 640px) {
+  .timeline-item::before {
+    left: 50px;
+  }
+}
+
+/* ============================================================
+   7. THÈME CLAIR
+   ============================================================ */
+[data-theme="light"] .bottom-sheet {
+  background: #ffffff !important;
+}
+
+[data-theme="light"] .bottom-sheet__handle {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .fab-menu__item,
+[data-theme="light"] .assistant-popup {
+  background: #ffffff;
+  color: #1a1030;
+}
+
+[data-theme="light"] .assistant-popup__header h4,
+[data-theme="light"] .assistant-popup__body {
+  color: #1a1030;
+}

@@ -1,0 +1,1477 @@
+/* ============================================================
+   RASOA EVENTS — Uniformisation GLOBALE V3.2
+   Fichier : css/app-uniform.css
+   ⚠️ Charger EN DERNIER dans le <head>, après theme-fix.css
+   V3.2 : FIX bugs boutons géants + labels tronqués (mobile)
+   ============================================================ */
+
+/* ============================================================
+   PARTIE 0 — VARIABLES
+   ============================================================ */
+:root {
+    --uniform-label-light:    #5b21b6;
+    --uniform-text-light:     #1a1030;
+    --uniform-muted-light:    #6b7280;
+    --uniform-faint-light:    #9ca3af;
+    --uniform-section-light:  #7c3aed;
+    --uniform-border-light:   rgba(0, 0, 0, 0.1);
+    --uniform-bg-light:       #ffffff;
+    --uniform-surface-light:  #f9fafb;
+
+    --uniform-label-dark:     #c4b5fd;
+    --uniform-text-dark:      #ffffff;
+    --uniform-muted-dark:     #a0a0b8;
+    --uniform-faint-dark:     rgba(255, 255, 255, 0.4);
+    --uniform-section-dark:   #c4b5fd;
+    --uniform-border-dark:    rgba(255, 255, 255, 0.08);
+    --uniform-bg-dark:        #1a1a28;
+    --uniform-surface-dark:   rgba(0, 0, 0, 0.25);
+}
+
+body.modal-open {
+    overflow: hidden !important;
+}
+
+/* ============================================================
+   PARTIE 1 — MODALES : Structure
+   ============================================================ */
+.modal-ultra {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px !important;
+    background: rgba(0, 0, 0, 0.72) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    overflow: hidden !important;
+}
+
+.modal-ultra.active,
+.modal-ultra.open {
+    display: flex !important;
+}
+
+.modal-ultra > .modal-content {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 680px !important;
+    max-height: 90vh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    box-shadow:
+        0 40px 100px -20px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset !important;
+    animation: appUniformIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="light"] .modal-ultra > .modal-content {
+    background: var(--uniform-bg-light) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra > .modal-content {
+    background: var(--uniform-bg-dark) !important;
+}
+
+@keyframes appUniformIn {
+    from { opacity: 0; transform: scale(0.94) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ============================================================
+   PARTIE 2 — MODALES : Header
+   ============================================================ */
+.modal-ultra > .modal-content > .modal-title,
+.modal-ultra > .modal-content > .modal-header-custom {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 20px 24px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    font-family: 'Anton', 'Montserrat', sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.02em !important;
+    z-index: 10 !important;
+}
+
+[data-theme="light"] .modal-ultra > .modal-content > .modal-title,
+[data-theme="light"] .modal-ultra > .modal-content > .modal-header-custom {
+    background: var(--uniform-bg-light) !important;
+    color: var(--uniform-text-light) !important;
+    border-bottom: 1px solid var(--uniform-border-light) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra > .modal-content > .modal-title,
+body:not([data-theme="light"]) .modal-ultra > .modal-content > .modal-header-custom {
+    background: var(--uniform-bg-dark) !important;
+    color: var(--uniform-text-dark) !important;
+    border-bottom: 1px solid var(--uniform-border-dark) !important;
+}
+
+.modal-ultra > .modal-content > .modal-title > i {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    font-size: 18px !important;
+    box-shadow: 0 8px 22px -6px rgba(139, 92, 246, 0.6) !important;
+    flex-shrink: 0 !important;
+}
+
+.modal-ultra > .modal-content > .modal-title::after {
+    display: none !important;
+}
+
+/* ============================================================
+   PARTIE 3 — MODALES : Body
+   ============================================================ */
+.modal-ultra > .modal-content > form,
+.modal-ultra > .modal-content > .modal-body-custom,
+.modal-ultra > .modal-content > [id$="Body"],
+.modal-ultra > .modal-content > #sectionBody {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+    padding: 22px 24px !important;
+    margin: 0 !important;
+}
+
+/* ============================================================
+   PARTIE 4 — MODALES : Footer
+   ============================================================ */
+.modal-ultra > .modal-content > form > .form-actions,
+.modal-ultra > .modal-content > .form-actions,
+.modal-ultra > .modal-content > .modal-footer-custom,
+.modal-ultra > .modal-content > .detail-actions {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 16px 24px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    z-index: 10 !important;
+}
+
+[data-theme="light"] .modal-ultra > .modal-content > form > .form-actions,
+[data-theme="light"] .modal-ultra > .modal-content > .form-actions,
+[data-theme="light"] .modal-ultra > .modal-content > .modal-footer-custom,
+[data-theme="light"] .modal-ultra > .modal-content > .detail-actions {
+    background: var(--uniform-bg-light) !important;
+    border-top: 1px solid var(--uniform-border-light) !important;
+    box-shadow: 0 -6px 20px -10px rgba(0, 0, 0, 0.08) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra > .modal-content > form > .form-actions,
+body:not([data-theme="light"]) .modal-ultra > .modal-content > .form-actions,
+body:not([data-theme="light"]) .modal-ultra > .modal-content > .modal-footer-custom,
+body:not([data-theme="light"]) .modal-ultra > .modal-content > .detail-actions {
+    background: var(--uniform-bg-dark) !important;
+    border-top: 1px solid var(--uniform-border-dark) !important;
+    box-shadow: 0 -6px 20px -10px rgba(0, 0, 0, 0.4) !important;
+}
+
+.modal-ultra > .modal-content > .detail-actions {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+}
+
+/* ============================================================
+   PARTIE 5 — FIX UNIVERSEL : Contraste de TOUS les boutons
+   ============================================================ */
+.modal-ultra button,
+.modal-ultra .btn-esm,
+.modal-ultra .btn-ghost,
+.modal-ultra .btn-pdf,
+.modal-ultra .btn-print-pdf,
+.modal-ultra .btn-card-details,
+.modal-ultra .btn-detail {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+[data-theme="light"] .modal-ultra button,
+[data-theme="light"] .modal-ultra button *,
+[data-theme="light"] .modal-ultra .btn-ghost,
+[data-theme="light"] .modal-ultra .btn-ghost *,
+[data-theme="light"] .modal-ultra .btn-card-details,
+[data-theme="light"] .modal-ultra .btn-card-details *,
+[data-theme="light"] .modal-ultra .btn-detail,
+[data-theme="light"] .modal-ultra .btn-detail * {
+    color: var(--uniform-text-light) !important;
+    -webkit-text-fill-color: var(--uniform-text-light) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra button,
+body:not([data-theme="light"]) .modal-ultra button *,
+body:not([data-theme="light"]) .modal-ultra .btn-ghost,
+body:not([data-theme="light"]) .modal-ultra .btn-ghost * {
+    color: var(--uniform-text-dark) !important;
+    -webkit-text-fill-color: var(--uniform-text-dark) !important;
+}
+
+.modal-ultra .btn-esm,
+.modal-ultra .btn-esm *,
+.modal-ultra button[type="submit"],
+.modal-ultra button[type="submit"] *,
+.modal-ultra .btn-pdf,
+.modal-ultra .btn-pdf *,
+.modal-ultra .btn-print-pdf,
+.modal-ultra .btn-print-pdf *,
+.modal-ultra .confirm-modal .btn-confirm,
+.modal-ultra .confirm-modal .btn-confirm * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.modal-ultra button[onclick*="delete" i],
+.modal-ultra button[onclick*="delete" i] *,
+.modal-ultra button[onclick*="supprimer" i],
+.modal-ultra button[onclick*="supprimer" i] *,
+.modal-ultra .btn-ghost.danger,
+.modal-ultra .btn-ghost.danger * {
+    color: #dc2626 !important;
+    -webkit-text-fill-color: #dc2626 !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra button[onclick*="delete" i],
+body:not([data-theme="light"]) .modal-ultra button[onclick*="delete" i] *,
+body:not([data-theme="light"]) .modal-ultra .btn-ghost.danger,
+body:not([data-theme="light"]) .modal-ultra .btn-ghost.danger * {
+    color: #fca5a5 !important;
+    -webkit-text-fill-color: #fca5a5 !important;
+}
+
+.modal-ultra button[onclick*="edit" i],
+.modal-ultra button[onclick*="edit" i] *,
+.modal-ultra button[onclick*="modifier" i],
+.modal-ultra button[onclick*="modifier" i] * {
+    color: #0284c7 !important;
+    -webkit-text-fill-color: #0284c7 !important;
+    background: rgba(14, 165, 233, 0.08) !important;
+    border-color: rgba(14, 165, 233, 0.3) !important;
+}
+
+.modal-ultra button[onclick*="print" i],
+.modal-ultra button[onclick*="pdf" i] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    border-color: transparent !important;
+}
+
+.modal-ultra button[onclick*="print" i] *,
+.modal-ultra button[onclick*="pdf" i] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.modal-ultra button[onclick*="close" i],
+.modal-ultra button[onclick*="close" i] *,
+.modal-ultra button[onclick*="retour" i],
+.modal-ultra button[onclick*="retour" i] * {
+    color: var(--uniform-muted-light) !important;
+    -webkit-text-fill-color: var(--uniform-muted-light) !important;
+    background: rgba(0, 0, 0, 0.04) !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra button[onclick*="close" i],
+body:not([data-theme="light"]) .modal-ultra button[onclick*="close" i] *,
+body:not([data-theme="light"]) .modal-ultra button[onclick*="retour" i],
+body:not([data-theme="light"]) .modal-ultra button[onclick*="retour" i] * {
+    color: var(--uniform-muted-dark) !important;
+    -webkit-text-fill-color: var(--uniform-muted-dark) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.modal-ultra button[onclick*="acompte" i],
+.modal-ultra button[onclick*="acompte" i] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: linear-gradient(135deg, #d4af37, #f59e0b) !important;
+    border-color: transparent !important;
+}
+
+.modal-ultra button[onclick*="lien" i],
+.modal-ultra button[onclick*="lien" i] *,
+.modal-ultra button[onclick*="link" i],
+.modal-ultra button[onclick*="link" i] * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+    border-color: transparent !important;
+}
+
+/* ============================================================
+   PARTIE 6 — MODALES : Boutons dimensions uniformes
+   ✅ FIX : ajout de flex: 0 0 auto pour éviter l'étirement
+   ============================================================ */
+.modal-ultra > .modal-content > form > .form-actions > .btn-esm,
+.modal-ultra > .modal-content > .form-actions > .btn-esm,
+.modal-ultra > .modal-content > .modal-footer-custom > .btn-esm,
+.modal-ultra > .modal-content > form > .form-actions > .btn-ghost,
+.modal-ultra > .modal-content > .form-actions > .btn-ghost,
+.modal-ultra > .modal-content > .modal-footer-custom > .btn-ghost {
+    flex: 1 1 auto !important;
+    min-height: 48px !important;
+    max-height: 56px !important; /* ✅ FIX : empêche l'étirement vertical */
+    justify-content: center !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+}
+
+.modal-ultra > .modal-content > .detail-actions > * {
+    min-height: 46px !important;
+    max-height: 56px !important; /* ✅ FIX */
+    justify-content: center !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px 16px !important;
+    border: 1.5px solid transparent !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+}
+
+/* ============================================================
+   PARTIE 7 — CONTRASTE : Labels, valeurs
+   ✅ FIX : ajout de min-height sur les labels pour éviter l'écrasement
+   ============================================================ */
+.modal-ultra .form-label,
+.modal-ultra label.form-label {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 8px !important;
+    min-height: 14px !important; /* ✅ FIX : réserve l'espace pour le label */
+    line-height: 1.2 !important; /* ✅ FIX */
+    flex-shrink: 0 !important;   /* ✅ FIX : ne se compresse pas */
+}
+
+[data-theme="light"] .modal-ultra .form-label {
+    color: var(--uniform-label-light) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra .form-label {
+    color: var(--uniform-label-dark) !important;
+}
+
+.modal-ultra .field-hint {
+    font-size: 11px !important;
+    margin-top: 6px !important;
+    line-height: 1.4 !important;
+}
+
+[data-theme="light"] .modal-ultra .field-hint {
+    color: var(--uniform-muted-light) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra .field-hint {
+    color: var(--uniform-faint-dark) !important;
+}
+
+.modal-ultra .detail-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    padding: 14px 0 !important;
+    flex-wrap: wrap !important;
+}
+
+[data-theme="light"] .modal-ultra .detail-row {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra .detail-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.modal-ultra .detail-row:last-child {
+    border-bottom: none !important;
+}
+
+.modal-ultra .detail-row .label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    flex-shrink: 0 !important;
+}
+
+[data-theme="light"] .modal-ultra .detail-row .label {
+    color: var(--uniform-muted-light) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra .detail-row .label {
+    color: var(--uniform-muted-dark) !important;
+}
+
+.modal-ultra .detail-row .value {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-align: right !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+}
+
+[data-theme="light"] .modal-ultra .detail-row .value {
+    color: var(--uniform-text-light) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra .detail-row .value {
+    color: var(--uniform-text-dark) !important;
+}
+
+.modal-ultra .section-block-title,
+.modal-ultra .recette-section-title,
+.modal-ultra h4 {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 6px !important;
+}
+
+[data-theme="light"] .modal-ultra .section-block-title,
+[data-theme="light"] .modal-ultra .recette-section-title,
+[data-theme="light"] .modal-ultra h4 {
+    color: var(--uniform-section-light) !important;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.15) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra .section-block-title,
+body:not([data-theme="light"]) .modal-ultra .recette-section-title,
+body:not([data-theme="light"]) .modal-ultra h4 {
+    color: var(--uniform-section-dark) !important;
+    border-bottom: 1px solid rgba(196, 181, 253, 0.15) !important;
+}
+
+/* ============================================================
+   PARTIE 8 — CONTRASTE : Inputs
+   ✅ FIX : flex-shrink 0 pour empêcher la compression
+   ============================================================ */
+.modal-ultra .form-control,
+.modal-ultra input,
+.modal-ultra select,
+.modal-ultra textarea {
+    width: 100% !important;
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    font-size: 14px !important;
+    min-height: 48px !important;
+    transition: all 0.25s ease !important;
+    font-family: inherit !important;
+    flex-shrink: 0 !important; /* ✅ FIX : évite la compression verticale */
+}
+
+[data-theme="light"] .modal-ultra .form-control,
+[data-theme="light"] .modal-ultra input,
+[data-theme="light"] .modal-ultra select,
+[data-theme="light"] .modal-ultra textarea {
+    background: var(--uniform-bg-light) !important;
+    color: var(--uniform-text-light) !important;
+    border: 1.5px solid var(--uniform-border-light) !important;
+}
+
+[data-theme="light"] .modal-ultra .form-control::placeholder,
+[data-theme="light"] .modal-ultra input::placeholder,
+[data-theme="light"] .modal-ultra textarea::placeholder {
+    color: var(--uniform-faint-light) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra .form-control,
+body:not([data-theme="light"]) .modal-ultra input,
+body:not([data-theme="light"]) .modal-ultra select,
+body:not([data-theme="light"]) .modal-ultra textarea {
+    background: var(--uniform-surface-dark) !important;
+    color: var(--uniform-text-dark) !important;
+    border: 1.5px solid var(--uniform-border-dark) !important;
+}
+
+body:not([data-theme="light"]) .modal-ultra input::placeholder,
+body:not([data-theme="light"]) .modal-ultra textarea::placeholder {
+    color: var(--uniform-faint-dark) !important;
+}
+
+.modal-ultra .form-control:focus,
+.modal-ultra input:focus,
+.modal-ultra select:focus,
+.modal-ultra textarea:focus {
+    outline: none !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15) !important;
+}
+
+.modal-ultra textarea {
+    min-height: 90px !important;
+    resize: vertical !important;
+}
+
+/* ✅ FIX : Form-row avec gap augmenté pour éviter chevauchement */
+.modal-ultra .form-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 18px !important; /* ← passé de 16 à 18px */
+}
+
+/* ✅ FIX : Form-group en flex column pour espacement propre */
+.modal-ultra .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin: 0 0 4px 0 !important;
+}
+
+/* ============================================================
+   PARTIE 9 — FIX CRITIQUE : SIDEBAR
+   ============================================================ */
+[data-theme="light"] .sidebar-hub-btn,
+[data-theme="light"] .sidebar-hub-btn *,
+[data-theme="light"] .sidebar-hub-label,
+[data-theme="light"] .sidebar-hub-label strong,
+[data-theme="light"] .sidebar-hub-label small {
+    color: #1a1030 !important;
+    -webkit-text-fill-color: #1a1030 !important;
+}
+
+[data-theme="light"] .sidebar-hub-btn {
+    background: linear-gradient(135deg,
+        rgba(139, 92, 246, 0.30) 0%,
+        rgba(6, 182, 212, 0.22) 50%,
+        rgba(236, 72, 153, 0.25) 100%) !important;
+    border-color: rgba(124, 58, 237, 0.45) !important;
+}
+
+body:not([data-theme="light"]) .sidebar-hub-label strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body:not([data-theme="light"]) .sidebar-hub-label small {
+    color: rgba(255, 255, 255, 0.7) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+[data-theme="light"] .sidebar-hub-label strong {
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+}
+
+body:not([data-theme="light"]) .sidebar-hub-label strong {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="light"] .sidebar-modules-btn,
+[data-theme="light"] .sidebar-modules-btn *,
+[data-theme="light"] .sidebar-modules-label,
+[data-theme="light"] .sidebar-modules-label strong {
+    color: #1a1030 !important;
+    -webkit-text-fill-color: #1a1030 !important;
+}
+
+[data-theme="light"] .sidebar-modules-btn {
+    background: linear-gradient(135deg,
+        rgba(6, 182, 212, 0.28) 0%,
+        rgba(139, 92, 246, 0.22) 50%,
+        rgba(236, 72, 153, 0.24) 100%) !important;
+    border-color: rgba(6, 182, 212, 0.5) !important;
+}
+
+body:not([data-theme="light"]) .sidebar-modules-label strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+[data-theme="light"] .sidebar-modules-label strong {
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6) !important;
+}
+
+body:not([data-theme="light"]) .sidebar-modules-label strong {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="light"] .sidebar-modules-chevron {
+    color: #4c1d95 !important;
+}
+
+body:not([data-theme="light"]) .sidebar-modules-chevron {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ============================================================
+   PARTIE 10 — BEAUTIFICATION : Planning Hero
+   ============================================================ */
+.planning-hero {
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 24px !important;
+    padding: 28px 26px !important;
+    background:
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 85% 100%, rgba(236, 72, 153, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.15) 0%, transparent 70%),
+        linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%) !important;
+    border: 1px solid rgba(196, 181, 253, 0.35) !important;
+    box-shadow:
+        0 24px 60px -16px rgba(139, 92, 246, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+        0 0 80px -30px rgba(6, 182, 212, 0.4) !important;
+    margin-bottom: 20px !important;
+    isolation: isolate !important;
+    animation: planningHeroIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes planningHeroIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.planning-hero::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0; left: 0; right: 0 !important;
+    height: 3px !important;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        #06b6d4 20%,
+        #8b5cf6 50%,
+        #ec4899 80%,
+        transparent 100%) !important;
+    background-size: 200% 100% !important;
+    animation: planningHeroGlow 5s linear infinite !important;
+    z-index: 5 !important;
+    pointer-events: none !important;
+}
+
+@keyframes planningHeroGlow {
+    0%   { background-position: -100% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.planning-hero::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 70% 20%, rgba(196,181,253,0.8), transparent),
+        radial-gradient(1px 1px at 40% 80%, rgba(103,232,249,0.6), transparent),
+        radial-gradient(2px 2px at 85% 60%, rgba(244,114,182,0.7), transparent),
+        radial-gradient(1px 1px at 10% 70%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 60% 90%, rgba(196,181,253,0.6), transparent) !important;
+    background-size: 100% 100% !important;
+    animation: planningHeroTwinkle 6s ease-in-out infinite !important;
+    opacity: 0.8 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+@keyframes planningHeroTwinkle {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50%      { opacity: 0.9; transform: scale(1.03); }
+}
+
+.planning-hero > * {
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.planning-hero .ph-greeting {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.25em !important;
+    text-transform: uppercase !important;
+    color: #c4b5fd !important;
+    -webkit-text-fill-color: #c4b5fd !important;
+    margin-bottom: 10px !important;
+    padding: 6px 14px !important;
+    background: rgba(196, 181, 253, 0.12) !important;
+    border: 1px solid rgba(196, 181, 253, 0.3) !important;
+    border-radius: 999px !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    box-shadow: 0 4px 12px -4px rgba(139, 92, 246, 0.4) !important;
+    width: fit-content !important;
+    animation: planningHeroIn 0.7s ease 0.15s both !important;
+}
+
+.planning-hero .ph-title {
+    font-family: 'Anton', 'Montserrat', sans-serif !important;
+    font-size: clamp(24px, 5vw, 36px) !important;
+    font-weight: 400 !important;
+    line-height: 1.1 !important;
+    letter-spacing: 0.01em !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    margin-bottom: 8px !important;
+    background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 60%, #67e8f9 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: 0 4px 20px rgba(139, 92, 246, 0.4) !important;
+    animation: planningHeroIn 0.7s ease 0.25s both !important;
+}
+
+.planning-hero .ph-title span {
+    font-family: 'Anton', sans-serif !important;
+    font-size: 1.15em !important;
+    -webkit-text-fill-color: #fbbf24 !important;
+    color: #fbbf24 !important;
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.5)) !important;
+}
+
+.planning-hero .ph-sub {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.75) !important;
+    line-height: 1.4 !important;
+    margin-bottom: 18px !important;
+    animation: planningHeroIn 0.7s ease 0.35s both !important;
+}
+
+.planning-hero .ph-progress-wrap {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(196, 181, 253, 0.25) !important;
+    border-radius: 16px !important;
+    padding: 14px 18px !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    animation: planningHeroIn 0.7s ease 0.45s both !important;
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4) !important;
+}
+
+.planning-hero .ph-progress-label {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.65) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.65) !important;
+    margin-bottom: 10px !important;
+}
+
+.planning-hero .ph-progress-label span:last-child {
+    font-family: 'Anton', sans-serif !important;
+    font-size: 16px !important;
+    letter-spacing: 0.04em !important;
+    color: #67e8f9 !important;
+    -webkit-text-fill-color: #67e8f9 !important;
+    filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.6)) !important;
+}
+
+.planning-hero .ph-progress-bar {
+    height: 8px !important;
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+    position: relative !important;
+}
+
+.planning-hero .ph-progress-fill {
+    height: 100% !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, #06b6d4 0%, #8b5cf6 50%, #ec4899 100%) !important;
+    background-size: 200% 100% !important;
+    box-shadow:
+        0 0 12px rgba(139, 92, 246, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    animation: planningHeroProgress 3s ease-in-out infinite !important;
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    position: relative !important;
+}
+
+.planning-hero .ph-progress-fill::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent) !important;
+    border-radius: inherit !important;
+    animation: planningHeroShine 2s linear infinite !important;
+}
+
+@keyframes planningHeroProgress {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+@keyframes planningHeroShine {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.planning-hero .ph-new-btn,
+.planning-hero .btn-esm.ph-new-btn {
+    width: 100% !important;
+    margin-top: 14px !important;
+    min-height: 52px !important;
+    background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+    text-transform: uppercase !important;
+    border-radius: 14px !important;
+    box-shadow:
+        0 12px 32px -8px rgba(6, 182, 212, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    animation: planningHeroIn 0.7s ease 0.55s both !important;
+}
+
+.planning-hero .ph-new-btn:hover,
+.planning-hero .btn-esm.ph-new-btn:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow:
+        0 18px 44px -8px rgba(6, 182, 212, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    filter: brightness(1.08) !important;
+}
+
+[data-theme="light"] .planning-hero {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 85% 100%, rgba(236, 72, 153, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.25) 0%, transparent 70%),
+        linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #a855f7 100%) !important;
+    border-color: rgba(124, 58, 237, 0.5) !important;
+    box-shadow:
+        0 24px 60px -16px rgba(124, 58, 237, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset !important;
+}
+
+/* ============================================================
+   PARTIE 11 — CARTES : KPI mobile 2×2
+   ============================================================ */
+.card-soft,
+.card-premium,
+.chart-premium {
+    border-radius: 18px !important;
+}
+
+@media (max-width: 640px) {
+    .dash-hero,
+    .params-hero,
+    .users-hero,
+    .profil-hero,
+    .fourn-hero,
+    .cal-hero,
+    .today-hero {
+        padding: 16px 14px !important;
+        gap: 12px !important;
+        border-radius: 16px !important;
+        margin-bottom: 12px !important;
+    }
+}
+
+.kpi,
+.kpi-premium,
+.pk-card,
+.uk-card {
+    border-radius: 16px !important;
+}
+
+@media (max-width: 640px) {
+    .planning-kpis,
+    .users-kpis,
+    .kpis-grid,
+    .row.row-4,
+    .row.row-5 {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .kpi,
+    .kpi-premium,
+    .pk-card,
+    .uk-card {
+        min-height: 100px !important;
+        padding: 14px !important;
+    }
+
+    .kpi .value,
+    .kpi-premium .kpi-val,
+    .pk-card .pk-val,
+    .uk-val {
+        font-size: 22px !important;
+    }
+
+    .kpi .icon,
+    .kpi-premium .kpi-icn,
+    .pk-card .pk-icon,
+    .uk-icon {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 17px !important;
+    }
+}
+
+/* ============================================================
+   PARTIE 12 — TABLES : Compact mobile
+   ============================================================ */
+@media (max-width: 640px) {
+    .table-toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding: 12px 14px !important;
+    }
+
+    .table-toolbar .search-wrap,
+    .table-toolbar select,
+    .table-toolbar .form-control,
+    .table-toolbar .btn-reset {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+}
+
+/* ============================================================
+   PARTIE 13 — GRILLES PLANNING : compact + scroll
+   ============================================================ */
+@media (max-width: 640px) {
+    .planning-grid,
+    .planning-grid-mois {
+        min-width: 640px !important;
+        gap: 3px !important;
+        padding: 8px 10px !important;
+    }
+
+    .planning-grid .day-header,
+    .planning-grid-mois .day-header {
+        font-size: 9px !important;
+        padding: 7px 2px !important;
+        letter-spacing: 0.05em !important;
+        min-height: 34px !important;
+    }
+
+    .planning-grid .day-header .d-full {
+        display: none !important;
+    }
+
+    .planning-grid .day-cell {
+        min-height: 110px !important;
+        padding: 5px 4px !important;
+        border-radius: 0 0 10px 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 4px !important;
+    }
+
+    .planning-grid-mois .day-cell {
+        min-height: 70px !important;
+        padding: 4px !important;
+        border-radius: 8px !important;
+    }
+
+    .planning-grid .day-cell .day-date,
+    .planning-grid-mois .day-cell .day-date {
+        font-size: 11px !important;
+        padding: 2px 5px !important;
+        min-width: 20px !important;
+    }
+
+    .planning-grid .day-cell .add-task-btn {
+        font-size: 0 !important;
+        padding: 4px !important;
+        min-height: 22px !important;
+        min-width: 22px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        letter-spacing: 0 !important;
+        border-radius: 6px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        text-indent: -9999px !important;
+        position: relative !important;
+    }
+
+    .planning-grid .day-cell .add-task-btn::before {
+        content: '+' !important;
+        font-size: 14px !important;
+        font-weight: 900 !important;
+        color: var(--primary-light, #8b5cf6) !important;
+        text-indent: 0 !important;
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        line-height: 1 !important;
+    }
+
+    .planning-grid .day-cell .add-task-btn i {
+        display: none !important;
+    }
+
+    .planning-grid .day-cell .task-item {
+        padding: 5px 6px !important;
+        font-size: 9px !important;
+    }
+
+    .planning-grid .day-cell .task-item .task-title {
+        font-size: 9px !important;
+    }
+}
+
+/* ============================================================
+   PARTIE 14 — FAB : toujours en bas à droite
+   ============================================================ */
+@media (max-width: 640px) {
+    .planning-fab,
+    .fab-main,
+    .fab-menu {
+        position: fixed !important;
+        right: 16px !important;
+        left: auto !important;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+        top: auto !important;
+        z-index: 9000 !important;
+    }
+
+    .planning-fab,
+    .fab-main {
+        width: 52px !important;
+        height: 52px !important;
+        font-size: 20px !important;
+    }
+
+    .fab-menu {
+        bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .contextual-assistant {
+        right: 16px !important;
+        left: auto !important;
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+        top: auto !important;
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 18px !important;
+        z-index: 8999 !important;
+    }
+
+    .assistant-popup {
+        right: 12px !important;
+        left: 12px !important;
+        bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
+        top: auto !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: 55vh !important;
+    }
+}
+
+@media (min-width: 641px) {
+    .fab-main {
+        position: fixed !important;
+        right: 24px !important;
+        left: auto !important;
+        bottom: 24px !important;
+        top: auto !important;
+    }
+
+    .contextual-assistant {
+        right: 24px !important;
+        left: auto !important;
+        bottom: 88px !important;
+        top: auto !important;
+    }
+}
+
+/* ============================================================
+   PARTIE 15 — CONFIRM MODAL
+   ============================================================ */
+.confirm-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 24px !important;
+    background: rgba(0, 0, 0, 0.72) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+}
+
+.confirm-modal.open {
+    display: flex !important;
+}
+
+.confirm-modal > .confirm-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    padding: 32px 28px 26px !important;
+    border-radius: 24px !important;
+    text-align: center !important;
+    animation: appUniformIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="light"] .confirm-modal > .confirm-box {
+    background: var(--uniform-bg-light) !important;
+    border: 1px solid rgba(239, 68, 68, 0.2) !important;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.85) !important;
+}
+
+body:not([data-theme="light"]) .confirm-modal > .confirm-box {
+    background: var(--uniform-bg-dark) !important;
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.9) !important;
+}
+
+.confirm-modal > .confirm-box h3 {
+    font-family: 'Anton', 'Montserrat', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 400 !important;
+    margin: 0 0 10px !important;
+    letter-spacing: 0.02em !important;
+}
+
+[data-theme="light"] .confirm-modal > .confirm-box h3 {
+    color: var(--uniform-text-light) !important;
+}
+
+body:not([data-theme="light"]) .confirm-modal > .confirm-box h3 {
+    color: var(--uniform-text-dark) !important;
+}
+
+.confirm-modal > .confirm-box p {
+    font-size: 14px !important;
+    margin: 0 0 24px !important;
+    line-height: 1.6 !important;
+    white-space: pre-line !important;
+}
+
+[data-theme="light"] .confirm-modal > .confirm-box p {
+    color: var(--uniform-muted-light) !important;
+}
+
+body:not([data-theme="light"]) .confirm-modal > .confirm-box p {
+    color: var(--uniform-muted-dark) !important;
+}
+
+.confirm-modal > .confirm-box .actions {
+    display: flex !important;
+    gap: 12px !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+}
+
+.confirm-modal > .confirm-box .actions button {
+    flex: 1 1 auto !important;
+    min-height: 48px !important;
+    max-height: 56px !important;
+    padding: 12px 22px !important;
+    border-radius: 12px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+}
+
+/* ============================================================
+   PARTIE 16 — ✅ RESPONSIVE MODALES (CORRIGÉE V3.2)
+   FIX bugs : bouton géant + labels tronqués
+   ============================================================ */
+@media (max-width: 640px) {
+    .modal-ultra {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+    }
+
+    .modal-ultra > .modal-content {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+    }
+
+    .modal-ultra > .modal-content > .modal-title,
+    .modal-ultra > .modal-content > .modal-header-custom {
+        padding: 16px 18px !important;
+        font-size: 18px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .modal-ultra > .modal-content > .modal-title > i {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        font-size: 16px !important;
+    }
+
+    /* Le body scrolle et laisse de la place en bas */
+    .modal-ultra > .modal-content > form,
+    .modal-ultra > .modal-content > [id$="Body"],
+    .modal-ultra > .modal-content > .modal-body-custom {
+        padding: 18px 16px 24px !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+    }
+
+    /* ✅ FIX BUG 1 — La form-actions ne doit PAS s'étirer */
+    .modal-ultra > .modal-content > form > .form-actions,
+    .modal-ultra > .modal-content > .form-actions,
+    .modal-ultra > .modal-content > .modal-footer-custom {
+        position: sticky !important;
+        bottom: 0 !important;
+        padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+        flex-direction: column-reverse !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+        flex-grow: 0 !important;
+        gap: 10px !important;
+        z-index: 20 !important;
+        max-height: none !important;
+    }
+
+    /* ✅ FIX BUG 1 — Les boutons gardent une taille NORMALE */
+    .modal-ultra > .modal-content > form > .form-actions > *,
+    .modal-ultra > .modal-content > .form-actions > *,
+    .modal-ultra > .modal-content > .modal-footer-custom > * {
+        width: 100% !important;
+        flex: 0 0 auto !important;      /* ← LE FIX : ne grandit plus */
+        min-height: 48px !important;
+        max-height: 52px !important;    /* ← Ceinture + bretelles */
+        height: 52px !important;
+    }
+
+    .modal-ultra > .modal-content > .detail-actions {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* ✅ FIX BUG 2 — Les form-group ne se chevauchent plus */
+    .modal-ultra .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;           /* ← Augmenté de 14px à 20px */
+    }
+
+    .modal-ultra .form-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;            /* espace label ↔ input */
+        margin: 0 0 6px 0 !important;
+        position: relative !important;
+        overflow: visible !important;
+    }
+
+    .modal-ultra .form-label {
+        display: block !important;
+        flex-shrink: 0 !important;
+        margin-bottom: 0 !important;
+        position: relative !important;
+        z-index: 2 !important;
+        line-height: 1.3 !important;
+        min-height: 15px !important;    /* évite l'écrasement */
+        overflow: visible !important;
+    }
+
+    .modal-ultra .form-control,
+    .modal-ultra input,
+    .modal-ultra select,
+    .modal-ultra textarea {
+        flex-shrink: 0 !important;
+        position: relative !important;
+        z-index: 1 !important;
+        margin: 0 !important;
+        min-height: 48px !important;
+    }
+
+    .modal-ultra .detail-row {
+        flex-direction: column !important;
+        gap: 4px !important;
+    }
+
+    .modal-ultra .detail-row .value {
+        text-align: left !important;
+    }
+
+    .confirm-modal {
+        padding: 0 !important;
+    }
+
+    .confirm-modal > .confirm-box {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        padding: 40px 24px calc(40px + env(safe-area-inset-bottom, 0px)) !important;
+        justify-content: center !important;
+    }
+
+    .planning-hero {
+        padding: 22px 18px !important;
+        border-radius: 20px !important;
+    }
+
+    .planning-hero .ph-greeting {
+        font-size: 10px !important;
+        padding: 5px 12px !important;
+    }
+
+    .planning-hero .ph-title {
+        font-size: 24px !important;
+    }
+
+    .planning-hero .ph-sub {
+        font-size: 12px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .planning-hero .ph-progress-wrap {
+        padding: 12px 14px !important;
+    }
+}
+
+/* ✅ FIX URGENT — Garde-fou supplémentaire pour les boutons mobiles */
+@media (max-width: 640px) {
+    .modal-ultra form > .form-actions > button,
+    .modal-ultra .form-actions > button {
+        height: 52px !important;
+        max-height: 52px !important;
+        min-height: 52px !important;
+        flex: 0 0 52px !important;
+    }
+
+    .modal-ultra form > .form-actions > a,
+    .modal-ultra .form-actions > a {
+        height: 52px !important;
+        max-height: 52px !important;
+        min-height: 52px !important;
+        flex: 0 0 52px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* ============================================================
+   PARTIE 17 — EXCEPTION : Modale avatar isolée
+   ============================================================ */
+#avatarModal > .modal-content {
+    /* géré par avatar-modal.css */
+}
+
+/* ============================================================
+   PARTIE 18 — Grille 5 colonnes (KPI Dashboard)
+   ============================================================ */
+.row-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 1400px) {
+    .row-5 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 1100px) {
+    .row-5 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .row-5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .row-5 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+/* ============================================================
+   PARTIE 19 — Styles du KPI Dépenses
+   ============================================================ */
+.kpi-premium[data-kpi="depenses"] .kpi-icn {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(245, 158, 11, 0.12));
+    color: var(--danger);
+    box-shadow: 0 6px 18px -6px rgba(239, 68, 68, 0.4);
+}
+
+.kpi-premium[data-kpi="depenses"] .kpi-val {
+    color: var(--danger);
+}
+
+.kpi-premium[data-kpi="depenses"] .kpi-cta {
+    color: var(--danger);
+}
+
+.kpi-premium[data-kpi="depenses"] #kpiMarge {
+    font-family: 'Anton', 'Montserrat', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    transition: color 0.3s ease;
+}
+
+.kpi-premium[data-kpi="depenses"].kpi-positive .kpi-icn {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.12));
+    color: var(--success);
+    box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.4);
+}
+
+.kpi-premium[data-kpi="depenses"].kpi-positive .kpi-val {
+    color: var(--success);
+}

@@ -1,0 +1,71 @@
+name: Apply All Fixes (4 missions)
+
+on:
+  # ✅ Déclenchement MANUEL depuis l'onglet "Actions"
+  workflow_dispatch:
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+
+    # ✅ Anti-boucle : le bot ne se redéclenche jamais lui-même
+    if: github.actor != 'github-actions[bot]'
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 🔍 Vérifier les fichiers assets
+        run: |
+          echo "=== Fichiers dans tools/_assets/ ==="
+          ls -la tools/_assets/ || echo "Dossier absent"
+
+      - name: 🧪 DRY-RUN (simulation)
+        run: python3 tools/apply-all-fixes.py --dry-run
+        continue-on-error: true
+
+      - name: 🚀 Application réelle
+        run: python3 tools/apply-all-fixes.py
+
+      - name: 🔍 Vérifier les changements
+        id: git-check
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "Aucun changement détecté"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "Changements détectés :"
+            git diff --stat
+          fi
+
+      - name: 💾 Commit et push
+        if: steps.git-check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: apply all fixes (responsive + chat v2 + navigation) [skip ci]"
+          git push
+
+      - name: ✅ Résumé
+        run: |
+          echo "### ✅ Workflow terminé" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.git-check.outputs.changed }}" == "true" ]; then
+            echo "📝 Fichiers modifiés et commités." >> $GITHUB_STEP_SUMMARY
+            echo "🎯 Render va redéployer automatiquement." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "👍 Aucun changement nécessaire." >> $GITHUB_STEP_SUMMARY
+          fi

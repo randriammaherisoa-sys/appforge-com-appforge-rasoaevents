@@ -1,0 +1,36 @@
+name: Apply UX Innovations CSS
+
+on:
+  push:
+    paths:
+      - 'tools/apply-ux-innovations-css.py'
+      - '.github/workflows/apply-ux-innovations-css.yml'
+  workflow_dispatch:
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run apply-ux-innovations-css
+        run: python tools/apply-ux-innovations-css.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet || git commit -m "feat(ux): add ux-innovations.css to all HTML pages"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

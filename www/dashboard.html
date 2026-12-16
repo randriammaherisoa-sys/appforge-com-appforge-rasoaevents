@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6C2BD9">
+    <meta name="description" content="Rasoa Events — Tableau de bord ERP Premium">
+    <title>✦ Tableau de bord — Rasoa Events ✦</title>
+
+    <link rel="icon" type="image/png" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/XfGpMHCb/logo3.png">
+    <link rel="manifest" href="./manifest.json">
+
+    <script>
+    (function(){
+      try{
+        var p = JSON.parse(localStorage.getItem('rasoa:prefs') || '{}');
+        var t = p.theme || 'dark';
+        if(t === 'auto'){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-theme-pref', p.theme || 'dark');
+        if(p.density) document.documentElement.setAttribute('data-density', p.density);
+        if(p.language) document.documentElement.setAttribute('lang', p.language);
+      }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+    })();
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/bg-global.css">
+    <link rel="stylesheet" href="./css/notifications.css">
+    <link rel="stylesheet" href="./css/design-tokens.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/mobile.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/premium.css">
+    <link rel="stylesheet" href="./css/ux-innovations.css">
+    <link rel="stylesheet" href="./css/sidebar-new.css">
+    <link rel="stylesheet" href="./css/theme-fix.css">
+    <link rel="stylesheet" href="./css/modal-uniform.css">
+    <link rel="stylesheet" href="./css/app-uniform.css">
+    <link rel="stylesheet" href="./css/modal-unified.css">
+    <link rel="stylesheet" href="./css/mobile-perfect.css">
+    <link rel="stylesheet" href="./css/button-global-fix.css">
+    <link rel="stylesheet" href="./css/modal-fix.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body data-page="dashboard">
+
+    <div class="loader" id="loader">
+        <div class="brand"><img src="https://i.ibb.co/JRRhhBh9/logo1.png" alt="Rasoa Events" data-logo="auto"></div>
+        <div class="sub">Rasoa Events · Madagascar</div>
+        <div class="bar"></div>
+    </div>
+
+    <div class="app" id="app">
+        <aside class="sidebar" id="sidebar"></aside>
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <div class="flex items-center gap-2">
+                    <button class="menu-toggle" id="menuToggle"><i class="bi bi-list"></i></button>
+                    <div>
+                        <div class="page-title" id="pageTitle">Tableau de bord</div>
+                        <div class="page-sub" id="pageSub">Vue d'ensemble</div>
+                    </div>
+                </div>
+                <div class="user-area">
+                    <button class="search-trigger" title="Rechercher (Ctrl+K)"><i class="bi bi-search"></i></button>
+                    <button class="notif-btn" id="notifBtn">
+                        <i class="bi bi-bell"></i>
+                        <span class="dot" id="notifDot"></span>
+                        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+                    </button>
+                    <div class="user-chip">
+                        <div class="avatar" id="topAvatar">R</div>
+                        <div class="user-info">
+                            <div class="name" id="topUserName">Utilisateur</div>
+                            <div class="role" id="topUserRole">Admin</div>
+                        </div>
+                        <i class="bi bi-chevron-down" style="font-size:11px;color:var(--text-dim);"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dd-avatar" id="ddAvatar">R</div>
+                            <div class="dd-info">
+                                <div class="dd-name" id="ddName">Utilisateur</div>
+                                <div class="dd-role" id="ddRole">Administrateur</div>
+                            </div>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">Mon compte</div>
+                            <a href="./profil.html" class="dropdown-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="item-label">Mon Profil<span class="item-desc">Informations personnelles</span></span>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item" onclick="switchUser()">
+                                <i class="bi bi-arrow-left-right"></i>
+                                <span class="item-label">Changer d'utilisateur</span>
+                            </button>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-section">
+                            <button class="dropdown-item danger" onclick="logoutUser()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span class="item-label">Déconnexion</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="contentArea">
+
+                <div class="page active" id="page-dashboard">
+                    <div id="rappelAlertContainer"></div>
+
+                    <div class="dash-hero">
+                        <div class="dash-hero-left">
+                            <div class="dash-hero-greeting" id="dashGreeting">✦ Bonjour</div>
+                            <div class="dash-hero-title" id="dashHeroTitle">Vue d'ensemble</div>
+                            <div class="dash-hero-sub" id="dashHeroSub">Chargement des statistiques...</div>
+                        </div>
+                        <div class="dash-hero-actions">
+                            <a href="./planning.html" class="hero-btn"><i class="bi bi-calendar2-week"></i> Planning</a>
+                            <button class="hero-btn" onclick="openDrill('devis')"><i class="bi bi-hourglass-split"></i> Relances</button>
+                            <a href="./commandes.html" class="hero-btn primary"><i class="bi bi-plus-lg"></i> Nouvelle commande</a>
+                        </div>
+                    </div>
+
+                    <!-- ✅ KPI ROW — 5 KPI (4 + Dépenses) -->
+                    <div class="row row-5 gap-3 mb-4" id="kpiRow">
+                        <div class="kpi-premium" data-kpi="ca" onclick="openDrill('ca')" role="button" tabindex="0">
+                            <div class="kpi-hdr">
+                                <div class="kpi-lbl">Chiffre<br>d'affaires</div>
+                                <div class="kpi-icn"><i class="bi bi-cash-stack"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-val" id="kpiCA">0 Ar</div>
+                                <div class="kpi-foot">
+                                    <div class="kpi-sub">Ce mois : <strong id="kpiCAMois">0 Ar</strong></div>
+                                    <svg class="kpi-spark" id="sparkCA" viewBox="0 0 56 24" preserveAspectRatio="none"></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-cta">Détails <i class="bi bi-arrow-right"></i></div>
+                        </div>
+
+                        <div class="kpi-premium" data-kpi="commandes" onclick="openDrill('commandes')" role="button" tabindex="0">
+                            <div class="kpi-hdr">
+                                <div class="kpi-lbl">Commandes<br>actives</div>
+                                <div class="kpi-icn"><i class="bi bi-folder-fill"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-val" id="kpiCommandes">0</div>
+                                <div class="kpi-foot">
+                                    <div class="kpi-sub"><strong id="kpiCommandesEnCours">0</strong> en cours · <strong id="kpiCommandesTermines">0</strong> finis</div>
+                                    <svg class="kpi-spark" id="sparkCMD" viewBox="0 0 56 24" preserveAspectRatio="none"></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-cta">Détails <i class="bi bi-arrow-right"></i></div>
+                        </div>
+
+                        <div class="kpi-premium" data-kpi="devis" onclick="openDrill('devis')" role="button" tabindex="0">
+                            <div class="kpi-hdr">
+                                <div class="kpi-lbl">Devis en<br>attente</div>
+                                <div class="kpi-icn"><i class="bi bi-hourglass-split"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-val" id="kpiAttente">0</div>
+                                <div class="kpi-foot">
+                                    <div class="kpi-sub">À signer ou envoyer</div>
+                                    <svg class="kpi-spark" id="sparkDEV" viewBox="0 0 56 24" preserveAspectRatio="none"></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-cta">Détails <i class="bi bi-arrow-right"></i></div>
+                        </div>
+
+                        <div class="kpi-premium" data-kpi="events" onclick="openDrill('events')" role="button" tabindex="0">
+                            <div class="kpi-hdr">
+                                <div class="kpi-lbl">Événements<br>à venir</div>
+                                <div class="kpi-icn"><i class="bi bi-calendar-event-fill"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-val" id="kpiEvents">0</div>
+                                <div class="kpi-foot">
+                                    <div class="kpi-sub">Prochains jours</div>
+                                    <svg class="kpi-spark" id="sparkEVT" viewBox="0 0 56 24" preserveAspectRatio="none"></svg>
+                                </div>
+                            </div>
+                            <div class="kpi-cta">Détails <i class="bi bi-arrow-right"></i></div>
+                        </div>
+
+                        <!-- ✅ NOUVEAU KPI — DÉPENSES -->
+                        <div class="kpi-premium" data-kpi="depenses" onclick="openDepensesDetail()" role="button" tabindex="0">
+                            <div class="kpi-hdr">
+                                <div class="kpi-lbl">Dépenses<br>totales</div>
+                                <div class="kpi-icn" style="color:var(--danger);"><i class="bi bi-wallet2"></i></div>
+                            </div>
+                            <div>
+                                <div class="kpi-val" id="kpiDepenses" style="color:var(--danger);">0 Ar</div>
+                                <div class="kpi-foot">
+                                    <div class="kpi-sub">Marge : <strong id="kpiMarge">0%</strong></div>
+                                </div>
+                            </div>
+                            <div class="kpi-cta">Détails <i class="bi bi-arrow-right"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="row row-2 gap-3 mb-4">
+                        <div class="chart-premium">
+                            <div class="chart-head">
+                                <div class="chart-title"><i class="bi bi-graph-up-arrow"></i> Évolution du CA — 6 derniers mois</div>
+                                <button class="btn-card-details" onclick="openDrill('ca')"><i class="bi bi-arrows-angle-expand"></i> Détails</button>
+                            </div>
+                            <div class="chart-body"><canvas id="chartCA" height="90"></canvas></div>
+                        </div>
+                        <div class="chart-premium">
+                            <div class="chart-head">
+                                <div class="chart-title"><i class="bi bi-pie-chart-fill"></i> Répartition des commandes</div>
+                                <button class="btn-card-details" onclick="openDrill('commandes')"><i class="bi bi-arrows-angle-expand"></i> Détails</button>
+                            </div>
+                            <div class="chart-body"><canvas id="chartCommandes" height="130"></canvas></div>
+                        </div>
+                    </div>
+
+                    <!-- ✅ BLOC DÉPENSES & BÉNÉFICES — sera injecté par renderDepensesBenefices() -->
+                    <div id="depensesBeneficesContainer"></div>
+
+                    <div class="row row-2 gap-3">
+                        <div class="card-premium" style="--cp-c1:#EF4444;--cp-c2:#F59E0B">
+                            <div class="card-premium-head">
+                                <div class="card-premium-title">
+                                    <span class="cp-icn"><i class="bi bi-clock-history"></i></span>
+                                    Commandes urgentes
+                                </div>
+                                <div class="card-premium-actions">
+                                    <button class="btn-card-details" onclick="window.location.href='./commandes.html'">
+                                        <i class="bi bi-arrows-angle-expand"></i> Détails
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-premium-body" id="urgentCommandesContainer">
+                                <div class="empty-premium">
+                                    <div class="empty-icn"><i class="bi bi-check2-circle"></i></div>
+                                    <div class="empty-title">Aucune urgence</div>
+                                    <div class="empty-sub">Tout est sous contrôle pour les 7 prochains jours</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-premium" style="--cp-c1:#38BDF8;--cp-c2:#8B5CF6">
+                            <div class="card-premium-head">
+                                <div class="card-premium-title">
+                                    <span class="cp-icn"><i class="bi bi-calendar-event-fill"></i></span>
+                                    Événements à venir
+                                </div>
+                                <div class="card-premium-actions">
+                                    <button class="btn-card-details" onclick="window.location.href='./commandes.html'">
+                                        <i class="bi bi-arrows-angle-expand"></i> Détails
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-premium-body" id="upcomingEventsContainer">
+                                <div class="empty-premium">
+                                    <div class="empty-icn"><i class="bi bi-calendar-x"></i></div>
+                                    <div class="empty-title">Aucun événement</div>
+                                    <div class="empty-sub">Créez votre première commande pour commencer</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <span class="icon" id="confirmIcon">⚠️</span>
+            <h3 id="confirmTitle">Confirmation</h3>
+            <p id="confirmMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            <div class="actions">
+                <button class="btn-cancel" onclick="closeConfirm()">Annuler</button>
+                <button class="btn-confirm" id="confirmBtn">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cmd-palette" id="cmdPalette">
+        <div class="cmd-box">
+            <div class="cmd-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="cmdInput" placeholder="Rechercher..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div class="cmd-results" id="cmdResults">
+                <div class="cmd-empty">
+                    <i class="bi bi-search"></i>
+                    Tapez pour rechercher dans tous vos modules
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="drill-panel" id="drillPanel" onclick="if(event.target===this)closeDrill()">
+        <div class="drill-content" id="drillContent">
+            <div class="drill-header">
+                <div class="drill-icon" id="drillIcon"><i class="bi bi-graph-up"></i></div>
+                <div class="drill-title-area">
+                    <div class="drill-title" id="drillTitle">Détails</div>
+                    <div class="drill-subtitle" id="drillSubtitle">—</div>
+                </div>
+                <div class="drill-total" id="drillTotal">—</div>
+                <div class="drill-nav">
+                    <button onclick="drillPrev()" title="Précédent"><i class="bi bi-chevron-left"></i></button>
+                    <button onclick="drillNext()" title="Suivant"><i class="bi bi-chevron-right"></i></button>
+                </div>
+                <button class="drill-close" onclick="closeDrill()" title="Fermer"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="drill-body" id="drillBody"></div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+
+    <script src="./js/supabase.js"></script>
+    <script src="./js/prefs.js"></script>
+    <script src="./js/inject-assets.js"></script>
+    <script src="./js/theme-logo.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/permissions.js"></script>
+    <script src="./js/sidebar.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bg-global.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/pdf-helpers.js"></script>
+    <script src="./js/page-devis.js"></script>
+    <script src="./js/page-factures.js"></script>
+    <script src="./js/page-planning.js"></script>
+    <script src="./js/page-dashboard.js"></script>
+</body>
+</html>

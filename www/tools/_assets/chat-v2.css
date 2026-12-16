@@ -1,0 +1,519 @@
+/* ============================================================
+   RASOA EVENTS — Chat V2 (Refonte performance + design)
+   Fichier : css/chat-v2.css
+   ⚠️ À charger APRÈS chat.css et chat-premium.css
+   ============================================================ */
+
+/* ============================================================
+   1. PERFORMANCE — content-visibility & will-change
+   ============================================================ */
+.chat-message {
+    content-visibility: auto;
+    contain-intrinsic-size: 60px;
+}
+
+.chat-msgs {
+    /* Évite les repaints inutiles */
+    contain: strict;
+    will-change: scroll-position;
+}
+
+.chat-message-content {
+    /* Force GPU pour les bulles fréquentes */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* ============================================================
+   2. BULLES RETRAVAILLÉES — design premium
+   ============================================================ */
+.chat-message-content {
+    padding: 10px 15px !important;
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    border-radius: 18px 18px 18px 4px !important;
+    box-shadow:
+        0 2px 8px -2px rgba(0, 0, 0, 0.15),
+        0 1px 2px rgba(0, 0, 0, 0.08) !important;
+    letter-spacing: 0.005em !important;
+}
+
+.chat-message.mine .chat-message-content {
+    border-radius: 18px 18px 4px 18px !important;
+    box-shadow:
+        0 6px 20px -8px rgba(139, 92, 246, 0.55),
+        0 2px 6px -2px rgba(139, 92, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Animation d'apparition plus fluide */
+@keyframes chatV2MsgIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.chat-message {
+    animation: chatV2MsgIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   3. GROUPEMENT DE MESSAGES — look Messenger
+   ============================================================ */
+.chat-message.grouped + .chat-message.grouped {
+    margin-top: -2px !important;
+}
+
+.chat-message.grouped .chat-message-content {
+    border-top-left-radius: 6px !important;
+}
+
+.chat-message.mine.grouped .chat-message-content {
+    border-top-right-radius: 6px !important;
+}
+
+/* Le dernier de la série garde la queue */
+.chat-message:not(.grouped):not(.mine) .chat-message-content {
+    border-bottom-left-radius: 4px !important;
+}
+.chat-message:not(.grouped).mine .chat-message-content {
+    border-bottom-right-radius: 4px !important;
+}
+
+/* ============================================================
+   4. AVATAR — halo au survol + regroupement propre
+   ============================================================ */
+.chat-message-avatar {
+    transition:
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease !important;
+}
+
+.chat-message-avatar:hover {
+    transform: scale(1.08) !important;
+    box-shadow:
+        0 0 0 2px var(--ch-panel, #13111f),
+        0 0 14px rgba(139, 92, 246, 0.6) !important;
+    z-index: 3;
+}
+
+/* Empêcher les avatars groupés de "disparaître" mais garder de la place */
+.chat-message.grouped .chat-message-avatar {
+    visibility: hidden !important;
+    opacity: 0;
+}
+
+/* ============================================================
+   5. HEADER DE MESSAGE — nom + heure + badges
+   ============================================================ */
+.chat-message-header {
+    gap: 8px !important;
+    padding: 0 14px !important;
+    margin-bottom: 2px !important;
+}
+
+.chat-message-author {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--ch-accent, #a78bfa) !important;
+    transition: color 0.2s ease !important;
+}
+
+.chat-message-author:hover {
+    color: var(--ch-accent-2, #ec4899) !important;
+    text-decoration: underline !important;
+    text-decoration-style: dotted !important;
+}
+
+.chat-message.mine .chat-message-author {
+    color: var(--ch-accent-2, #ec4899) !important;
+}
+
+.chat-message-time {
+    font-size: 10.5px !important;
+    letter-spacing: 0.02em !important;
+    color: var(--ch-text-faint, rgba(240, 240, 255, 0.32)) !important;
+}
+
+.chat-message-edited {
+    font-size: 10px !important;
+    font-style: italic !important;
+    opacity: 0.7 !important;
+}
+
+/* ============================================================
+   6. ACTIONS DE MESSAGE — améliorées
+   ============================================================ */
+.chat-message-actions {
+    background: var(--ch-panel-2, #1a1828) !important;
+    border: 1px solid var(--ch-divider, rgba(255,255,255,0.08)) !important;
+    box-shadow:
+        0 12px 32px -12px rgba(0, 0, 0, 0.5),
+        0 2px 6px rgba(0, 0, 0, 0.15) !important;
+    border-radius: 12px !important;
+    padding: 5px !important;
+    gap: 2px !important;
+}
+
+.chat-message-action {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+}
+
+.chat-message-action:hover {
+    background: linear-gradient(135deg,
+        rgba(139, 92, 246, 0.18),
+        rgba(236, 72, 153, 0.1)) !important;
+    color: #c4b5fd !important;
+    transform: scale(1.12) !important;
+}
+
+/* ============================================================
+   7. COMPOSER V2 — design premium
+   ============================================================ */
+.chat-composer {
+    padding: 14px 18px 12px !important;
+    background:
+        linear-gradient(180deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.15) 100%),
+        var(--ch-panel, #13111f) !important;
+    gap: 8px !important;
+}
+
+.chat-input-row {
+    gap: 10px !important;
+}
+
+.chat-input {
+    border-radius: 24px !important;
+    padding: 12px 18px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    min-height: 46px !important;
+    background: #ffffff !important;
+    color: #0f2542 !important;
+    box-shadow:
+        0 2px 6px rgba(15, 37, 66, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.chat-input:focus {
+    border-color: #6C2BD9 !important;
+    box-shadow:
+        0 0 0 4px rgba(108, 43, 217, 0.15),
+        0 4px 12px rgba(15, 37, 66, 0.1) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Bouton envoyer plus visible */
+.chat-send-btn:not(:disabled) {
+    background: linear-gradient(135deg, #10b981, #059669, #047857) !important;
+    background-size: 200% 100% !important;
+    animation: chatV2SendBtnShimmer 3s ease-in-out infinite !important;
+    box-shadow:
+        0 8px 20px -6px rgba(16, 185, 129, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+@keyframes chatV2SendBtnShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+.chat-send-btn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.08) !important;
+    filter: brightness(1.12) !important;
+    box-shadow:
+        0 16px 36px -8px rgba(16, 185, 129, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* ============================================================
+   8. SIDEBAR V2 — recherche + salons
+   ============================================================ */
+.chat-mod-search {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border-radius: 14px !important;
+    margin: 12px !important;
+    padding: 10px 14px !important;
+}
+
+.chat-mod-search:focus-within {
+    background: rgba(0, 0, 0, 0.3) !important;
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.2),
+        0 4px 16px -4px rgba(139, 92, 246, 0.4) !important;
+}
+
+.chat-channel {
+    border-radius: 12px !important;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.chat-channel:hover {
+    transform: translateX(3px) !important;
+}
+
+.chat-channel.active {
+    background: linear-gradient(90deg,
+        rgba(139, 92, 246, 0.15),
+        rgba(139, 92, 246, 0.03)) !important;
+    box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.2) !important;
+}
+
+/* ============================================================
+   9. MESSAGE VIDE — empty state premium
+   ============================================================ */
+.chat-empty {
+    padding: 60px 20px !important;
+}
+
+.chat-empty-icon {
+    width: 100px !important;
+    height: 100px !important;
+    font-size: 44px !important;
+    background: linear-gradient(135deg,
+        rgba(139, 92, 246, 0.18),
+        rgba(236, 72, 153, 0.1)) !important;
+    animation: chatV2EmptyPulse 3s ease-in-out infinite !important;
+    box-shadow:
+        0 20px 50px -16px rgba(139, 92, 246, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+@keyframes chatV2EmptyPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.05); }
+}
+
+.chat-empty h3 {
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* ============================================================
+   10. RÉACTIONS — design compact
+   ============================================================ */
+.chat-reaction {
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    font-size: 13px !important;
+}
+
+.chat-reaction:hover {
+    transform: scale(1.1) translateY(-1px) !important;
+    box-shadow: 0 6px 16px -4px rgba(139, 92, 246, 0.5) !important;
+}
+
+.chat-reaction.mine {
+    background: linear-gradient(135deg,
+        rgba(139, 92, 246, 0.22),
+        rgba(236, 72, 153, 0.12)) !important;
+    border-color: rgba(139, 92, 246, 0.5) !important;
+}
+
+/* ============================================================
+   11. PIÈCES JOINTES — compact
+   ============================================================ */
+.chat-attachment {
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.chat-attachment:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 10px 24px -8px rgba(139, 92, 246, 0.4) !important;
+}
+
+.chat-attachment-image img {
+    border-radius: 14px !important;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    max-width: 320px !important;
+    max-height: 320px !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: cover !important;
+    cursor: zoom-in !important;
+}
+
+.chat-attachment-image img:hover {
+    transform: scale(1.03) !important;
+    box-shadow: 0 12px 32px -8px rgba(139, 92, 246, 0.5) !important;
+}
+
+/* ============================================================
+   12. TYPING INDICATOR — pill premium
+   ============================================================ */
+.chat-typing {
+    padding: 6px 24px 10px !important;
+    font-size: 11.5px !important;
+}
+
+.chat-typing::before {
+    content: '' !important;
+    display: inline-block !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: var(--ch-accent, #8b5cf6) !important;
+    margin-right: 8px !important;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.8) !important;
+}
+
+/* ============================================================
+   13. SCROLL BOTTOM — redesign
+   ============================================================ */
+.chat-scroll-bottom {
+    padding: 10px 16px !important;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+    box-shadow:
+        0 12px 28px -8px rgba(139, 92, 246, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.chat-scroll-bottom:hover {
+    transform: translateY(-2px) scale(1.05) !important;
+    filter: brightness(1.1) !important;
+}
+
+/* ============================================================
+   14. RESPONSIVE MOBILE
+   ============================================================ */
+@media (max-width: 767px) {
+    .chat-conv-header {
+        padding: 12px 14px !important;
+        min-height: 58px !important;
+        background: var(--ch-panel, #13111f) !important;
+        backdrop-filter: blur(20px) !important;
+        border-bottom: 1px solid var(--ch-divider, rgba(255,255,255,0.08)) !important;
+    }
+
+    .chat-conv-menu {
+        display: flex !important;
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        border-radius: 11px !important;
+    }
+
+    .chat-msgs {
+        padding: 14px 12px 16px !important;
+    }
+
+    .chat-message-body {
+        max-width: calc(100% - 46px) !important;
+    }
+
+    .chat-message-content {
+        font-size: 14px !important;
+        padding: 9px 13px !important;
+    }
+
+    .chat-message-avatar {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        flex: 0 0 32px !important;
+        font-size: 12px !important;
+    }
+
+    .chat-composer {
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .chat-input-row {
+        gap: 6px !important;
+    }
+
+    .chat-input-btn,
+    .chat-send-btn {
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+        flex: 0 0 42px !important;
+    }
+
+    .chat-input {
+        font-size: 16px !important;
+        padding: 11px 16px !important;
+        min-height: 44px !important;
+    }
+
+    /* Cacher les actions au toucher, montrer au long-press */
+    .chat-message-actions {
+        position: static !important;
+        opacity: 0 !important;
+        display: none !important;
+    }
+
+    /* Double-tap pour réagir (hint visuel) */
+    .chat-message-content {
+        -webkit-touch-callout: none !important;
+        -webkit-user-select: none !important;
+        user-select: none !important;
+        cursor: pointer !important;
+    }
+
+    /* Pièces jointes compactes */
+    .chat-attachment-image img {
+        max-width: 240px !important;
+        max-height: 240px !important;
+    }
+
+    /* Sidebar mobile : pleine hauteur */
+    .chat-sidebar-module {
+        background: var(--ch-panel, #13111f) !important;
+    }
+
+    .chat-conv-title {
+        font-size: 14px !important;
+    }
+    .chat-conv-sub {
+        font-size: 10px !important;
+    }
+
+    /* Scroll bottom */
+    .chat-scroll-bottom {
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 12px !important;
+        padding: 8px 14px !important;
+    }
+}
+
+/* ============================================================
+   15. THÈME CLAIR
+   ============================================================ */
+[data-theme="light"] .chat-message-content {
+    box-shadow:
+        0 2px 8px -2px rgba(108, 43, 217, 0.08),
+        0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-theme="light"] .chat-message.mine .chat-message-content {
+    box-shadow:
+        0 6px 20px -8px rgba(108, 43, 217, 0.4),
+        0 2px 6px -2px rgba(108, 43, 217, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ============================================================
+   16. RÉDUCTION ANIMATIONS
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    .chat-message,
+    .chat-empty-icon,
+    .chat-send-btn,
+    .chat-scroll-bottom {
+        animation: none !important;
+        transition: none !important;
+    }
+}

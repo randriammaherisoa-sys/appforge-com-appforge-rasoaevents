@@ -1,0 +1,101 @@
+/* ============================================================
+   RASOA EVENTS — FOND ANIMÉ GLOBAL
+   Fichier : css/bg-global.css
+   Utilisable sur TOUTES les pages (hub + dashboard + modules)
+   ============================================================ */
+
+.rasoa-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Grille animée ---------- */
+.rasoa-bg__grid {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(rgba(139,92,246,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+          mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  animation: rasoaGridPan 40s linear infinite;
+}
+@keyframes rasoaGridPan {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 480px 480px, 480px 480px; }
+}
+
+/* ---------- Halos lumineux ---------- */
+.rasoa-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.55;
+  animation: rasoaFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+.rasoa-bg__glow--1 {
+  width: 480px;
+  height: 480px;
+  background: #8b5cf6;
+  top: -10%;
+  left: -10%;
+}
+.rasoa-bg__glow--2 {
+  width: 420px;
+  height: 420px;
+  background: #06b6d4;
+  bottom: -15%;
+  right: -10%;
+  animation-delay: -6s;
+}
+.rasoa-bg__glow--3 {
+  width: 360px;
+  height: 360px;
+  background: #ec4899;
+  top: 40%;
+  left: 55%;
+  animation-delay: -12s;
+}
+
+@keyframes rasoaFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(40px, -30px) scale(1.08); }
+  66%      { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* ---------- Canvas particules ---------- */
+.rasoa-bg__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Thème clair ---------- */
+[data-theme="light"] .rasoa-bg__grid {
+  background-image:
+    linear-gradient(rgba(124,58,237,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,0.05) 1px, transparent 1px);
+}
+[data-theme="light"] .rasoa-bg__glow { opacity: 0.35; }
+
+/* ---------- Réduction animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rasoa-bg__grid,
+  .rasoa-bg__glow {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   CONTENU AU-DESSUS DU FOND
+   ============================================================ */
+body.rasoa-has-bg > *:not(.rasoa-bg) {
+  position: relative;
+  z-index: 1;
+}

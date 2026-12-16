@@ -1,0 +1,318 @@
+/* ============================================================
+   RASOA EVENTS — ANIMATIONS & MICRO-INTERACTIONS
+   Fichier : css/animations.css
+   Version : 1.0
+   ============================================================ */
+
+/* ============================================================
+   1. TRANSITIONS DE PAGE
+   ============================================================ */
+.page {
+  animation: pageIn var(--duration-slow) var(--ease-out);
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-leaving {
+  animation: pageOut var(--duration-fast) var(--ease-in) forwards;
+}
+
+@keyframes pageOut {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ============================================================
+   2. ANIMATIONS D'ENTRÉE — Cascade
+   ============================================================ */
+.stagger-in > * {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: staggerIn var(--duration-slow) var(--ease-bounce) forwards;
+}
+.stagger-in > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-in > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-in > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-in > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-in > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-in > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-in > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-in > *:nth-child(8) { animation-delay: 420ms; }
+
+@keyframes staggerIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   3. HOVER CARTES UNIFIÉ
+   ============================================================ */
+.card-soft,
+.card-premium,
+.chart-premium,
+.kpi,
+.kpi-premium,
+.pk-card,
+.uk-card,
+.recette-card,
+.fournisseur-card,
+.profil-card,
+.param-card {
+  transition:
+    transform var(--duration-normal) var(--ease-bounce),
+    box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
+}
+
+.card-soft:hover,
+.card-premium:hover,
+.chart-premium:hover,
+.profile-card:hover,
+.param-card:hover {
+  transform: translateY(-4px) scale(1.008);
+  box-shadow: var(--shadow-glow-primary);
+}
+
+/* ============================================================
+   4. RIPPLE UNIVERSEL
+   ============================================================ */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+  animation: rippleAnim 0.7s var(--ease-out) forwards;
+  z-index: 1;
+}
+
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ============================================================
+   5. SHAKE — Erreur sur champ
+   ============================================================ */
+.shake {
+  animation: shakeAnim 0.5s var(--ease-bounce);
+}
+
+@keyframes shakeAnim {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}
+
+/* ============================================================
+   6. PULSE SUCCESS — Carte modifiée
+   ============================================================ */
+.success-pulse {
+  animation: successPulse 0.8s var(--ease-out);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+}
+
+@keyframes successPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  100% { box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
+}
+
+/* ============================================================
+   7. FADE IN / OUT UNIVERSELS
+   ============================================================ */
+.fade-in       { animation: fadeIn var(--duration-normal) var(--ease-out); }
+.fade-in-up    { animation: fadeInUp var(--duration-slow) var(--ease-bounce); }
+.fade-in-down  { animation: fadeInDown var(--duration-slow) var(--ease-bounce); }
+.fade-in-scale { animation: fadeInScale var(--duration-slow) var(--ease-bounce); }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   8. FLOAT — Icônes décoratives
+   ============================================================ */
+.float-soft   { animation: floatSoft 4s ease-in-out infinite; }
+.float-medium { animation: floatSoft 3s ease-in-out infinite; }
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* ============================================================
+   9. ROTATE — Chargements
+   ============================================================ */
+.rotate-slow { animation: rotate 3s linear infinite; }
+.rotate-fast { animation: rotate 0.8s linear infinite; }
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   10. BOUNCE — Notifications
+   ============================================================ */
+.bounce-soft { animation: bounceSoft 2s ease-in-out infinite; }
+
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* ============================================================
+   11. SHIMMER — Loading
+   ============================================================ */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   12. GRADIENT ANIMÉ — Bordures
+   ============================================================ */
+.gradient-border-anim {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+}
+
+.gradient-border-anim::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--grad-signature);
+  background-size: 200% 200%;
+  z-index: -1;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ============================================================
+   13. HOVER ICÔNES — Rotation légère
+   ============================================================ */
+.icon-spin-on-hover:hover i {
+  transform: rotate(360deg);
+  transition: transform var(--duration-slow) var(--ease-bounce);
+}
+
+.icon-scale-on-hover:hover i {
+  transform: scale(1.2);
+  transition: transform var(--duration-normal) var(--ease-bounce);
+}
+
+.icon-shake-on-hover:hover i {
+  animation: iconShake 0.5s ease;
+}
+
+@keyframes iconShake {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-15deg); }
+  75%      { transform: rotate(15deg); }
+}
+
+/* ============================================================
+   14. FOCUS VISIBLE — Accessibilité
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   15. TRANSITIONS DES INPUTS
+   ============================================================ */
+input, select, textarea {
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+input:focus, select:focus, textarea:focus {
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   16. HOVER BOUTONS — Effet shine
+   ============================================================ */
+.btn-esm,
+.btn-pdf,
+.btn-export-excel {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-esm::after,
+.btn-pdf::after,
+.btn-export-excel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: left var(--duration-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-esm:hover::after,
+.btn-pdf:hover::after,
+.btn-export-excel:hover::after {
+  left: 150%;
+}
+
+/* ============================================================
+   17. RÉDUCTION DES ANIMATIONS
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

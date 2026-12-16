@@ -1,0 +1,67 @@
+name: Inject modal-uniform.css
+
+on:
+  # ✅ Déclenchement MANUEL (bouton Run workflow)
+  workflow_dispatch:
+
+  # ✅ Automatique quand tu modifies le script ou un HTML
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'tools/inject-modal-uniform.py'
+      - '**/*.html'
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+
+    # ✅ ANTI-BOUCLE : le bot ne se re-déclenche jamais lui-même
+    if: github.actor != 'github-actions[bot]'
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 🐍 Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 🔧 Lancer l'injection
+        run: python3 tools/inject-modal-uniform.py
+
+      - name: 🔍 Vérifier changements
+        id: git-check
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "Aucun changement"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "Changements détectés :"
+            git diff --stat
+          fi
+
+      - name: 💾 Commit et push
+        if: steps.git-check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "*.html"
+          git commit -m "chore: inject modal-uniform.css [skip ci]"
+          git push
+
+      - name: ✅ Résumé
+        run: |
+          echo "### ✅ Workflow terminé" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.git-check.outputs.changed }}" == "true" ]; then
+            echo "📝 Fichiers modifiés et commités." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "👍 Aucun changement nécessaire." >> $GITHUB_STEP_SUMMARY
+          fi

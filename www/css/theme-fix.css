@@ -1,0 +1,764 @@
+/* ============================================================
+   RASOA EVENTS — CORRECTION THÈME CLAIR (Contraste renforcé)
+   Fichier : css/theme-fix.css
+   Version : 3.0 — Tous les contrastes corrigés
+   ⚠️ À CHARGER APRÈS styles.css
+   ============================================================ */
+
+/* ============================================================
+   1. LOGOS DYNAMIQUES
+   ============================================================ */
+img[data-logo="auto"],
+.logo-auto {
+    content: url('https://i.ibb.co/JRRhhBh9/logo1.png');
+}
+[data-theme="light"] img[data-logo="auto"],
+[data-theme="light"] .logo-auto {
+    content: url('https://i.ibb.co/9R71BQt/logo2.png');
+}
+
+/* ============================================================
+   2. VARIABLES CONTRASTÉES EN MODE CLAIR
+   ============================================================ */
+[data-theme="light"] {
+    --text: #0a0818;                    /* Noir profond */
+    --text-dim: #2d2640;                /* Gris très foncé */
+    --text-faint: #5a4d75;              /* Gris moyen lisible */
+    --text-muted: #4a3e66;
+    --text-primary: #0a0818;
+    --text-secondary: #2d2640;
+    --text-disabled: #7a6f91;
+
+    /* Couleurs de marque plus saturées pour fond clair */
+    --primary: #5B1FB8;
+    --primary-light: #6D28D9;
+    --secondary: #BE185D;
+    --gold: #8a6d1f;
+    --success: #047857;
+    --warning: #b45309;
+    --danger: #b91c1c;
+    --info: #0369a1;
+    --ocean: #0369a1;
+}
+
+/* ============================================================
+   3. BODY + CONTENEURS
+   ============================================================ */
+[data-theme="light"] body,
+[data-theme="light"] .app,
+[data-theme="light"] .main,
+[data-theme="light"] .content {
+    color: #0a0818;
+}
+
+[data-theme="light"] body {
+    background: linear-gradient(180deg, #fef9f3 0%, #f5ebe0 100%);
+}
+
+/* Titres */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] h5,
+[data-theme="light"] h6 {
+    color: #0a0818;
+    font-weight: 800;
+}
+
+/* ============================================================
+   4. TOPBAR
+   ============================================================ */
+[data-theme="light"] .topbar {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom-color: rgba(108, 43, 217, 0.15);
+}
+
+[data-theme="light"] .topbar .page-title {
+    color: #0a0818;
+    background: linear-gradient(135deg, #0a0818, #5B1FB8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .topbar .page-sub {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+[data-theme="light"] .topbar .menu-toggle,
+[data-theme="light"] .topbar .notif-btn,
+[data-theme="light"] .topbar .search-trigger {
+    background: linear-gradient(135deg, rgba(108, 43, 217, 0.08), rgba(108, 43, 217, 0.03));
+    border-color: rgba(108, 43, 217, 0.25);
+    color: #5B1FB8;
+}
+
+[data-theme="light"] .topbar .user-chip {
+    background: linear-gradient(135deg, rgba(108, 43, 217, 0.08), rgba(108, 43, 217, 0.03));
+    border-color: rgba(108, 43, 217, 0.25);
+}
+
+[data-theme="light"] .topbar .user-chip .user-info .name {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+[data-theme="light"] .topbar .user-chip .user-info .role {
+    color: #5B1FB8;
+    font-weight: 800;
+}
+
+[data-theme="light"] .topbar .user-chip > i {
+    color: #2d2640;
+}
+
+/* ============================================================
+   5. SIDEBAR
+   ============================================================ */
+[data-theme="light"] .sidebar {
+    background: rgba(255, 255, 255, 0.98);
+    border-right-color: rgba(108, 43, 217, 0.15);
+}
+
+[data-theme="light"] .sidebar .brand .sub {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+[data-theme="light"] .sidebar .nav-link {
+    color: #1a1030;
+    font-weight: 600;
+}
+
+[data-theme="light"] .sidebar .nav-link:hover,
+[data-theme="light"] .sidebar .nav-link.active {
+    color: #5B1FB8;
+}
+
+[data-theme="light"] .sidebar .nav-section {
+    color: #5a4d75;
+}
+
+[data-theme="light"] .sidebar .cmd-hint {
+    color: #5a4d75;
+    border-top-color: rgba(108, 43, 217, 0.15);
+    font-weight: 600;
+}
+
+/* ============================================================
+   6. CARTES + KPI
+   ============================================================ */
+[data-theme="light"] .card-soft,
+[data-theme="light"] .card-premium,
+[data-theme="light"] .chart-premium {
+    background: #ffffff;
+    border-color: rgba(108, 43, 217, 0.15);
+    box-shadow: 0 4px 20px rgba(108, 43, 217, 0.06);
+}
+
+[data-theme="light"] .card-soft .head {
+    background: linear-gradient(90deg, rgba(108, 43, 217, 0.05), transparent);
+    color: #0a0818;
+    border-bottom-color: rgba(108, 43, 217, 0.12);
+    font-weight: 800;
+}
+
+[data-theme="light"] .card-soft .head i {
+    color: #5B1FB8;
+}
+
+[data-theme="light"] .kpi,
+[data-theme="light"] .kpi-premium,
+[data-theme="light"] .pk-card {
+    background: #ffffff;
+    border-color: rgba(108, 43, 217, 0.15);
+}
+
+/* KPI label — texte foncé */
+[data-theme="light"] .kpi .label,
+[data-theme="light"] .kpi-premium .kpi-lbl,
+[data-theme="light"] .pk-card .pk-lbl,
+[data-theme="light"] .uk-lbl {
+    color: #2d2640;
+    font-weight: 800;
+}
+
+/* KPI value — texte ultra foncé */
+[data-theme="light"] .kpi .value,
+[data-theme="light"] .kpi-premium .kpi-val,
+[data-theme="light"] .pk-card .pk-val,
+[data-theme="light"] .uk-val {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+[data-theme="light"] .kpi .sub,
+[data-theme="light"] .kpi-premium .kpi-sub {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+/* ============================================================
+   7. BOUTONS — Contraste fort
+   ============================================================ */
+
+/* Boutons ghost (fond transparent) — texte + icône foncés */
+[data-theme="light"] .btn-ghost {
+    background: #f8f5ff;
+    border-color: rgba(108, 43, 217, 0.3);
+    color: #5B1FB8;
+    font-weight: 700;
+}
+
+[data-theme="light"] .btn-ghost:hover {
+    background: rgba(108, 43, 217, 0.1);
+    border-color: #5B1FB8;
+    color: #4c1d95;
+}
+
+[data-theme="light"] .btn-ghost i {
+    color: currentColor;
+}
+
+/* Boutons card-details */
+[data-theme="light"] .btn-card-details {
+    background: linear-gradient(135deg, rgba(108, 43, 217, 0.1), rgba(108, 43, 217, 0.04));
+    border-color: rgba(108, 43, 217, 0.35);
+    color: #5B1FB8;
+    font-weight: 800;
+}
+
+[data-theme="light"] .btn-card-details:hover {
+    background: linear-gradient(135deg, #6C2BD9, #EC4899);
+    color: #ffffff;
+}
+
+[data-theme="light"] .btn-card-details:hover i {
+    color: #ffffff;
+}
+
+/* Boutons reset */
+[data-theme="light"] .btn-reset {
+    background: #f8f5ff;
+    border-color: rgba(108, 43, 217, 0.25);
+    color: #5B1FB8;
+}
+
+[data-theme="light"] .btn-reset:hover {
+    background: rgba(108, 43, 217, 0.08);
+    border-color: #5B1FB8;
+    color: #4c1d95;
+}
+
+/* ============================================================
+   8. TABLEAUX
+   ============================================================ */
+[data-theme="light"] .table-esm thead th {
+    color: #2d2640;
+    background: linear-gradient(180deg, rgba(108, 43, 217, 0.08), rgba(108, 43, 217, 0.03));
+    border-bottom-color: rgba(108, 43, 217, 0.18);
+    font-weight: 800;
+}
+
+[data-theme="light"] .table-esm tbody td {
+    color: #0a0818;
+    border-bottom-color: rgba(108, 43, 217, 0.08);
+    font-weight: 500;
+}
+
+[data-theme="light"] .table-esm tbody tr:hover {
+    background: rgba(108, 43, 217, 0.04);
+}
+
+[data-theme="light"] .table-esm tbody td:first-child {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+/* ============================================================
+   9. BADGES
+   ============================================================ */
+[data-theme="light"] .badge-esm.info {
+    background: rgba(108, 43, 217, 0.15);
+    color: #4c1d95;
+    border-color: rgba(108, 43, 217, 0.35);
+    font-weight: 800;
+}
+[data-theme="light"] .badge-esm.success {
+    background: rgba(5, 150, 105, 0.15);
+    color: #065f46;
+    border-color: rgba(5, 150, 105, 0.35);
+    font-weight: 800;
+}
+[data-theme="light"] .badge-esm.warning {
+    background: rgba(180, 83, 9, 0.15);
+    color: #78350f;
+    border-color: rgba(180, 83, 9, 0.35);
+    font-weight: 800;
+}
+[data-theme="light"] .badge-esm.danger {
+    background: rgba(185, 28, 28, 0.15);
+    color: #7f1d1d;
+    border-color: rgba(185, 28, 28, 0.35);
+    font-weight: 800;
+}
+
+/* ============================================================
+   10. FORMULAIRES
+   ============================================================ */
+[data-theme="light"] .form-control,
+[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme="light"] select,
+[data-theme="light"] textarea {
+    background: #ffffff;
+    color: #0a0818;
+    border-color: rgba(108, 43, 217, 0.25);
+    font-weight: 500;
+}
+
+[data-theme="light"] .form-control:focus,
+[data-theme="light"] input:focus,
+[data-theme="light"] select:focus,
+[data-theme="light"] textarea:focus {
+    border-color: #5B1FB8;
+    box-shadow: 0 0 0 3px rgba(108, 43, 217, 0.15);
+}
+
+[data-theme="light"] .form-control::placeholder,
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+    color: #7a6f91;
+}
+
+[data-theme="light"] .form-label {
+    color: #2d2640;
+    font-weight: 800;
+}
+
+/* ============================================================
+   11. MODALES
+   ============================================================ */
+[data-theme="light"] .modal-ultra {
+    background: rgba(10, 8, 24, 0.6);
+}
+
+[data-theme="light"] .modal-ultra .modal-content {
+    background: #ffffff;
+    border-color: rgba(108, 43, 217, 0.2);
+    box-shadow: 0 20px 60px rgba(108, 43, 217, 0.2);
+}
+
+[data-theme="light"] .modal-ultra .modal-title {
+    color: #0a0818;
+    font-weight: 800;
+}
+
+[data-theme="light"] .modal-ultra .form-label {
+    color: #2d2640;
+}
+
+[data-theme="light"] .modal-ultra .detail-row .label {
+    color: #5a4d75;
+    font-weight: 800;
+}
+
+[data-theme="light"] .modal-ultra .detail-row .value {
+    color: #0a0818;
+    font-weight: 600;
+}
+
+/* ============================================================
+   12. NOTIFICATIONS
+   ============================================================ */
+[data-theme="light"] .notif-panel {
+    background: #ffffff;
+    border-color: rgba(108, 43, 217, 0.15);
+}
+
+[data-theme="light"] .notif-panel__header h3 {
+    color: #0a0818;
+}
+
+[data-theme="light"] .notif-item__title {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+[data-theme="light"] .notif-item__msg,
+[data-theme="light"] .notif-item__date {
+    color: #5a4d75;
+}
+
+/* ============================================================
+   13. USER DROPDOWN
+   ============================================================ */
+[data-theme="light"] .user-dialog__card {
+    background: #ffffff;
+    border-color: rgba(108, 43, 217, 0.2);
+}
+
+[data-theme="light"] .user-dialog .dd-name {
+    color: #0a0818;
+}
+
+[data-theme="light"] .user-dialog__item {
+    color: #1a1030;
+}
+
+[data-theme="light"] .user-dialog__item small {
+    color: #5a4d75;
+}
+
+/* ============================================================
+   14. HERO SECTIONS
+   ============================================================ */
+[data-theme="light"] .dash-hero-title,
+[data-theme="light"] .ph-title,
+[data-theme="light"] .uh-title,
+[data-theme="light"] .today-greeting,
+[data-theme="light"] .cal-hero-title,
+[data-theme="light"] .params-hero .ph-title {
+    color: #0a0818;
+    font-weight: 800;
+}
+
+[data-theme="light"] .dash-hero-sub,
+[data-theme="light"] .ph-sub,
+[data-theme="light"] .uh-sub,
+[data-theme="light"] .today-date,
+[data-theme="light"] .cal-hero-sub {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+[data-theme="light"] .dash-hero-greeting,
+[data-theme="light"] .ph-greeting,
+[data-theme="light"] .cal-hero-greeting {
+    color: #5B1FB8;
+    font-weight: 800;
+}
+
+/* ============================================================
+   15. PLANNING
+   ============================================================ */
+[data-theme="light"] .planning-grid .day-cell .day-date {
+    color: #0a0818;
+    background: rgba(108, 43, 217, 0.1);
+    font-weight: 700;
+}
+
+[data-theme="light"] .task-item .task-title,
+[data-theme="light"] .tli-title {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+[data-theme="light"] .task-item .task-meta,
+[data-theme="light"] .tli-meta,
+[data-theme="light"] .tli-desc {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+[data-theme="light"] .planning-list-date .pld-label {
+    color: #0a0818;
+}
+
+[data-theme="light"] .planning-list-date .pld-sub {
+    color: #2d2640;
+}
+
+/* ============================================================
+   16. RECETTES + FOURNISSEURS
+   ============================================================ */
+[data-theme="light"] .recette-card .rc-title,
+[data-theme="light"] .fournisseur-card .fc-title,
+[data-theme="light"] .mission-card .mc-title {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+[data-theme="light"] .recette-card .rc-desc,
+[data-theme="light"] .fournisseur-card .fc-meta-item,
+[data-theme="light"] .mission-card .mc-meta-item {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+/* ============================================================
+   17. PROFIL
+   ============================================================ */
+[data-theme="light"] .ph-name {
+    color: #0a0818;
+    font-weight: 800;
+}
+
+[data-theme="light"] .ph-email {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+[data-theme="light"] .ph-stat-num {
+    color: #5B1FB8;
+    font-weight: 800;
+}
+
+[data-theme="light"] .ph-stat-lbl {
+    color: #2d2640;
+    font-weight: 800;
+}
+
+[data-theme="light"] .pc-header {
+    color: #0a0818;
+    font-weight: 800;
+}
+
+[data-theme="light"] .pref-label {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+[data-theme="light"] .pref-desc {
+    color: #2d2640;
+    font-weight: 500;
+}
+
+/* ============================================================
+   18. PARAMÈTRES
+   ============================================================ */
+[data-theme="light"] .param-card .pc-title {
+    color: #0a0818;
+    font-weight: 800;
+}
+
+[data-theme="light"] .param-card .pc-desc {
+    color: #2d2640;
+    font-weight: 500;
+}
+
+/* ============================================================
+   19. CALENDRIER
+   ============================================================ */
+[data-theme="light"] .cal-day-num {
+    color: #0a0818;
+    background: rgba(108, 43, 217, 0.08);
+    font-weight: 700;
+}
+
+[data-theme="light"] .cal-week-day-name,
+[data-theme="light"] .cal-week-day-num {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+[data-theme="light"] .cal-event-label {
+    color: #0a0818;
+    font-weight: 700;
+}
+
+/* ============================================================
+   20. HUB
+   ============================================================ */
+[data-theme="light"] .hub-title {
+    background: linear-gradient(120deg, #0a0818 0%, #5B1FB8 50%, #0369a1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+[data-theme="light"] .hub-hello,
+[data-theme="light"] .hub-subtitle {
+    color: #2d2640;
+    font-weight: 600;
+}
+
+[data-theme="light"] .hub-card-title {
+    color: #0a0818;
+    font-weight: 800;
+}
+
+[data-theme="light"] .hub-card-desc {
+    color: #2d2640;
+    font-weight: 500;
+}
+
+/* ============================================================
+   21. TABS + PILLS
+   ============================================================ */
+[data-theme="light"] .client-tab,
+[data-theme="light"] .ptab,
+[data-theme="light"] .cal-filter,
+[data-theme="light"] .cal-view-btn,
+[data-theme="light"] .view-switcher .view-btn {
+    color: #2d2640;
+    font-weight: 700;
+}
+
+[data-theme="light"] .client-tab.active,
+[data-theme="light"] .ptab.active,
+[data-theme="light"] .cal-filter.active,
+[data-theme="light"] .cal-view-btn.active,
+[data-theme="light"] .view-switcher .view-btn.active {
+    color: #fff;
+    font-weight: 800;
+}
+
+/* ============================================================
+   22. INPUTS DE RECHERCHE
+   ============================================================ */
+[data-theme="light"] .search-wrap input,
+[data-theme="light"] .table-toolbar .search-wrap input {
+    color: #0a0818;
+    font-weight: 500;
+}
+
+[data-theme="light"] .search-wrap input::placeholder,
+[data-theme="light"] .table-toolbar .search-wrap input::placeholder {
+    color: #7a6f91;
+}
+
+[data-theme="light"] .table-toolbar select,
+[data-theme="light"] .table-toolbar .form-control {
+    color: #0a0818;
+    font-weight: 700;
+    background: #ffffff;
+}
+
+/* ============================================================
+   23. COMMAND PALETTE
+   ============================================================ */
+[data-theme="light"] .cmd-search input {
+    color: #0a0818;
+}
+
+[data-theme="light"] .cmd-item .cmd-label {
+    color: #0a0818;
+    font-weight: 600;
+}
+
+[data-theme="light"] .cmd-item .cmd-type {
+    color: #5a4d75;
+}
+
+/* ============================================================
+   24. TEXTES UTILITAIRES
+   ============================================================ */
+[data-theme="light"] .text-cosmic { color: #5B1FB8 !important; }
+[data-theme="light"] .text-dim { color: #2d2640 !important; }
+[data-theme="light"] .text-faint { color: #5a4d75 !important; }
+[data-theme="light"] .text-success { color: #047857 !important; }
+[data-theme="light"] .text-warning { color: #b45309 !important; }
+[data-theme="light"] .text-danger { color: #b91c1c !important; }
+[data-theme="light"] .text-gold { color: #8a6d1f !important; }
+
+/* ============================================================
+   25. SIDEBAR — Boutons colorés (Accueil, Modules, Messagerie)
+   ⚠️ CRITIQUE : garder le texte BLANC sur fond coloré
+   ============================================================ */
+
+/* Sur les boutons à fond coloré en thème clair : texte BLANC */
+[data-theme="light"] .sidebar-hub-btn,
+[data-theme="light"] .sidebar-hub-label strong,
+[data-theme="light"] .sidebar-hub-label small,
+[data-theme="light"] .sidebar-hub-icon,
+[data-theme="light"] .sidebar-hub-btn i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="light"] .sidebar-modules-btn,
+[data-theme="light"] .sidebar-modules-label strong,
+[data-theme="light"] .sidebar-modules-icon,
+[data-theme="light"] .sidebar-modules-chevron,
+[data-theme="light"] .sidebar-modules-btn i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="light"] .sidebar-chat-btn,
+[data-theme="light"] .sidebar-chat-label strong,
+[data-theme="light"] .sidebar-chat-label small,
+[data-theme="light"] .sidebar-chat-icon,
+[data-theme="light"] .sidebar-chat-arrow,
+[data-theme="light"] .sidebar-chat-btn i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="light"] .sidebar-option-btn,
+[data-theme="light"] .sidebar-option-label-v2 strong,
+[data-theme="light"] .sidebar-option-label-v2 small,
+[data-theme="light"] .sidebar-option-icon,
+[data-theme="light"] .sidebar-option-arrow,
+[data-theme="light"] .sidebar-option-btn i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Background plus saturés en mode clair pour meilleur contraste */
+[data-theme="light"] .sidebar-hub-btn {
+    background: linear-gradient(135deg,
+        rgba(108, 43, 217, 0.85) 0%,
+        rgba(59, 130, 246, 0.75) 100%) !important;
+    border-color: rgba(108, 43, 217, 0.6) !important;
+}
+
+[data-theme="light"] .sidebar-modules-btn {
+    background: linear-gradient(135deg,
+        rgba(6, 182, 212, 0.85) 0%,
+        rgba(139, 92, 246, 0.75) 50%,
+        rgba(236, 72, 153, 0.75) 100%) !important;
+    border-color: rgba(6, 182, 212, 0.6) !important;
+}
+
+[data-theme="light"] .sidebar-chat-btn {
+    background: linear-gradient(135deg,
+        rgba(6, 182, 212, 0.85) 0%,
+        rgba(99, 102, 241, 0.75) 35%,
+        rgba(139, 92, 246, 0.75) 65%,
+        rgba(236, 72, 153, 0.85) 100%) !important;
+    border-color: rgba(99, 102, 241, 0.6) !important;
+}
+
+/* Options : garder les gradients définis inline via --opt-bg */
+[data-theme="light"] .sidebar-option-btn {
+    border-color: rgba(108, 43, 217, 0.5) !important;
+}
+[data-theme="light"] .sidebar-option-btn[data-page="utilisateurs"] {
+    background: linear-gradient(135deg,
+        rgba(99, 102, 241, 0.85) 0%,
+        rgba(139, 92, 246, 0.75) 50%,
+        rgba(236, 72, 153, 0.75) 100%) !important;
+}
+[data-theme="light"] .sidebar-option-btn[data-page="parametres"] {
+    background: linear-gradient(135deg,
+        rgba(245, 158, 11, 0.85) 0%,
+        rgba(236, 72, 153, 0.75) 50%,
+        rgba(139, 92, 246, 0.75) 100%) !important;
+}
+
+/* ============================================================
+   26. SCROLLBAR
+   ============================================================ */
+[data-theme="light"] ::-webkit-scrollbar-track {
+    background: #eceef6;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #5B1FB8, #BE185D);
+}
+
+/* ============================================================
+   27. SCROLLBAR DANS CHAT
+   ============================================================ */
+[data-theme="light"] .chat-msgs::-webkit-scrollbar-thumb,
+[data-theme="light"] .chat-mod-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #5B1FB8, #BE185D);
+}

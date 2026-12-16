@@ -1,0 +1,485 @@
+/* ============================================================
+   RASOA EVENTS — Search UX V6 (KILL ULTIME)
+   Fichier : css/search-ux.css
+   ⚠️⚠️⚠️ Chargé EN DERNIER après TOUS les autres CSS
+   ============================================================ */
+
+/* ============================================================
+   1. VARIABLES
+   ============================================================ */
+:root {
+    --sx-bg:            rgba(139, 92, 246, 0.04);
+    --sx-bg-hover:      rgba(139, 92, 246, 0.07);
+    --sx-bg-focus:      rgba(139, 92, 246, 0.09);
+    --sx-border:        rgba(139, 92, 246, 0.12);
+    --sx-border-hover:  rgba(139, 92, 246, 0.25);
+    --sx-accent:        #8b5cf6;
+    --sx-radius:        12px;
+    --sx-height:        44px;
+}
+
+[data-theme="light"] {
+    --sx-bg:            #ffffff;
+    --sx-bg-hover:      #f8f7fc;
+    --sx-bg-focus:      #ffffff;
+    --sx-border:        rgba(108, 43, 217, 0.12);
+    --sx-border-hover:  rgba(108, 43, 217, 0.25);
+    --sx-accent:        #6C2BD9;
+}
+
+/* ============================================================
+   2. 🔥🔥🔥 KILL ULTIME — TOUS les inputs de recherche
+   Force : pas de bordure, pas d'ombre, pas de fond
+   Utilise :not() pour cibler TOUS sauf checkbox/radio
+   ============================================================ */
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="color"]):not([type="range"]):not([type="hidden"]),
+textarea,
+select,
+.form-control,
+[class*="input"]:not([class*="group"]):not([class*="wrap"]),
+[class*="search"] input,
+[class*="Search"] input,
+.table-toolbar input,
+.filter-wrap input,
+.cmd-search input,
+#cmdInput,
+#hubSearch {
+    /* KILL TOTAL */
+    border: 0 !important;
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    border-left: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    border-radius: 0 !important;
+
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    outline-offset: 0 !important;
+
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    -moz-box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-text-shadow: none !important;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    background-clip: padding-box !important;
+
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+
+    /* Layout */
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    box-sizing: border-box !important;
+
+    /* Rendu */
+    color: var(--text, #f0f0ff) !important;
+    -webkit-text-fill-color: var(--text, #f0f0ff) !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    caret-color: var(--sx-accent) !important;
+    overflow: visible !important;
+}
+
+/* ⚠️ EXCEPTION : les selects gardent leur style custom dans filter-wrap */
+.filter-wrap select,
+.table-toolbar select {
+    border: 1.5px solid var(--sx-border) !important;
+    border-radius: var(--sx-radius) !important;
+    background-color: var(--sx-bg) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B5CF6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 12px !important;
+    padding: 0 34px 0 14px !important;
+    height: var(--sx-height) !important;
+    min-height: var(--sx-height) !important;
+    width: auto !important;
+    min-width: 130px !important;
+    max-width: 220px !important;
+    color: var(--text, #f0f0ff) !important;
+    -webkit-text-fill-color: var(--text, #f0f0ff) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+/* Focus input : AUCUN cadre (juste le wrapper qui réagit) */
+input:focus,
+input:focus-visible,
+input:active,
+textarea:focus,
+textarea:focus-visible,
+textarea:active {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-faint, rgba(240,240,255,0.5)) !important;
+    -webkit-text-fill-color: var(--text-faint, rgba(240,240,255,0.5)) !important;
+    font-weight: 400 !important;
+    opacity: 1 !important;
+}
+
+[data-theme="light"] input,
+[data-theme="light"] input:focus,
+[data-theme="light"] input:focus-visible,
+[data-theme="light"] input:active,
+[data-theme="light"] textarea,
+[data-theme="light"] textarea:focus {
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    caret-color: #6C2BD9 !important;
+}
+
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder {
+    color: #7a6f91 !important;
+    -webkit-text-fill-color: #7a6f91 !important;
+}
+
+/* Autofill Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+input:-internal-autofill-selected,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: var(--text, #f0f0ff) !important;
+    background-color: transparent !important;
+    background: transparent !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+    border: 0 !important;
+    outline: 0 !important;
+}
+
+[data-theme="light"] input:-webkit-autofill,
+[data-theme="light"] input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #0a0818 !important;
+    background-color: transparent !important;
+}
+
+/* Chrome : retirer la croix X des search inputs */
+input::-webkit-search-decoration,
+input::-webkit-search-cancel-button,
+input::-webkit-search-results-button,
+input::-webkit-search-results-decoration {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    display: none !important;
+}
+
+/* Chrome : retirer les spinners des number */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    margin: 0 !important;
+    display: none !important;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield !important;
+    appearance: textfield !important;
+}
+
+/* ============================================================
+   3. WRAPPER : UN SEUL cadre propre
+   ============================================================ */
+
+.table-toolbar .search-wrap,
+.fourn-toolbar .search-wrap,
+.search-wrap {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+
+    padding: 0 14px !important;
+    height: var(--sx-height) !important;
+    min-height: var(--sx-height) !important;
+
+    background: var(--sx-bg) !important;
+    background-image: none !important;
+    border: 1.5px solid var(--sx-border) !important;
+    border-radius: var(--sx-radius) !important;
+
+    box-shadow: none !important;
+    outline: none !important;
+
+    flex: 1 1 280px !important;
+    min-width: 200px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.table-toolbar .search-wrap:hover,
+.search-wrap:hover {
+    background: var(--sx-bg-hover) !important;
+    border-color: var(--sx-border-hover) !important;
+}
+
+.table-toolbar .search-wrap:focus-within,
+.search-wrap:focus-within {
+    background: var(--sx-bg-focus) !important;
+    border-color: var(--sx-accent) !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1) !important;
+}
+
+/* Icône */
+.search-wrap > i,
+.search-wrap > .bi {
+    color: var(--text-dim, #a0a0b8) !important;
+    -webkit-text-fill-color: var(--text-dim, #a0a0b8) !important;
+    font-size: 17px !important;
+    flex-shrink: 0 !important;
+    opacity: 1 !important;
+    width: 20px !important;
+    height: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    pointer-events: none !important;
+}
+
+.search-wrap:focus-within > i {
+    color: var(--sx-accent) !important;
+    -webkit-text-fill-color: var(--sx-accent) !important;
+}
+
+.search-wrap::before,
+.search-wrap::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* ============================================================
+   4. TOOLBAR
+   ============================================================ */
+
+.table-toolbar {
+    border: none !important;
+    background: transparent !important;
+    padding: 16px 4px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+
+.table-toolbar > .search-wrap,
+.table-toolbar > .filter-wrap {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* ============================================================
+   5. BOUTON RESET
+   ============================================================ */
+
+.table-toolbar .btn-reset,
+.filter-wrap .btn-reset {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    background: transparent !important;
+    border: 1.5px solid var(--sx-border) !important;
+    border-radius: var(--sx-radius) !important;
+    padding: 0 16px !important;
+    height: var(--sx-height) !important;
+    color: var(--text-dim) !important;
+    -webkit-text-fill-color: var(--text-dim) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+.table-toolbar .btn-reset:hover {
+    background: var(--sx-bg-hover) !important;
+    border-color: var(--sx-border-hover) !important;
+    color: var(--sx-accent) !important;
+    -webkit-text-fill-color: var(--sx-accent) !important;
+}
+
+.table-toolbar .btn-reset i {
+    color: var(--sx-accent) !important;
+    -webkit-text-fill-color: var(--sx-accent) !important;
+    font-size: 14px !important;
+    transition: transform 0.4s ease !important;
+}
+
+.table-toolbar .btn-reset:hover i {
+    transform: rotate(-180deg) !important;
+}
+
+/* ============================================================
+   6. MOBILE
+   ============================================================ */
+
+@media (max-width: 767px) {
+    :root { --sx-height: 44px; }
+
+    .table-toolbar {
+        padding: 12px 0 !important;
+        gap: 10px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .table-toolbar .search-wrap,
+    .search-wrap {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .table-toolbar .filter-wrap {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 8px !important;
+        width: 100% !important;
+        padding-bottom: 4px !important;
+        scrollbar-width: none !important;
+    }
+
+    .table-toolbar .filter-wrap::-webkit-scrollbar { display: none !important; }
+
+    .table-toolbar select,
+    .filter-wrap select {
+        flex: 0 0 auto !important;
+        min-width: 130px !important;
+        max-width: 200px !important;
+    }
+
+    .table-toolbar .btn-reset {
+        width: var(--sx-height) !important;
+        min-width: var(--sx-height) !important;
+        max-width: var(--sx-height) !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        font-size: 0 !important;
+    }
+
+    .table-toolbar .btn-reset i { font-size: 16px !important; }
+    .table-toolbar .btn-reset span { display: none !important; }
+}
+
+/* ============================================================
+   7. THÈME CLAIR
+   ============================================================ */
+
+[data-theme="light"] .table-toolbar .search-wrap,
+[data-theme="light"] .search-wrap {
+    background: var(--sx-bg) !important;
+    border-color: var(--sx-border) !important;
+}
+
+[data-theme="light"] .filter-wrap select,
+[data-theme="light"] .table-toolbar select {
+    background-color: var(--sx-bg) !important;
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+}
+
+[data-theme="light"] .table-toolbar .btn-reset {
+    color: #5B1FB8 !important;
+    -webkit-text-fill-color: #5B1FB8 !important;
+}
+
+/* ============================================================
+   8. KILL — Modal inputs aussi (identité, etc.)
+   ⚠️ Exception : dans les modales, les inputs ont un fond
+   ============================================================ */
+
+.modal-ultra input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="color"]):not([type="range"]),
+.modal-ultra textarea {
+    border: 1.5px solid rgba(139, 92, 246, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    min-height: 46px !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    height: auto !important;
+    width: 100% !important;
+    flex: initial !important;
+}
+
+.modal-ultra input:focus,
+.modal-ultra textarea:focus {
+    border-color: var(--sx-accent) !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15) !important;
+    background-color: rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="light"] .modal-ultra input,
+[data-theme="light"] .modal-ultra textarea {
+    background-color: #ffffff !important;
+    border-color: rgba(108, 43, 217, 0.2) !important;
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+}
+
+/* ============================================================
+   9. KILL ABSOLU — Retire tout cadre interne fantôme
+   Force l'input à NE PAS hériter d'un background
+   ============================================================ */
+
+.search-wrap input,
+.search-wrap input *,
+.search-wrap input::before,
+.search-wrap input::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+}
+
+/* Force l'input à hériter du parent transparent */
+.search-wrap input {
+    background: inherit !important;
+}

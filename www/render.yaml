@@ -1,0 +1,166 @@
+# ============================================================
+# RASOA EVENTS — Configuration Render Static Site
+# Fichier : render.yaml
+# Repo : randriammaherisoa-sys/Rasoa-events
+# Branche : main
+# ============================================================
+
+services:
+  - type: web
+    name: rasoa-events
+    runtime: static
+    repo: https://github.com/randriammaherisoa-sys/Rasoa-events
+    branch: main
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: true
+
+    # ============================================================
+    # ROUTES (rewrites + redirects)
+    # ============================================================
+    routes:
+
+      # ---------- URLs propres (rewrite interne) ----------
+      - type: rewrite
+        source: /login
+        destination: /login.html
+      - type: rewrite
+        source: /hub
+        destination: /hub.html
+      - type: rewrite
+        source: /aujourdhui
+        destination: /aujourdhui.html
+      - type: rewrite
+        source: /dashboard
+        destination: /dashboard.html
+      - type: rewrite
+        source: /clients
+        destination: /clients.html
+      - type: rewrite
+        source: /commandes
+        destination: /commandes.html
+      - type: rewrite
+        source: /devis
+        destination: /devis.html
+      - type: rewrite
+        source: /factures
+        destination: /factures.html
+      - type: rewrite
+        source: /finance
+        destination: /finance.html
+      - type: rewrite
+        source: /recettes
+        destination: /recettes.html
+      - type: rewrite
+        source: /planning
+        destination: /planning.html
+      - type: rewrite
+        source: /calendrier
+        destination: /calendrier.html
+      - type: rewrite
+        source: /employes
+        destination: /employes.html
+      - type: rewrite
+        source: /utilisateurs
+        destination: /utilisateurs.html
+      - type: rewrite
+        source: /fournisseurs
+        destination: /fournisseurs.html
+      - type: rewrite
+        source: /parametres
+        destination: /parametres.html
+      - type: rewrite
+        source: /profil
+        destination: /profil.html
+      - type: rewrite
+        source: /client-acces
+        destination: /client-acces.html
+      - type: rewrite
+        source: /fournisseur-acces
+        destination: /fournisseur-acces.html
+
+      # ---------- Alias / anciennes routes (redirect 301) ----------
+      - type: redirect
+        source: /home
+        destination: /hub.html
+        statusCode: 301
+      - type: redirect
+        source: /index
+        destination: /hub.html
+        statusCode: 301
+      - type: redirect
+        source: /tableau
+        destination: /dashboard.html
+        statusCode: 301
+      - type: redirect
+        source: /events
+        destination: /commandes.html
+        statusCode: 301
+      - type: redirect
+        source: /rh
+        destination: /employes.html
+        statusCode: 301
+      - type: redirect
+        source: /users
+        destination: /utilisateurs.html
+        statusCode: 301
+      - type: redirect
+        source: /settings
+        destination: /parametres.html
+        statusCode: 301
+
+      # ---------- Fallback 404 ----------
+      - type: rewrite
+        source: /*
+        destination: /404.html
+
+    # ============================================================
+    # HEADERS
+    # ============================================================
+    headers:
+
+      # Service Worker — ne pas mettre en cache agressif
+      - path: /service-worker.js
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /service-worker.js
+        name: Service-Worker-Allowed
+        value: /
+
+      # Manifest PWA
+      - path: /manifest.json
+        name: Content-Type
+        value: application/manifest+json
+      - path: /manifest.json
+        name: Cache-Control
+        value: public, max-age=3600
+
+      # Sécurité globale
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+
+      # Cache long pour les assets statiques
+      - path: /css/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /js/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+
+      # HTML — cache court avec revalidation
+      - path: /*.html
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate

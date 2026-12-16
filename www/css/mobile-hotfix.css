@@ -1,0 +1,368 @@
+/* ============================================================
+   RASOA EVENTS — Mobile Hotfix V3
+   Fichier : css/mobile-hotfix.css
+   ⚠️ Chargé EN DERNIER
+   Neutralise les règles cassantes + agrandit les inputs
+   ============================================================ */
+
+/* ============================================================
+   1. NEUTRALISER position:fixed + touch-action:none sur body.modal-open
+   ⚠️ RÈGLES CRITIQUES — NE PAS SUPPRIMER
+   ============================================================ */
+
+html body.modal-open,
+body.modal-open,
+body.modal-open.dark,
+html[data-theme] body.modal-open {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    touch-action: auto !important;
+    overflow: hidden !important; /* on bloque le scroll du fond */
+    /* MAIS on ne met PAS position:fixed qui casse tout */
+}
+
+/* ============================================================
+   2. AUTORISER LE SCROLL DANS LES MODALES
+   ============================================================ */
+
+.modal-ultra,
+.modal-ultra > .modal-content,
+.modal-ultra > .modal-content > form,
+.modal-ultra > .modal-content > [id$="Body"],
+.modal-ultra > .modal-content > .modal-body-custom,
+.modal-ultra > .modal-content > #sectionBody,
+.modal-ultra > .modal-content > div {
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+.modal-ultra > .modal-content > form,
+.modal-ultra > .modal-content > [id$="Body"],
+.modal-ultra > .modal-content > .modal-body-custom,
+.modal-ultra > .modal-content > #sectionBody {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overscroll-behavior: contain !important;
+}
+
+/* ============================================================
+   3. INPUTS — AGRANDIS + LISIBLES (dans les 2 thèmes)
+   ⚠️ Utilise html[data-theme] pour être ultra-spécifique
+   ============================================================ */
+
+/* ---------- Base commune : taille généreuse ---------- */
+html body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+html body select,
+html body textarea,
+html body .form-control {
+    min-height: 52px !important;
+    padding: 14px 16px !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    font-weight: 600 !important;
+    border-radius: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    filter: none !important;
+    opacity: 1 !important;
+    -webkit-text-size-adjust: 100% !important;
+}
+
+html body textarea.form-control,
+html body textarea {
+    min-height: 110px !important;
+    line-height: 1.6 !important;
+}
+
+/* Mobile : encore plus généreux */
+@media (max-width: 767px) {
+    html body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+    html body select,
+    html body textarea,
+    html body .form-control {
+        min-height: 56px !important;
+        padding: 16px 18px !important;
+        font-size: 16px !important;
+    }
+    html body textarea.form-control,
+    html body textarea {
+        min-height: 130px !important;
+    }
+}
+
+/* ============================================================
+   4. COULEURS FORCÉES — THÈME CLAIR
+   ⚠️ Sélecteurs ultra-spécifiques pour TOUT écraser
+   ============================================================ */
+
+html[data-theme="light"] body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+html[data-theme="light"] body select,
+html[data-theme="light"] body textarea,
+html[data-theme="light"] body .form-control,
+html[data-theme="light"] .modal-ultra input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] .modal-ultra select,
+html[data-theme="light"] .modal-ultra textarea,
+html[data-theme="light"] .modal-ultra .form-control {
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    border: 1.5px solid rgba(108, 43, 217, 0.25) !important;
+    caret-color: #6C2BD9 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+}
+
+html[data-theme="light"] body input::placeholder,
+html[data-theme="light"] body textarea::placeholder,
+html[data-theme="light"] .modal-ultra input::placeholder,
+html[data-theme="light"] .modal-ultra textarea::placeholder {
+    color: #7a6f91 !important;
+    -webkit-text-fill-color: #7a6f91 !important;
+    opacity: 1 !important;
+}
+
+html[data-theme="light"] body input:focus,
+html[data-theme="light"] body select:focus,
+html[data-theme="light"] body textarea:focus,
+html[data-theme="light"] body .form-control:focus {
+    border-color: #5B1FB8 !important;
+    box-shadow: 0 0 0 4px rgba(108, 43, 217, 0.15) !important;
+    color: #0a0818 !important;
+    -webkit-text-fill-color: #0a0818 !important;
+    background-color: #ffffff !important;
+}
+
+html[data-theme="light"] body input[readonly],
+html[data-theme="light"] body input:disabled,
+html[data-theme="light"] body textarea[readonly] {
+    color: #4b5563 !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    background-color: #f5f5f5 !important;
+}
+
+/* ============================================================
+   5. COULEURS FORCÉES — THÈME SOMBRE
+   ============================================================ */
+
+html:not([data-theme="light"]) body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+html:not([data-theme="light"]) body select,
+html:not([data-theme="light"]) body textarea,
+html:not([data-theme="light"]) body .form-control,
+html:not([data-theme="light"]) .modal-ultra input:not([type="checkbox"]):not([type="radio"]),
+html:not([data-theme="light"]) .modal-ultra select,
+html:not([data-theme="light"]) .modal-ultra textarea,
+html:not([data-theme="light"]) .modal-ultra .form-control {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+    caret-color: #c4b5fd !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+}
+
+html:not([data-theme="light"]) body input::placeholder,
+html:not([data-theme="light"]) body textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.5) !important;
+    opacity: 1 !important;
+}
+
+html:not([data-theme="light"]) body input:focus,
+html:not([data-theme="light"]) body select:focus,
+html:not([data-theme="light"]) body textarea:focus {
+    border-color: #a78bfa !important;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   6. LIGNES DE PRESTATIONS — AGRANDIES
+   ============================================================ */
+
+html body .lignes-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 12px !important;
+}
+
+html body .lignes-container .ligne-row {
+    display: grid !important;
+    grid-template-columns: minmax(140px, 2.5fr) minmax(80px, 0.9fr) minmax(100px, 1.2fr) minmax(100px, 1.2fr) auto !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+    padding: 10px !important;
+    min-height: 64px !important;
+}
+
+html body .lignes-container .ligne-row input {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 12px 14px !important;
+    min-height: 52px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+}
+
+html body .lignes-container .ligne-row .ligne-quantite,
+html body .lignes-container .ligne-row .ligne-prix,
+html body .lignes-container .ligne-row .ligne-total {
+    text-align: right !important;
+    font-family: var(--font-number, 'Impact', sans-serif) !important;
+}
+
+html body .lignes-container .ligne-row .btn-remove-ligne {
+    width: 48px !important;
+    height: 52px !important;
+    min-width: 48px !important;
+    flex-shrink: 0 !important;
+}
+
+/* 📱 MOBILE : lignes empilées */
+@media (max-width: 640px) {
+    html body .lignes-header { display: none !important; }
+
+    html body .lignes-container .ligne-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        padding: 12px !important;
+    }
+
+    html body .lignes-container .ligne-row input.ligne-designation {
+        grid-column: 1 / -1 !important;
+        min-height: 56px !important;
+        font-size: 16px !important;
+    }
+
+    html body .lignes-container .ligne-row input {
+        min-height: 56px !important;
+        font-size: 15px !important;
+    }
+
+    html body .lignes-container .ligne-row .btn-remove-ligne {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-height: 52px !important;
+    }
+}
+
+/* ============================================================
+   7. RESSOURCES (matériel + ingrédients)
+   ============================================================ */
+
+html body .ressources-modern .ressource-row {
+    display: grid !important;
+    grid-template-columns: minmax(140px, 2fr) minmax(90px, 1fr) minmax(70px, 0.7fr) minmax(80px, 0.9fr) minmax(90px, 1fr) auto !important;
+    gap: 8px !important;
+    align-items: stretch !important;
+    padding: 10px !important;
+    min-height: 64px !important;
+}
+
+html body .ressources-modern .ressource-row input,
+html body .ressources-modern .ressource-row select,
+html body .ressources-modern .ressource-row .form-control {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+@media (max-width: 640px) {
+    html body .ressources-modern .ressource-header { display: none !important; }
+
+    html body .ressources-modern .ressource-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        padding: 12px !important;
+    }
+
+    html body .ressources-modern .ressource-row input,
+    html body .ressources-modern .ressource-row select {
+        min-height: 56px !important;
+        font-size: 15px !important;
+    }
+
+    html body .ressources-modern .ressource-row input.ressource-nom {
+        grid-column: 1 / -1 !important;
+    }
+
+    html body .ressources-modern .ressource-row .btn-remove {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-height: 52px !important;
+    }
+}
+
+/* ============================================================
+   8. INPUTS SPÉCIAUX
+   ============================================================ */
+html body input[type="date"],
+html body input[type="time"],
+html body input[type="datetime-local"] {
+    min-height: 52px !important;
+    padding: 14px 16px !important;
+    font-size: 15px !important;
+    min-width: 140px !important;
+}
+
+html body input[type="number"] {
+    min-width: 100px !important;
+    text-align: right !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+/* ============================================================
+   9. DÉTAILS (dans les modales)
+   ============================================================ */
+html body .modal-ultra .detail-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 14px 0 !important;
+}
+
+html body .modal-ultra .detail-row .label {
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+}
+
+html body .modal-ultra .detail-row .value {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    font-size: 14px !important;
+    word-break: break-word !important;
+}
+
+/* ============================================================
+   10. SAFE : neutraliser tout résidu cassant
+   ============================================================ */
+body {
+    /* Toujours permettre au contenu de grandir naturellement */
+    min-height: 100dvh !important;
+}
+
+/* Le body ne doit jamais être position:fixed */
+html body:not(#avatarModal) {
+    position: static !important;
+}

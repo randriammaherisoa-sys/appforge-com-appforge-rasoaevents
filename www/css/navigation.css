@@ -1,0 +1,221 @@
+/* ============================================================
+   RASOA EVENTS — NAVIGATION (breadcrumb + onglets)
+   Fichier : css/navigation.css
+   Version : 1.0
+   ============================================================ */
+
+/* ============================================================
+   1. BREADCRUMB — Fil d'Ariane
+   ============================================================ */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--text-muted);
+  background: var(--glass-bg-light);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  backdrop-filter: var(--glass-blur-sm);
+  flex-wrap: wrap;
+  animation: fadeInDown var(--duration-normal) var(--ease-out);
+}
+
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.breadcrumb__item:hover {
+  color: var(--c-primary);
+}
+
+.breadcrumb__item--current {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-bold);
+  pointer-events: none;
+}
+
+.breadcrumb__separator {
+  color: var(--text-faint);
+  font-size: var(--text-small);
+  user-select: none;
+}
+
+.breadcrumb__icon {
+  color: var(--c-primary);
+  font-size: 13px;
+}
+
+/* ============================================================
+   2. ONGLETS DANS LES MODALES
+   ============================================================ */
+.modal-tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  margin-bottom: var(--space-5);
+  background: var(--glass-bg-light);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.modal-tabs::-webkit-scrollbar { display: none; }
+
+.modal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--duration-normal) var(--ease-bounce);
+  flex-shrink: 0;
+  min-height: 40px;
+}
+
+.modal-tab i {
+  font-size: 14px;
+  transition: transform var(--duration-normal) var(--ease-bounce);
+}
+
+.modal-tab:hover {
+  color: var(--text-primary);
+  background: rgba(139, 92, 246, 0.08);
+}
+
+.modal-tab:hover i {
+  transform: scale(1.15);
+}
+
+.modal-tab.active {
+  background: var(--grad-signature);
+  color: #fff;
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.modal-tab.active i {
+  color: #fff;
+}
+
+.modal-tab-content {
+  display: none;
+  animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+.modal-tab-content.active {
+  display: block;
+}
+
+/* ============================================================
+   3. MENU CONTEXTUEL (clic droit)
+   ============================================================ */
+.context-menu {
+  position: fixed;
+  z-index: var(--z-modal-top);
+  min-width: 200px;
+  padding: var(--space-2);
+  background: var(--bg-elevated, #1a1a28);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: var(--glass-blur-md);
+  opacity: 0;
+  transform: scale(0.95) translateY(-4px);
+  transition: opacity var(--duration-fast), transform var(--duration-fast) var(--ease-bounce);
+  pointer-events: none;
+}
+
+.context-menu.open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.context-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: var(--text-small);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.context-menu__item i {
+  color: var(--c-primary);
+  font-size: 15px;
+  width: 18px;
+  text-align: center;
+  transition: transform var(--duration-fast) var(--ease-bounce);
+}
+
+.context-menu__item:hover {
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--c-primary);
+}
+
+.context-menu__item:hover i {
+  transform: scale(1.15);
+}
+
+.context-menu__item--danger {
+  color: #fca5a5;
+}
+
+.context-menu__item--danger i {
+  color: #ef4444;
+}
+
+.context-menu__item--danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.context-menu__divider {
+  height: 1px;
+  margin: var(--space-2) var(--space-3);
+  background: var(--glass-border);
+}
+
+/* ============================================================
+   4. THÈME CLAIR
+   ============================================================ */
+[data-theme="light"] .breadcrumb {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="light"] .modal-tabs {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="light"] .context-menu {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,1131 @@
+/* ============================================================
+   RASOA EVENTS — HUB D'ACCUEIL
+   Fichier : css/hub.css
+   Version : 8.3 — Marges symétriques (logo centré)
+   ============================================================ */
+
+/* ============================================================
+   1. BODY
+   ============================================================ */
+.hub-body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-body, #0a0a12);
+  color: var(--text-primary, #f5f5fa);
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   2. FOND CINÉMATIQUE
+   ============================================================ */
+.hub-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(139, 92, 246, 0.12), transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(6, 182, 212, 0.10), transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.06), transparent 70%),
+    var(--bg-body, #0a0a12);
+}
+
+.hub-bg-grid {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(rgba(139,92,246,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  animation: hubGridPan 60s linear infinite;
+}
+@keyframes hubGridPan {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 560px 560px, 560px 560px; }
+}
+
+.hub-bg-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.hub-bg-aurora--1 {
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, #8b5cf6, transparent 70%);
+  top: -20%; left: -15%;
+  animation: hubAurora 22s ease-in-out infinite;
+}
+.hub-bg-aurora--2 {
+  width: 55vw; height: 55vw;
+  background: radial-gradient(circle, #06b6d4, transparent 70%);
+  bottom: -25%; right: -15%;
+  animation: hubAurora 26s ease-in-out infinite reverse;
+}
+.hub-bg-aurora--3 {
+  width: 45vw; height: 45vw;
+  background: radial-gradient(circle, #ec4899, transparent 70%);
+  top: 30%; left: 60%;
+  animation: hubAurora 30s ease-in-out infinite;
+  animation-delay: -8s;
+}
+@keyframes hubAurora {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(60px, -50px) scale(1.15); }
+  66%      { transform: translate(-50px, 60px) scale(0.9); }
+}
+
+.hub-bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  will-change: transform;
+}
+.hub-bg-glow--1 { width: 320px; height: 320px; background: #8b5cf6; top: 10%; left: 15%; animation: hubFloat 14s ease-in-out infinite; }
+.hub-bg-glow--2 { width: 280px; height: 280px; background: #06b6d4; top: 60%; left: 75%; animation: hubFloat 18s ease-in-out infinite; animation-delay: -4s; }
+.hub-bg-glow--3 { width: 220px; height: 220px; background: #ec4899; top: 75%; left: 25%; animation: hubFloat 16s ease-in-out infinite; animation-delay: -8s; }
+.hub-bg-glow--4 { width: 200px; height: 200px; background: #f59e0b; top: 25%; left: 65%; animation: hubFloat 20s ease-in-out infinite; animation-delay: -12s; }
+.hub-bg-glow--5 { width: 180px; height: 180px; background: #10b981; top: 80%; left: 55%; animation: hubFloat 24s ease-in-out infinite; animation-delay: -16s; }
+
+@keyframes hubFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(40px, -30px) scale(1.15); }
+}
+
+#hubParticles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hub-bg-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   3. LAYOUT
+   ============================================================ */
+.hub-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.hub-main.is-ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   4. LOGO — En dehors de la carte
+   ⚠️ Compense les marges transparentes du PNG
+   Formule : margin-top = margin-bottom = -(img_height - logo_height) / 2
+   Exemple desktop : -(300 - 140) / 2 = -80px
+   ============================================================ */
+.hub-logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+  margin-bottom: 16px !important;
+  padding: 0 !important;
+  padding-left: 4px !important;
+  height: 140px !important;
+  min-height: 0 !important;
+  max-height: 140px !important;
+  overflow: hidden !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+}
+
+.hub-logo img {
+  height: 300px !important;
+  width: auto !important;
+  max-height: none !important;
+  max-width: none !important;
+  margin-top: -80px !important;
+  margin-bottom: -80px !important;
+  object-fit: contain !important;
+  display: block !important;
+  padding: 0 !important;
+  filter: drop-shadow(0 3px 10px rgba(139, 92, 246, 0.35));
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hub-logo img:hover {
+  transform: scale(1.03);
+}
+
+/* ---------- Header principal (carte) ---------- */
+.hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 24px 26px;
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.035),
+    rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 24px;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  position: relative;
+  overflow: hidden;
+  flex-wrap: wrap;
+}
+
+.hub-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #8b5cf6, #06b6d4, #ec4899, transparent);
+  background-size: 200% 100%;
+  animation: hubTitleShine 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes hubTitleShine {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+[data-theme="light"] .hub-header {
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  border-color: rgba(108,43,217,0.12);
+  box-shadow: 0 12px 40px -16px rgba(108,43,217,0.15);
+}
+
+/* ---------- Carte user ---------- */
+.hub-user-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* ---------- Avatar rond ---------- */
+.hub-avatar {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
+  min-height: 100px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+  box-shadow:
+    0 16px 40px -12px rgba(139, 92, 246, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation: hubAvatarFloat 6s ease-in-out infinite;
+  isolation: isolate;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.hub-avatar:hover { transform: scale(1.04); }
+
+.hub-avatar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.05));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hub-avatar-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(139, 92, 246, 0.9) 90deg,
+    rgba(6, 182, 212, 0.9) 180deg,
+    rgba(236, 72, 153, 0.9) 270deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  padding: 3px;
+  animation: hubAvatarRing 5s linear infinite;
+  pointer-events: none;
+  z-index: 4;
+  filter: blur(0.5px);
+}
+
+@keyframes hubAvatarRing { to { transform: rotate(360deg); } }
+
+.hub-avatar-letter {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 2;
+  line-height: 1;
+}
+
+.hub-avatar img,
+#hubAvatarImg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  display: block !important;
+  z-index: 2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@keyframes hubAvatarFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+/* ---------- Textes ---------- */
+.hub-user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.hub-hello {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--text-muted, #a0a0b8);
+  letter-spacing: 0.02em;
+}
+
+.hub-title {
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--text-primary, #f5f5fa);
+}
+
+.hub-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted, #a0a0b8);
+  margin: 0;
+  text-transform: capitalize;
+}
+
+/* ---------- Actions ---------- */
+.hub-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.hub-actions-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hub-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 0 14px;
+  height: 44px;
+  min-width: 260px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.hub-search:focus-within {
+  border-color: rgba(139,92,246,0.6);
+  box-shadow:
+    0 0 0 4px rgba(139,92,246,0.15),
+    0 12px 30px -10px rgba(139,92,246,0.5);
+  background: rgba(0,0,0,0.35);
+  transform: translateY(-1px);
+}
+
+.hub-search i {
+  color: var(--text-muted, #a0a0b8);
+  margin-right: 10px;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.hub-search:focus-within i { color: #c4b5fd; }
+
+.hub-search input {
+  background: transparent;
+  border: 0; outline: 0;
+  color: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+  padding: 0;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.hub-search input::placeholder { color: var(--text-muted, #a0a0b8); }
+
+.hub-search-kbd {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted, #a0a0b8);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 3px 6px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.hub-icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-primary, #fff);
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  flex-shrink: 0;
+}
+
+.hub-icon-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  border-color: rgba(139,92,246,0.6);
+  background: rgba(139,92,246,0.15);
+  box-shadow: 0 16px 40px -12px rgba(139,92,246,0.7);
+}
+
+.hub-icon-btn:hover i { transform: rotate(-8deg) scale(1.15); }
+.hub-icon-btn i { transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+
+.hub-icon-btn--danger:hover {
+  border-color: rgba(239,68,68,0.6);
+  background: rgba(239,68,68,0.15);
+  box-shadow: 0 16px 40px -12px rgba(239,68,68,0.7);
+}
+
+.hub-badge {
+  position: absolute;
+  top: -6px; right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px -4px rgba(239, 68, 68, 0.8);
+  animation: hubPulse 2s ease-in-out infinite;
+  border: 2px solid var(--bg-body, #0a0a12);
+}
+
+@keyframes hubPulse {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.18); }
+}
+
+/* ============================================================
+   5. GRILLE DE MODULES
+   ============================================================ */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+@media (min-width: 640px)  { .hub-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+@media (min-width: 900px)  { .hub-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+@media (min-width: 1200px) { .hub-grid { grid-template-columns: repeat(4, 1fr); gap: 22px; } }
+
+/* ============================================================
+   6. CARTE MODULE
+   ============================================================ */
+.hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 20px 20px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition:
+    transform 0.45s cubic-bezier(0.34,1.56,0.64,1),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease,
+    background 0.35s ease;
+  will-change: transform;
+}
+
+.hub-card.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.34,1.56,0.64,1),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease,
+    background 0.35s ease;
+}
+
+.hub-card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(139,92,246,0.25),
+    transparent 60%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+.hub-card:hover .hub-card-glow { opacity: 1; }
+
+.hub-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(139,92,246,0.45);
+  background: rgba(255,255,255,0.055);
+  box-shadow:
+    0 24px 60px -20px rgba(139,92,246,0.55),
+    0 0 0 1px rgba(139,92,246,0.15) inset;
+}
+
+.hub-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg,
+    var(--accent, #8b5cf6) 0%,
+    transparent 40%,
+    transparent 60%,
+    var(--accent, #8b5cf6) 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.hub-card:hover::before { opacity: 0.6; }
+
+/* ============================================================
+   7. ACCENTS PAR COULEUR
+   ============================================================ */
+.hub-card[data-accent="violet"] { --accent: #8b5cf6; --accent-soft: rgba(139,92,246,0.18); }
+.hub-card[data-accent="blue"]   { --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.18); }
+.hub-card[data-accent="cyan"]   { --accent: #06b6d4; --accent-soft: rgba(6,182,212,0.18); }
+.hub-card[data-accent="green"]  { --accent: #10b981; --accent-soft: rgba(16,185,129,0.18); }
+.hub-card[data-accent="gold"]   { --accent: #f59e0b; --accent-soft: rgba(245,158,11,0.18); }
+.hub-card[data-accent="pink"]   { --accent: #ec4899; --accent-soft: rgba(236,72,153,0.18); }
+.hub-card[data-accent="indigo"] { --accent: #6366f1; --accent-soft: rgba(99,102,241,0.18); }
+.hub-card[data-accent="orange"] { --accent: #f97316; --accent-soft: rgba(249,115,22,0.18); }
+.hub-card[data-accent="red"]    { --accent: #ef4444; --accent-soft: rgba(239,68,68,0.18); }
+.hub-card[data-accent="slate"]  { --accent: #64748b; --accent-soft: rgba(100,116,139,0.18); }
+.hub-card[data-accent="teal"]   { --accent: #14b8a6; --accent-soft: rgba(20,184,166,0.18); }
+
+.hub-card:hover .hub-card-glow {
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-soft, rgba(139,92,246,0.25)),
+    transparent 60%
+  );
+}
+
+/* ============================================================
+   8. ICÔNE
+   ============================================================ */
+.hub-card-icon {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #fff;
+  background: linear-gradient(135deg,
+    var(--accent, #8b5cf6),
+    color-mix(in srgb, var(--accent, #8b5cf6) 60%, #000));
+  box-shadow: 0 10px 30px -10px var(--accent, #8b5cf6);
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s ease;
+}
+
+.hub-card:hover .hub-card-icon {
+  transform: translateY(-2px) rotate(-6deg) scale(1.08);
+  box-shadow: 0 18px 45px -12px var(--accent, #8b5cf6);
+}
+
+/* ============================================================
+   9. CORPS
+   ============================================================ */
+.hub-card-body {
+  position: relative;
+  z-index: 1;
+}
+
+.hub-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+.hub-card:hover .hub-card-title { color: #fff; }
+[data-theme="light"] .hub-card:hover .hub-card-title { color: #1a1030; }
+
+.hub-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted, #a0a0b8);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   10. FLÈCHE
+   ============================================================ */
+.hub-card-arrow {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted, #a0a0b8);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1), color 0.3s ease;
+  z-index: 2;
+}
+.hub-card:hover .hub-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--accent, #8b5cf6);
+}
+
+/* ============================================================
+   11. BADGE COMPTAGE
+   ============================================================ */
+.hub-badge-count {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg,
+    var(--accent, #8b5cf6),
+    color-mix(in srgb, var(--accent, #8b5cf6) 60%, #000));
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px -6px var(--accent, #8b5cf6);
+  z-index: 2;
+  animation: hubPulse 2.4s ease-in-out infinite;
+}
+
+/* ============================================================
+   12. RIPPLE + CLICK RING
+   ============================================================ */
+.hub-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255,255,255,0.35);
+  pointer-events: none;
+  animation: hubRipple 0.6s ease-out forwards;
+  z-index: 4;
+}
+@keyframes hubRipple {
+  to { transform: scale(3); opacity: 0; }
+}
+
+.hub-click-ring {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--accent, #8b5cf6);
+  pointer-events: none;
+  animation: hubClickRing 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  z-index: 5;
+}
+@keyframes hubClickRing {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(30); opacity: 0; }
+}
+
+/* ============================================================
+   13. EMPTY
+   ============================================================ */
+.hub-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted, #a0a0b8);
+}
+.hub-empty i {
+  font-size: 3rem;
+  opacity: 0.4;
+  display: block;
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+.hub-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted, #a0a0b8);
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  gap: 12px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+/* ============================================================
+   15. THÈME CLAIR
+   ============================================================ */
+[data-theme="light"] .hub-body {
+  background: #f6f7fb;
+  color: #1a1a2e;
+}
+[data-theme="light"] .hub-bg {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(124, 58, 237, 0.10), transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(8, 145, 178, 0.08), transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(219, 39, 119, 0.05), transparent 70%),
+    #f6f7fb;
+}
+[data-theme="light"] .hub-bg-grid {
+  background-image:
+    linear-gradient(rgba(124,58,237,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,0.08) 1px, transparent 1px);
+}
+[data-theme="light"] .hub-bg-aurora { opacity: 0.3; }
+[data-theme="light"] .hub-bg-glow { opacity: 0.25; }
+[data-theme="light"] .hub-bg-noise { opacity: 0.02; }
+
+[data-theme="light"] .hub-card {
+  background: rgba(255,255,255,0.85);
+  border-color: rgba(0,0,0,0.06);
+}
+[data-theme="light"] .hub-card:hover {
+  background: #ffffff;
+  box-shadow:
+    0 30px 70px -22px rgba(124,58,237,0.3),
+    0 0 0 1px rgba(124,58,237,0.15) inset;
+}
+[data-theme="light"] .hub-card-title { color: #1a1a2e; }
+[data-theme="light"] .hub-card-desc  { color: #6b6b85; }
+[data-theme="light"] .hub-icon-btn,
+[data-theme="light"] .hub-search {
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(0,0,0,0.08);
+  color: #1a1a2e;
+}
+[data-theme="light"] .hub-search input { color: #1a1a2e; }
+[data-theme="light"] .hub-search input::placeholder { color: #8b8ba0; }
+[data-theme="light"] .hub-footer { border-top-color: rgba(0,0,0,0.06); }
+[data-theme="light"] .hub-hello,
+[data-theme="light"] .hub-subtitle { color: #6b6b85; }
+[data-theme="light"] .hub-title { color: #1a1a2e; }
+
+/* ============================================================
+   16. SECTION OPTIONS DU HUB
+   ============================================================ */
+.hub-options {
+  margin-top: 8px;
+  margin-bottom: 32px;
+}
+
+.hub-options-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-muted, #a0a0b8);
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+
+.hub-options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .hub-options-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+}
+
+.hub-option-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(135deg,
+    rgba(139, 92, 246, 0.06),
+    rgba(6, 182, 212, 0.03));
+  border: 1px solid rgba(139, 92, 246, 0.15);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  isolation: isolate;
+}
+
+.hub-option-card.is-hidden {
+  display: none !important;
+}
+
+.hub-option-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 92, 246, 0.5);
+  background: linear-gradient(135deg,
+    rgba(139, 92, 246, 0.12),
+    rgba(6, 182, 212, 0.06));
+  box-shadow:
+    0 18px 40px -14px rgba(139, 92, 246, 0.5),
+    0 0 0 1px rgba(139, 92, 246, 0.15) inset;
+}
+
+.hub-option-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  box-shadow: 0 8px 22px -8px rgba(139, 92, 246, 0.7);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hub-option-card:hover .hub-option-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.hub-option-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.hub-option-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--text-primary, #fff);
+  letter-spacing: -0.01em;
+}
+
+.hub-option-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted, #a0a0b8);
+  margin: 0;
+}
+
+.hub-option-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted, #a0a0b8);
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hub-option-card:hover .hub-option-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: #c4b5fd;
+}
+
+[data-theme="light"] .hub-option-card {
+  background: linear-gradient(135deg,
+    rgba(124, 58, 237, 0.06),
+    rgba(8, 145, 178, 0.03));
+  border-color: rgba(124, 58, 237, 0.18);
+}
+[data-theme="light"] .hub-option-title { color: #0f0a1e; }
+[data-theme="light"] .hub-option-desc  { color: #5a5570; }
+[data-theme="light"] .hub-options-title { color: #5a5570; }
+
+/* ============================================================
+   17. RESPONSIVE — TABLETTE (≤1024px)
+   ============================================================ */
+@media (max-width: 1024px) {
+  .hub-main { padding: 18px 24px 40px; }
+  .hub-logo { height: 120px !important; max-height: 120px !important; }
+  .hub-logo img {
+    height: 250px !important;
+    margin-top: -65px !important;
+    margin-bottom: -65px !important;
+  }
+  .hub-avatar { width: 88px; height: 88px; min-width: 88px; min-height: 88px; }
+  .hub-avatar-letter { font-size: 2.2rem; }
+  .hub-search { min-width: 220px; }
+}
+
+/* ============================================================
+   18. RESPONSIVE — TABLETTE (≤900px)
+   ============================================================ */
+@media (max-width: 900px) {
+  .hub-main { padding: 18px 20px 36px; }
+  .hub-logo { height: 110px !important; max-height: 110px !important; margin-bottom: 14px !important; }
+  .hub-logo img {
+    height: 220px !important;
+    margin-top: -55px !important;
+    margin-bottom: -55px !important;
+  }
+  .hub-header {
+    gap: 16px;
+    padding: 18px 20px;
+  }
+  .hub-user-card { gap: 14px; }
+  .hub-avatar { width: 80px; height: 80px; min-width: 80px; min-height: 80px; }
+  .hub-avatar-letter { font-size: 2rem; }
+  .hub-avatar-ring { inset: -7px; }
+  .hub-search { min-width: 200px; height: 42px; }
+  .hub-icon-btn { width: 42px; height: 42px; }
+}
+
+/* ============================================================
+   19. RESPONSIVE — MOBILE (≤640px)
+   ============================================================ */
+@media (max-width: 640px) {
+  .hub-main { padding: 16px 14px 30px; }
+
+  .hub-logo { height: 90px !important; max-height: 90px !important; margin-bottom: 12px !important; }
+  .hub-logo img {
+    height: 200px !important;
+    margin-top: -55px !important;
+    margin-bottom: -55px !important;
+  }
+
+  .hub-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+    gap: 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  .hub-user-card { gap: 12px; width: 100%; }
+
+  .hub-avatar { width: 76px; height: 76px; min-width: 76px; min-height: 76px; }
+  .hub-avatar-letter { font-size: 1.8rem; }
+  .hub-avatar-ring { inset: -6px; padding: 2px; }
+
+  .hub-hello { font-size: 0.8rem; }
+  .hub-title { font-size: 1.15rem; }
+  .hub-subtitle { font-size: 0.78rem; }
+
+  .hub-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .hub-search { min-width: 0; width: 100%; flex: 1; height: 42px; }
+  .hub-search-kbd { display: none; }
+
+  .hub-actions-group {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hub-actions-group .hub-icon-btn { flex: 1; height: 42px; }
+
+  .hub-grid { gap: 14px; margin-bottom: 24px; }
+
+  .hub-card {
+    padding: 18px 16px 16px;
+    gap: 12px;
+    border-radius: 18px;
+  }
+  .hub-card-icon { width: 48px; height: 48px; border-radius: 14px; font-size: 1.3rem; }
+  .hub-card-title { font-size: 0.95rem; }
+  .hub-card-desc  { font-size: 0.76rem; }
+  .hub-card-arrow { top: 18px; right: 16px; font-size: 0.8rem; }
+  .hub-badge-count { top: 14px; right: 14px; min-width: 22px; height: 22px; font-size: 0.68rem; }
+
+  .hub-footer { font-size: 0.72rem; padding-top: 16px; }
+}
+
+/* ============================================================
+   20. RESPONSIVE — TRÈS PETIT ÉCRAN (≤400px)
+   ============================================================ */
+@media (max-width: 400px) {
+  .hub-main { padding: 14px 12px 24px; }
+
+  .hub-logo { height: 70px !important; max-height: 70px !important; margin-bottom: 10px !important; }
+  .hub-logo img {
+    height: 150px !important;
+    margin-top: -40px !important;
+    margin-bottom: -40px !important;
+  }
+
+  .hub-header { padding: 14px; gap: 12px; }
+  .hub-user-card { gap: 10px; }
+  .hub-avatar { width: 68px; height: 68px; min-width: 68px; min-height: 68px; }
+  .hub-avatar-letter { font-size: 1.6rem; }
+  .hub-avatar-ring { inset: -5px; padding: 2px; }
+  .hub-hello { font-size: 0.75rem; }
+  .hub-title { font-size: 1rem; }
+  .hub-subtitle { font-size: 0.72rem; }
+
+  .hub-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  .hub-card { padding: 16px 14px 14px; gap: 10px; }
+  .hub-card-icon { width: 44px; height: 44px; font-size: 1.2rem; }
+  .hub-card-title { font-size: 0.9rem; }
+  .hub-card-desc  { font-size: 0.72rem; }
+}
+
+/* ============================================================
+   21. PAYSAGE MOBILE
+   ============================================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hub-main { padding: 10px 20px 24px; }
+
+  .hub-logo { height: 60px !important; max-height: 60px !important; margin-bottom: 8px !important; }
+  .hub-logo img {
+    height: 150px !important;
+    margin-top: -45px !important;
+    margin-bottom: -45px !important;
+  }
+
+  .hub-header { padding: 12px 16px; gap: 12px; }
+  .hub-avatar { width: 70px; height: 70px; min-width: 70px; min-height: 70px; }
+  .hub-avatar-letter { font-size: 1.5rem; }
+  .hub-title { font-size: 1rem; }
+  .hub-grid { gap: 12px; }
+}
+
+/* ============================================================
+   22. RÉDUCTION ANIMATIONS
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .hub-bg-glow,
+  .hub-bg-aurora,
+  .hub-bg-grid,
+  .hub-avatar,
+  .hub-avatar-ring,
+  .hub-card,
+  .hub-card-icon,
+  .hub-card-glow,
+  .hub-badge,
+  .hub-badge-count,
+  .hub-logo img {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hub-card:hover,
+  .hub-icon-btn:hover,
+  .hub-avatar:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   FIN DU FICHIER hub.css
+   ============================================================ */
